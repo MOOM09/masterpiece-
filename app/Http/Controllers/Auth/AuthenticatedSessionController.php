@@ -26,9 +26,18 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
+        if (!Auth::check()) {
+            return redirect()->route('traveler.verify');
+        }
+
+        $request->session()->forget('pending_verification');
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        if ($request->user()->isAdmin()) {
+            return redirect()->intended(route('dashboard', absolute: false));
+        }
+        $request->session()->forget('url.intended');
+        return redirect()->route('home');
     }
 
     /**

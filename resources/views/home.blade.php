@@ -7,8 +7,8 @@
 <title>
    Home | Visit Jordan
   </title>
-<link href="{{ asset('visit-jordan/css/landing.css') }}" rel="stylesheet"/>
-<meta content="Discover Jordan, local experiences and unforgettable destinations." name="description"/><meta content="#171717" name="theme-color"/><link href="{{ asset('visit-jordan/css/landing-patch.css') }}" rel="stylesheet"/></head>
+<link href="{{ asset('css/landing.css') }}" rel="stylesheet"/>
+<meta content="Discover Jordan, local experiences and unforgettable destinations." name="description"/><meta content="#171717" name="theme-color"/><link href="{{ asset('css/landing-patch.css') }}" rel="stylesheet"/></head>
 <body>
 <!-- ================= HEADER ================= -->
 <header class="siteHeader">
@@ -195,7 +195,7 @@
 <!-- Profile Dropdown -->
 <div class="vj-auth-actions">
  @guest <a class="vj-signin" href="{{ route('login') }}">Log in</a><a class="vj-signup" href="{{ route('register') }}">Sign up</a> @else
- <span class="vj-auth-name">{{ auth()-&gt;user()-&gt;first_name ?? auth()-&gt;user()-&gt;name ?? 'Traveler' }}</span>
+ <a class="vj-auth-name" href="{{ route('traveler.profile') }}">{{ auth()->user()->first_name ?? auth()->user()->name ?? 'Traveler' }}</a>
 <form action="{{ route('logout') }}" class="vj-logout" method="POST">@csrf <button type="submit">Log out</button></form>
  @endguest
  </div>
@@ -213,7 +213,7 @@
 <div class="heroSlider">
 <!-- Slide 1: Aqaba -->
 <article class="heroSlide activeSlide">
-<img alt="Underwater tank in Aqaba" class="heroImage" src="{{ asset('visit-jordan/images/aqba.webp') }}"/>
+<img alt="Underwater tank in Aqaba" class="heroImage" src="{{ asset('images/aqba.webp') }}"/>
 <div class="heroContent">
 <h1>
         Discover the Wonders of Aqaba
@@ -226,7 +226,7 @@
 </article>
 <!-- Slide 2: Downtown Amman -->
 <article class="heroSlide">
-<img alt="Downtown Amman" class="heroImage" src="{{ asset('visit-jordan/images/downtown.webp') }}"/>
+<img alt="Downtown Amman" class="heroImage" src="{{ asset('images/downtown.webp') }}"/>
 <div class="heroContent">
 <h2>
         Feel the Heartbeat of Amman
@@ -242,7 +242,7 @@
 </article>
 <!-- Slide 3: Dead Sea -->
 <article class="heroSlide">
-<img alt="The Dead Sea in Jordan" class="heroImage" src="{{ asset('visit-jordan/images/dead.webp') }}"/>
+<img alt="The Dead Sea in Jordan" class="heroImage" src="{{ asset('images/dead.webp') }}"/>
 <div class="heroContent">
 <h2>
         Float Beyond the Ordinary
@@ -258,7 +258,7 @@
 </article>
 <!-- Slide 4: Petra -->
 <article class="heroSlide">
-<img alt="The Treasury in Petra" class="heroImage" src="{{ asset('visit-jordan/images/petra.webp') }}"/>
+<img alt="The Treasury in Petra" class="heroImage" src="{{ asset('images/petra.webp') }}"/>
 <div class="heroContent">
 <h2>
         Step Into the Wonders of Petra
@@ -295,7 +295,7 @@
 <div aria-label="Trending events in Jordan" aria-roledescription="carousel" class="glassCarousel" id="trendingCarousel" tabindex="0">
 <div class="glassCarouselStage" id="trendingSlider">
 <a aria-label="Explore Andrea Bocelli in Petra" class="glassCard" href="#jordanEvents">
-<img alt="Andrea Bocelli in Petra" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('visit-jordan/images/Andrea Bocelli1.webp') }}"/>
+<img alt="Andrea Bocelli in Petra" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Andrea Bocelli1.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
 <span class="glassCategory">Music</span>
@@ -307,7 +307,7 @@
 </div>
 </a>
 <a aria-label="Explore Amman Design Week 2026" class="glassCard" href="#jordanEvents">
-<img alt="Amman Design Week 2026" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('visit-jordan/images/Amman Design2.webp') }}"/>
+<img alt="Amman Design Week 2026" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Amman Design2.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
 <span class="glassCategory">Art &amp; Culture</span>
@@ -319,7 +319,7 @@
 </div>
 </a>
 <a aria-label="Explore MDS 120 Jordan" class="glassCard" href="#jordanEvents">
-<img alt="MDS 120 Jordan" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('visit-jordan/images/MDS 1201.webp') }}"/>
+<img alt="MDS 120 Jordan" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/MDS 1201.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
 <span class="glassCategory">Sports</span>
@@ -331,7 +331,7 @@
 </div>
 </a>
 <a aria-label="Explore Amwaj Al Aqaba Festival" class="glassCard" href="#jordanEvents">
-<img alt="Amwaj Al Aqaba Festival" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('visit-jordan/images/Amwaj2.webp') }}"/>
+<img alt="Amwaj Al Aqaba Festival" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Amwaj2.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
 <span class="glassCategory">Festival</span>
@@ -343,7 +343,7 @@
 </div>
 </a>
 <a aria-label="Explore Jordan Hybrid Race" class="glassCard" href="#jordanEvents">
-<img alt="Jordan Hybrid Race" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('visit-jordan/images/Jordan Hybrid.webp') }}"/>
+<img alt="Jordan Hybrid Race" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Jordan Hybrid.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
 <span class="glassCategory">Sports</span>
@@ -355,7 +355,7 @@
 </div>
 </a>
 <a aria-label="Explore Global Real Estate Investment Expo" class="glassCard" href="#jordanEvents">
-<img alt="Global Real Estate Investment Expo" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('visit-jordan/images/Expo.webp') }}"/>
+<img alt="Global Real Estate Investment Expo" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Expo.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
 <span class="glassCategory">Business</span>
@@ -367,7 +367,7 @@
 </div>
 </a>
 <a aria-label="Explore Ayla Red Sea Half Marathon" class="glassCard" href="#jordanEvents">
-<img alt="Ayla Red Sea Half Marathon" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('visit-jordan/images/Ayla.webp') }}"/>
+<img alt="Ayla Red Sea Half Marathon" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Ayla.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
 <span class="glassCategory">Sports</span>
@@ -407,7 +407,7 @@
 <!-- 1. Amman Design Week -->
 <a class="eventCard" href="#jordanEvents">
 <div class="eventImage">
-<img alt="Amman Design Week 2026" decoding="async" loading="lazy" src="{{ asset('visit-jordan/images/Amman Design1.webp') }}">
+<img alt="Amman Design Week 2026" decoding="async" loading="lazy" src="{{ asset('images/Amman Design1.webp') }}">
 <div class="eventDateBadge">
 <span>
          15
@@ -449,7 +449,7 @@
 <!-- 2. Jordan Hybrid Race -->
 <a class="eventCard" href="#jordanEvents">
 <div class="eventImage">
-<img alt="Jordan Hybrid Race" loading="lazy" src="{{ asset('visit-jordan/images/Jordan Hybrid.webp') }}">
+<img alt="Jordan Hybrid Race" loading="lazy" src="{{ asset('images/Jordan Hybrid.webp') }}">
 <div class="eventDateBadge">
 <span>
          16
@@ -482,7 +482,7 @@
 <!-- 3. SOFEX 2026 -->
 <a class="eventCard" href="#jordanEvents">
 <div class="eventImage">
-<img alt="SOFEX 2026 Exhibition" loading="lazy" src="{{ asset('visit-jordan/images/JFEX.webp') }}">
+<img alt="SOFEX 2026 Exhibition" loading="lazy" src="{{ asset('images/JFEX.webp') }}">
 <div class="eventDateBadge">
 <span>
          26
@@ -524,7 +524,7 @@
 <!-- 4. Global Real Estate Investment Expo -->
 <a class="eventCard" href="#jordanEvents">
 <div class="eventImage">
-<img alt="Global Real Estate Investment Expo 2026" loading="lazy" src="{{ asset('visit-jordan/images/Expo.webp') }}">
+<img alt="Global Real Estate Investment Expo 2026" loading="lazy" src="{{ asset('images/Expo.webp') }}">
 <div class="eventDateBadge">
 <span>
          29
@@ -566,7 +566,7 @@
 <!-- 5. MDS 120 Jordan -->
 <a class="eventCard" href="#jordanEvents">
 <div class="eventImage">
-<img alt="MDS 120 Jordan Desert Race" loading="lazy" src="{{ asset('visit-jordan/images/MDS 1202.webp') }}">
+<img alt="MDS 120 Jordan Desert Race" loading="lazy" src="{{ asset('images/MDS 1202.webp') }}">
 <div class="eventDateBadge">
 <span>
          31
@@ -608,7 +608,7 @@
 <!-- 6. Amwaj Al Aqaba Festival -->
 <a class="eventCard" href="#jordanEvents">
 <div class="eventImage">
-<img alt="Amwaj Al Aqaba Festival" decoding="async" loading="lazy" src="{{ asset('visit-jordan/images/AmwaJ.webp') }}">
+<img alt="Amwaj Al Aqaba Festival" decoding="async" loading="lazy" src="{{ asset('images/AmwaJ.webp') }}">
 <div class="eventDateBadge">
 <span>
          05
@@ -650,7 +650,7 @@
 <!-- 7. Andrea Bocelli in Petra -->
 <a class="eventCard" href="#jordanEvents">
 <div class="eventImage">
-<img alt="Andrea Bocelli Concert in Petra" loading="lazy" src="{{ asset('visit-jordan/images/Andrea Bocelli2.webp') }}">
+<img alt="Andrea Bocelli Concert in Petra" loading="lazy" src="{{ asset('images/Andrea Bocelli2.webp') }}">
 <div class="eventDateBadge">
 <span>
          27
@@ -683,7 +683,7 @@
 <!-- 8. Ayla Red Sea Half Marathon -->
 <a class="eventCard" href="#jordanEvents">
 <div class="eventImage">
-<img alt="Ayla Red Sea Half Marathon" loading="lazy" src="{{ asset('visit-jordan/images/Ayla.webp') }}"/>
+<img alt="Ayla Red Sea Half Marathon" loading="lazy" src="{{ asset('images/Ayla.webp') }}"/>
 <div class="eventDateBadge">
 <span>
          04
@@ -878,7 +878,8 @@
 </div>
 </div>
 </footer>
-<script defer="" src="{{ asset('visit-jordan/js/landing.js') }}">
+<script defer="" src="{{ asset('js/landing.js') }}">
 </script>
 </body>
 </html>
+

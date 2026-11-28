@@ -41,10 +41,18 @@ class LoginRequest extends FormRequest
 {
     $this->ensureIsNotRateLimited();
 
+    $user = User::where('email', $this->input('email'))->first();
+    if ($user && $user->is_active && !$user->isFullyVerified() && !$user->isAdmin()
+        && \Illuminate\Support\Facades\Hash::check($this->input('password'), $user->password)) {
+        RateLimiter::hit($this->throttleKey());
+        $this->session()->regenerate();
+        $this->session()->put('pending_verification', $user->id);
+        return;
+    }
+
     if (! Auth::attemptWhen(
         $this->only('email', 'password'),
-        fn (User $user) => $user->isAdmin()
-            && $user->is_active
+        fn (User $user) => $user->is_active
             && $user->isFullyVerified(),
         $this->boolean('remember')
     )) {

@@ -1,4 +1,4 @@
-@extends('visit-jordan.auth.layout')
+@extends('auth.layout')
 @section('title', 'Create an account')
 @section('content')
 <div class="form-header"><span class="pill">JOIN THE ADVENTURE</span><h2>Your Jordan story starts here.</h2><p>Create your traveler account to explore, save, and plan.</p></div>

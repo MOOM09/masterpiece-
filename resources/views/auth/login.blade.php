@@ -1,4 +1,4 @@
-@extends('visit-jordan.auth.layout')
+@extends('auth.layout')
 @section('title', 'Welcome back')
 @section('content')
 <div class="form-header"><span class="pill">WELCOME BACK</span><h2>Ready to explore again?</h2><p>Sign in to continue your journey through Jordan.</p></div>

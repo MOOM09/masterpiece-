@@ -15,9 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
    ->withMiddleware(function (Middleware $middleware): void {
 
     $middleware->statefulApi();
+    $middleware->redirectUsersTo(fn ($request) => $request->user()?->isAdmin() ? route('dashboard') : route('home'));
 
     $middleware->alias([
         'admin' => AdminMiddleware::class,
+        'traveler.verified' => \App\Http\Middleware\TravelerVerified::class,
     ]);
 
 })
