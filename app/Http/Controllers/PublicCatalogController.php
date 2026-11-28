@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Company;
+use App\Models\Review;
+use App\Support\PublicContent as Content;
 use App\Models\Hotel;
 use App\Models\Place;
 use App\Models\Restaurant;
@@ -57,6 +59,32 @@ class PublicCatalogController extends Controller
             ->through(fn ($item) => $this->card($item, $catalog));
 
         return view('public.catalog', compact('title','description','items','search'));
+    }
+
+    public function show(string $kind, string $id): View
+    {
+        $query = match ($kind) {
+            'hotel' => Content::approved(Hotel::query())->with('governorate')->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true)),
+            'restaurant' => Content::approved(Restaurant::query())->with('governorate')->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true)),
+            'company' => Content::approved(Company::query()),
+            'program' => TourismProgram::where('is_active', true)->where('approval_status', 'approved')
+                ->whereHas('company', fn (Builder $q) => Content::approved($q)->where('type','tourism')),
+            'place' => Content::places(),
+            default => abort(404),
+        };
+        $item = $query->findOrFail($id);
+        $activities = $kind === 'program' ? $item->activities()->orderBy('day_number')->orderBy('activity_order')->get() : collect();
+        $reviews = in_array($kind, ['hotel','restaurant','program'], true)
+            ? Review::where('is_active', true)->whereBetween('rating',[1,5])
+                ->whereHas('booking', function (Builder $q) use ($kind,$item) {
+                    $column = $kind === 'program' ? 'tourism_program_id' : $kind.'_id';
+                    $q->where('status','completed')->where('booking_type',$kind === 'program' ? 'tourism_program' : $kind)->where($column,$item->id);
+                })->latest()->paginate(10) : null;
+        $catalog = match ($kind) {
+            'hotel'=>'hotels', 'restaurant'=>'restaurants','company'=>'companies','program'=>'programs',default=>'place',
+        };
+        $card = $this->card($item,$catalog);
+        return view('public.catalog-detail', compact('item','card','kind','activities','reviews'));
     }
 
     private function approved(Builder $query): Builder
@@ -140,6 +168,7 @@ class PublicCatalogController extends Controller
         };
         return [
             'name' => $this->translate($item->name),
+            'details_url' => route('public.catalog-detail', ['kind'=>match($catalog){'hotels'=>'hotel','restaurants'=>'restaurant','companies'=>'company','programs'=>'program',default=>'place'},'id'=>$item->id]),
             'description' => Str::limit($this->translate($item->description), 220),
             'location' => $item->relationLoaded('governorate') ? $this->translate($item->governorate?->name) : '',
             'image' => $this->imageUrl($item->images),

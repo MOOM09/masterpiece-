@@ -74,11 +74,7 @@
         </div>
       </div>
       <div class="noticeLine" id="converterNotice" role="status" aria-live="polite">We keep the Jordanian dinar on one side of every conversion.</div>
-      <div class="apiSetup" id="apiSetup" hidden>
-        <div><strong>Local testing connection</strong><p>Paste your ExchangeRate-API key for a temporary browser-only test, or configure the included PHP proxy for deployment. Your key isn't stored in the page.</p></div>
-        <div class="apiSetupControls"><input id="testApiKey" type="password" autocomplete="off" placeholder="ExchangeRate-API key" aria-label="Temporary API key"><button type="button" id="saveApiKey">Connect</button><button type="button" id="closeApiSetup" aria-label="Close">✕</button></div>
       </div>
-    </div>
   </section>
 
   <section class="introSection" aria-labelledby="storyTitle">

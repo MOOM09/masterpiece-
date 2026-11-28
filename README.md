@@ -194,3 +194,12 @@ Mohammad Altarifi
 Full Stack Developer
 
 Orange Coding Academy — Masterpiece Project
+
+
+## Dynamic public content
+
+Public listings are read from MySQL on each request using Laravel controllers and Blade. Changes in Admin CRUD appear on the next page load. Inactive rows and unapproved providers are excluded. Public details never expose admin-only data. Events and guides no longer use fictional or hardcoded listing data. Bookings, live flight search and payment workflows are not implemented by this change.
+
+Optional one-time import: after backing up the database, run `php artisan db:seed --class=GovernorateSeeder`, `php artisan db:seed --class=CategorySeeder`, then `php artisan db:seed --class=OriginalContentSeeder`. This copies source content into MySQL, skips existing named records, and fills missing governorate descriptions/images. Category assignments are suggested from the original descriptions. Event and company imports are drafts (inactive; companies pending approval). Verify dates, sources, pricing, availability and provider ownership before publication. No fictional guide accounts are imported. Do not run the importer repeatedly after deleting records: it can recreate missing content. Never run migrate:fresh against your development database.
+
+Run tests only with the isolated visit_jordan_testing database. Public pages use server-rendered GET filters; admin Axios integration remains unchanged. External booking/payment, owner workflows, and full localization remain future work.

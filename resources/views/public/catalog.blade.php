@@ -25,6 +25,7 @@
 <h3>{{ $item['name'] }}</h3>
 @if($item['detail'])<p><strong>{{ $item['detail'] }}</strong></p>@endif
 <p>{{ $item['description'] }}</p>
+<a href="{{ $item['details_url'] }}">View details →</a>
 @if($item['url'])<a href="{{ $item['url'] }}" target="_blank" rel="noopener noreferrer">More information ↗</a>@endif
 </div>
 </article>

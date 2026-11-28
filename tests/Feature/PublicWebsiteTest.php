@@ -3,6 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Governorate;
+use App\Models\Event;
+use App\Models\Food;
+use App\Models\Tradition;
+use App\Models\Place;
+use App\Models\User;
 use App\Models\Hotel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -74,5 +79,54 @@ class PublicWebsiteTest extends TestCase
         $this->getJson('/currency-rates/rates')->assertStatus(503);
         Http::assertNothingSent();
         $this->getJson('/currency-rates/unknown')->assertNotFound();
+    }
+
+    public function test_food_crud_is_reflected_on_public_cuisine_page(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $this->actingAs($admin);
+        $response = $this->postJson('/api/admin/foods', [
+            'name'=>['en'=>'Integration dish'],
+            'description'=>['en'=>'First version'],
+            'is_active'=>true,
+        ])->assertCreated();
+        $id = $response->json('data.id');
+        $this->get('/about/cuisine')->assertOk()->assertSee('Integration dish')->assertSee('First version');
+        $this->putJson('/api/admin/foods/'.$id, [
+            'name'=>['en'=>'Updated integration dish'],
+            'description'=>['en'=>'Second version'],
+            'is_active'=>true,
+        ])->assertOk();
+        $this->get('/about/cuisine')->assertSee('Updated integration dish')->assertSee('Second version')->assertDontSee('First version');
+        $this->deleteJson('/api/admin/foods/'.$id)->assertSuccessful();
+        $this->get('/about/cuisine')->assertDontSee('Updated integration dish');
+    }
+
+    public function test_event_changes_are_reflected_on_home_and_details(): void
+    {
+        $gov = Governorate::create(['name'=>['en'=>'Amman'], 'slug'=>'amman','is_active'=>true]);
+        $event = Event::create([
+            'name'=>['en'=>'Integration festival'], 'slug'=>'integration-festival',
+            'description'=>['en'=>'Festival description'], 'governorate_id'=>$gov->id,
+            'start_date'=>today()->addDays(10), 'is_trending'=>true,'is_active'=>true,
+        ]);
+        $this->get('/')->assertSee('Integration festival');
+        $this->get('/events')->assertSee('Integration festival');
+        $this->get('/events/details?id='.$event->id)->assertSee('Festival description');
+        $event->update(['is_active'=>false]);
+        $this->get('/')->assertDontSee('Integration festival');
+        $this->get('/events')->assertDontSee('Integration festival');
+        $this->get('/events/details?id='.$event->id)->assertNotFound();
+    }
+
+    public function test_inactive_governorates_and_places_are_not_public(): void
+    {
+        $gov = Governorate::create(['name'=>['en'=>'Integration district'],'slug'=>'integration','is_active'=>true]);
+        $place = Place::create(['name'=>['en'=>'Integration place'],'slug'=>'integration-place','governorate_id'=>$gov->id,'is_active'=>true]);
+        $this->get('/about/governorates')->assertSee('Integration place');
+        $this->get('/discover/place/'.$place->id)->assertOk();
+        $gov->update(['is_active'=>false]);
+        $this->get('/about/governorates')->assertDontSee('Integration district')->assertDontSee('Integration place');
+        $this->get('/discover/place/'.$place->id)->assertNotFound();
     }
 }
