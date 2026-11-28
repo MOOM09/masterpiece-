@@ -1,144 +1,4 @@
 /* ==========================================================
-   VISIT JORDAN | GEOGRAPHY — SHARED NAVIGATION
-   Shared layout comes from ../../../landingPage.css.
-   Image URLs in this file resolve from pages/about/aboutCss/.
-   ========================================================== */
-
-.siteHeader {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 200;
-}
-
-.mainNavbar {
-    position: relative;
-    z-index: 201;
-}
-
-.navLinks {
-    gap: clamp(16px, 2vw, 34px);
-}
-
-.navPending {
-    display: block;
-    padding: 10px 0;
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: default;
-}
-
-.aboutMegaPhoto {
-    min-height: 215px;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-
-#aboutMenu .aboutMegaPhoto {
-    background-image: url("../../../landingPageImage/royal.png");
-}
-
-#planMenu .aboutMegaPhoto {
-    background-image: url("../../../landingPageImage/petra.png");
-}
-
-#thingsMenu .aboutMegaPhoto {
-    background-image: url("../../../landingPageImage/bole.png");
-}
-
-.siteHeader:has(.aboutDetails[open]) .navPending {
-    color: #171717;
-}
-
-.navLinks .aboutMegaLinks a[aria-current="page"] {
-    color: #CE1126;
-}
-
-.travelInfoPending {
-    color: #A1A1A1;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: default;
-}
-
-/* Responsive navigation without requiring JavaScript. */
-@media (max-width: 1050px) {
-    .mainNavbar {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-    }
-
-    .navLinks {
-        position: relative;
-        inset: auto;
-        display: flex;
-        flex: 0 0 100%;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 8px 24px;
-        max-height: none;
-        padding: 0 0 4px;
-        overflow: visible;
-        background: transparent;
-        box-shadow: none;
-    }
-
-    .navLinks > li {
-        width: auto;
-    }
-
-    .navLinks .aboutDropdownBtn,
-    .navLinks > li > a,
-    .navPending {
-        width: auto;
-        padding: 10px 0;
-        color: #FFFFFF;
-        font-size: 13px;
-    }
-
-    .siteHeader:has(.aboutDetails[open]) .navLinks .aboutDropdownBtn,
-    .siteHeader:has(.aboutDetails[open]) .navLinks > li > a,
-    .siteHeader:has(.aboutDetails[open]) .navPending {
-        color: #171717;
-    }
-
-    .menuToggleBtn {
-        display: none;
-    }
-
-    .aboutMegaMenu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-    }
-}
-
-@media (max-width: 650px) {
-    .navLogo {
-        font-size: 18px;
-    }
-
-    .navLinks {
-        justify-content: flex-start;
-        column-gap: 18px;
-    }
-
-    .navLinks .aboutDropdownBtn,
-    .navLinks > li > a,
-    .navPending {
-        font-size: 12px;
-    }
-}
-
-/* ==========================================================
    VISIT JORDAN | OUR GEOGRAPHY
    Page styles only. Navbar and Footer use landingPage.css.
    ========================================================== */
@@ -645,4 +505,48 @@
 .siteFooter .footerPending {
     color: #BDBDBD;
     font-size: 14px;
+}
+
+
+/* Match the landing-page Navbar, including the same dropdown panels. */
+.siteHeader{z-index:200}
+.siteHeader .mainNavbar{z-index:201}
+.siteHeader .aboutMegaPhoto{background-position:center;background-size:cover;min-height:170px}
+#aboutMenu .aboutMegaPhoto{background-image:url('../../../landingPageImage/royal.png')}
+#planMenu .aboutMegaPhoto{background-image:url('../../../landingPageImage/petra.png')}
+#thingsMenu .aboutMegaPhoto{background-image:url('../../../landingPageImage/bole.png')}
+.siteHeader .navLinks a[aria-current="page"]{color:#ce1126}
+.siteHeader .languageMenu[hidden]{display:none}
+.siteHeader .languageMenu{z-index:500;display:block}
+.siteHeader .languageMenu li{list-style:none}
+.geoImageCard:focus-visible,.geoPlace:focus-visible{outline:3px solid #ce1126;outline-offset:3px}
+.geoSeasCards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.geoCastlesGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.geoSeasCards .geoImageCard,.geoCastlesGrid .geoImageCard{height:315px}
+.geoHighlights .geoHighlightPhoto{aspect-ratio:1.8;height:auto}
+.geoHighlights .geoHighlightPhoto img{height:100%;width:100%}
+.geoPage .geoImageOverlay h3,.geoPage .geoOverlay h3{font-size:clamp(16px,1.6vw,21px)}
+.geoPage .geoImageOverlay p,.geoPage .geoOverlay p{font-size:13px;line-height:1.47}
+.geoImageOverlay,.geoOverlay{padding:19px}
+.geoPage{background:#fff}
+.geoFacts{background:#fff}
+.geoHighlights,.geoDesert,.geoWaters{position:relative}
+.geoWaters{padding-bottom:95px}
+/* Keep the supplied hero's description visible without needing a mouse. */
+.geoHeroContent{z-index:2}
+.siteHeader .profileMenu[hidden]{display:none}
+.siteHeader .profileMenu{z-index:700}
+@media (max-width:1100px){.geoSeasCards{grid-template-columns:repeat(2,minmax(0,1fr))}.geoCastlesGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:850px){.geoCastlesGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){
+  .geoSeasCards,.geoCastlesGrid{grid-template-columns:1fr;gap:16px}
+  .geoSeasCards .geoImageCard,.geoCastlesGrid .geoImageCard{height:310px}
+  .geoImageOverlay,.geoOverlay{opacity:1;transform:none;background:linear-gradient(180deg,rgba(0,0,0,0) 10%,rgba(0,0,0,.87) 100%)}
+  .geoHero{height: min(680px,100svh);min-height:510px}
+  .geoHeroContent{bottom:8%}
+}
+@media(max-width:1050px){
+  .mainNavbar .navLinks:not(.isOpen){display:none}
+  .mainNavbar .navLinks.isOpen{display:flex}
+  .mainNavbar .menuToggleBtn{display:block}
 }

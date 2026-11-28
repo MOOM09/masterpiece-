@@ -1,0 +1,234 @@
+/* ================================================================
+   VISIT JORDAN — EVENTS
+   Page-specific styles only. Navbar, footer, colours and typography
+   remain inherited from ../../landingPage.css.
+   ================================================================ */
+.jePage{background:#fff;color:#171717;font-family:Arial,sans-serif}
+.jePage [hidden]{display:none!important}
+.jePage button,.jePage input,.jePage select{font:inherit}
+.jePage img{max-width:100%}
+.jePage .siteHeader{z-index:950}
+.jePage .mainNavbar.isScrolled{z-index:950}
+.jePage .siteHeader:has(.aboutDetails[open]){z-index:1050}
+.jePage .navLinks>li>a[href="jordanEvents.html"],
+.jePage .navLinks>li>a[href$="/jordanEvents/jordanEvents.html"]{box-shadow:inset 0 -2px 0 #CE1126}
+.jePage .navLinks>li>a::after{display:none}
+
+/* HERO — eight featured events, one image every five seconds */
+.jeHero{position:relative;height:min(850px,95vh);min-height:680px;background:#171717;color:#fff;overflow:hidden;isolation:isolate}
+.jeHeroSlides,.jeHeroSlide,.jeHeroSlide:after{position:absolute;inset:0}
+.jeHeroSlide{opacity:0;visibility:hidden;transform:scale(1.055);transition:opacity 1s ease,transform 6s linear,visibility 1s ease}
+.jeHeroSlide.isActive{opacity:1;visibility:visible;transform:scale(1);z-index:1}
+.jeHeroSlide img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;filter:brightness(.84)}
+.jeHeroSlide:after{content:"";background:linear-gradient(90deg,rgba(12,12,13,.91) 0%,rgba(12,12,13,.78) 31%,rgba(12,12,13,.39) 64%,rgba(12,12,13,.16) 100%),linear-gradient(0deg,rgba(12,12,13,.64),transparent 40%)}
+.jeHeroInner{position:relative;z-index:5;width:100%;height:100%;padding:210px 7.5% 56px;display:flex;flex-direction:column;justify-content:space-between}
+.jeHeroCaption{max-width:760px;min-height:360px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.jeEyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:2.5px;color:#CE1126;text-transform:uppercase}
+.jeRedLine{width:25px;height:2px;background:currentColor;display:inline-block}
+.jeHeroEyebrow{color:#ff9aa5}
+.jeHeroEdition{margin:24px 0 10px;font-weight:700;font-size:12px;letter-spacing:2px;color:#e5c1c3}
+.jeHeroCaption h1{max-width:750px;color:#fff;font-weight:850;font-size:clamp(46px,5.5vw,82px);letter-spacing:-2.8px;line-height:1.10;margin:9px 0 18px;text-shadow:0 4px 20px rgba(0,0,0,.20)}
+.jeHeroText{max-width:560px;color:#ddd9d8;line-height:1.75;font-size:17px;margin:0 0 22px}
+.jeHeroFacts{display:flex;flex-wrap:wrap;gap:18px 26px;font-size:13px;color:#f5edef;font-weight:600;margin:0 0 30px}
+.jeHeroLink{display:inline-flex;gap:20px;align-items:center;padding:16px 24px;background:#CE1126;border:1px solid #CE1126;border-radius:10px;color:#fff!important;font-size:14px;font-weight:800;box-shadow:0 12px 25px rgba(0,0,0,.23);transition:transform .25s ease,background .25s ease}
+.jeHeroLink:hover{transform:translateY(-3px);background:#A50E1E}
+.jeHeroBottom{display:flex;justify-content:space-between;align-items:flex-end;gap:35px}
+.jeHeroProgress{display:flex;gap:6px;align-items:center;max-width:65%}
+.jeHeroDot{border:0;padding:12px 0;background:transparent;min-width:28px;width:45px;cursor:pointer}
+.jeHeroDot span{display:block;height:3px;width:100%;border-radius:3px;background:rgba(255,255,255,.4);transition:background .25s ease,height .25s ease}
+.jeHeroDot.isActive span{background:#CE1126;height:4px}
+.jeHeroDot:hover span{background:#fff}
+.jeHeroArrows{display:flex;gap:12px}
+.jeHeroArrows button{display:flex;justify-content:center;align-items:center;width:54px;height:54px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(0,0,0,.12);backdrop-filter:blur(6px);font-size:22px;color:#fff;transition:background .25s,border-color .25s,transform .25s}
+.jeHeroArrows button:hover{background:#CE1126;border-color:#CE1126;transform:translateY(-3px)}
+
+/* SECTION HEADER AND MONTH SHORTCUTS */
+.jeDiscover{padding:105px 5.5% 125px;max-width:1740px;margin:0 auto;scroll-margin-top:90px}
+.jeSectionTitle{text-align:center;max-width:800px;margin:0 auto 52px}
+.jeSectionTitle h2{font-size:clamp(34px,4.2vw,58px);font-weight:800;letter-spacing:-2px;line-height:1.16;margin:16px 0;color:#171717}
+.jeSectionTitle h2 span{color:#CE1126}
+.jeSectionTitle p{font-size:15px;color:#777;line-height:1.9;max-width:670px;margin:0 auto}
+.jeMonthTabs{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 0 40px}
+.jeMonthTab{border:1px solid #e8e4e1;background:#fff;color:#615c5b;border-radius:40px;padding:13px 24px;font-weight:700;font-size:13px;transition:.2s ease}
+.jeMonthTab:hover{border-color:#CE1126;color:#CE1126}
+.jeMonthTab.isActive{background:#CE1126;color:#fff;border-color:#CE1126;box-shadow:0 8px 20px rgba(206,17,38,.15)}
+.jeEventsLayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:34px;align-items:start}
+
+/* SIDEBAR — the requested two filter groups: location and type */
+.jeSidebar{position:sticky;top:95px;border:1px solid #eae4df;border-radius:16px;background:#faf9f7;overflow:hidden;box-shadow:0 8px 24px rgba(35,28,24,.035)}
+.jeFilterTop{padding:30px 23px 24px;border-bottom:1px solid #e7e2df}
+.jeFilterTop h3{font-weight:800;letter-spacing:-.6px;font-size:24px;margin:9px 0 9px}
+.jeFilterTop p{font-size:12px;line-height:1.7;color:#85807d}
+.jeFilterSearch{padding:22px 20px 25px;border-bottom:1px solid #e7e2df}
+.jeFilterSearch>label{display:block;font-size:13px;font-weight:700;color:#574e4a;margin-bottom:11px}
+.jeSearchWrap{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #ded8d3;border-radius:8px;padding:12px;color:#888}
+.jeSearchWrap:focus-within{border-color:#CE1126;box-shadow:0 0 0 3px rgba(206,17,38,.07)}
+.jeSearchWrap input{width:100%;border:0;background:transparent;outline:none;font-size:12px;min-width:0;color:#222}
+.jeSearchWrap input::placeholder{color:#9b9490}
+.jeFilterGroup{min-width:0;margin:0;border:0;border-bottom:1px solid #e7e2df;padding:24px 20px 25px}
+.jeFilterGroup legend{float:left;width:100%;font-size:14px;font-weight:800;margin-bottom:16px;color:#262222;display:flex;justify-content:space-between;align-items:center}
+.jeFilterGroup legend span{color:#aaa;font-weight:500}
+.jeFilterGroup legend+*{clear:both}
+.jeCheckGroup{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
+.jeCheck{position:relative;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:35px;padding:9px 11px;background:#fff;border:1px solid #dcd7d2;border-radius:7px;font-size:11px;color:#6d625f;transition:border-color .2s,background .2s,color .2s}
+.jeCheck:has(input:checked){background:#fff0f1;border-color:#CE1126;color:#CE1126}
+.jeCheck input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.jeCheckbox{display:inline-block;flex:0 0 13px;width:13px;height:13px;border:1px solid #bfbab5;border-radius:3px;position:relative}
+.jeCheck input:checked+.jeCheckbox{border-color:#CE1126;background:#CE1126}
+.jeCheck input:checked+.jeCheckbox:after{content:"";position:absolute;left:3px;top:0;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.jeCheck:has(input:focus-visible){outline:2px solid #CE1126;outline-offset:2px}
+.jeResetFilters{margin:21px 20px 12px;width:calc(100% - 40px);padding:13px;border:1px solid #D8D1CD;border-radius:8px;background:#fff;color:#3b3533;font-size:12px;font-weight:800;transition:.2s}
+.jeResetFilters:hover{color:#CE1126;border-color:#CE1126}
+.jeFilterNote{padding:0 20px 23px;color:#9b918e;font-size:11px;line-height:1.65}
+
+/* RESULTS + 3-COLUMN CARD GRID */
+.jeResults{min-width:0}
+.jeResultsTop{display:flex;align-items:end;justify-content:space-between;gap:15px;padding:0 0 25px;border-bottom:1px solid #eae6e2;margin-bottom:25px}
+.jeResultsEyebrow{color:#CE1126;font-size:11px;letter-spacing:1.9px;font-weight:800}
+.jeResultsTop h3{margin-top:9px;font-size:25px;letter-spacing:-.6px;color:#202020}
+.jeResultsTop h3 span{color:#CE1126}
+.jeSortControl{font-size:12px;font-weight:700;color:#8f8885;white-space:nowrap}
+.jeSortControl select{border:1px solid #e6e0db;background:#fff;color:#222;border-radius:7px;font-size:12px;font-weight:600;padding:12px 9px;margin-left:8px;outline-color:#CE1126}
+.jeCardGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;align-items:stretch}
+.jeEventCard{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:21px;background:#fff;border:1px solid #f0ece9;color:#171717;text-decoration:none;box-shadow:0 6px 25px rgba(33,28,24,.06);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.jeEventCard:hover{transform:translateY(-7px);border-color:#e9d0d2;box-shadow:0 19px 43px rgba(40,28,25,.13)}
+.jeCardPicture{position:relative;height:240px;overflow:hidden;background:#eee9e4}
+.jeCardPicture>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.jeEventCard:hover .jeCardPicture>img{transform:scale(1.055)}
+.jeDateBadge{position:absolute;left:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 15px;min-width:72px;min-height:83px;border-radius:45px;background:#CE1126;color:#fff;box-shadow:0 10px 20px rgba(0,0,0,.12);font-variant-numeric:tabular-nums}
+.jeDateBadge span{font-size:25px;line-height:1;font-weight:850}
+.jeDateBadge small{font-size:12px;font-weight:500}
+.jeDateBadge em{font-size:11px;font-style:normal;color:#ffd1d5;margin:5px 0}
+.jeDateTbd span{font-size:18px}
+.jeCardInfo{padding:22px 22px 23px;display:flex;flex:1;flex-direction:column;align-items:start}
+.jeCardPlace{color:#86807c;font-size:12px;margin-bottom:18px;display:flex;align-items:center;gap:5px}
+.jeCardPlace span{color:#CE1126;font-size:16px}
+.jeCardInfo h3{font-size:21px;line-height:1.32;font-weight:800;margin:0 0 18px;letter-spacing:-.4px;min-height:54px;color:#171717;transition:color .2s}
+.jeEventCard:hover .jeCardInfo h3{color:#CE1126}
+.jeCardSummary{color:#77716e;font-size:13px;line-height:1.85;margin:0 0 24px;min-height:68px}
+.jeCardTags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.jeCardTags span{display:inline-flex;align-items:center;padding:8px 11px;border-radius:40px;background:#f1efed;font-size:11px;color:#635d5b}
+.jeEventCard:hover .jeCardTags span{background:#fff0f1;color:#CE1126}
+.jeCardExplore{display:inline-flex;align-items:center;justify-content:space-between;width:100%;font-size:12px;font-weight:800;color:#CE1126;margin-top:20px;padding-top:17px;border-top:1px solid #f1eeeb}
+.jeCardExplore span{font-size:17px;transition:transform .25s}
+.jeEventCard:hover .jeCardExplore span{transform:translate(3px,-3px)}
+.jePagination{display:flex;justify-content:center;align-items:center;gap:9px;padding:43px 0 0}
+.jePagination button{height:42px;min-width:42px;padding:0 11px;background:#fff;border:1px solid #e7e1dd;border-radius:8px;color:#555;font-weight:700;font-size:12px;transition:.2s}
+.jePagination button:hover:not(:disabled),.jePagination button.isCurrent{background:#CE1126;color:#fff;border-color:#CE1126}
+.jePagination button:disabled{opacity:.35;cursor:not-allowed}
+.jeEmptyState{text-align:center;padding:100px 20px;background:#faf9f7;border-radius:17px;border:1px solid #e9e5e1}
+.jeEmptyIcon{font-size:60px;color:#CE1126}
+.jeEmptyState h3{font-size:24px;margin:10px 0}
+.jeEmptyState p{color:#777;font-size:13px}
+.jeEmptyState button{border:0;border-radius:9px;padding:13px 19px;background:#CE1126;color:#fff;font-weight:700;margin-top:22px}
+
+/* FINAL CTA */
+.jeFinalCTA{text-align:center;padding:85px 20px 90px;background:#171717;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.jeFinalCTA .jeEyebrow{color:#f5a5ac}
+.jeFinalCTA h2{font-size:clamp(32px,4vw,53px);line-height:1.23;letter-spacing:-1.5px;margin:18px 0;color:#fff}
+.jeFinalCTA h2 span{color:#f47782}
+.jeFinalCTA p{max-width:610px;margin:0 auto;color:#bbb3b1;line-height:1.9;font-size:14px}
+.jeFinalCTA a{display:inline-flex;align-items:center;gap:15px;color:#fff;background:#CE1126;padding:15px 23px;border-radius:8px;font-size:13px;font-weight:800;margin-top:27px;transition:background .2s,transform .2s}
+.jeFinalCTA a:hover{background:#A50E1E;transform:translateY(-3px)}
+
+/* DEDICATED EVENT DETAILS PAGE */
+.jeDetailHero{min-height:660px;height:76vh;position:relative;overflow:hidden;background:#171717;color:#fff}
+.jeDetailHero>img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:center 33%}
+.jeDetailHeroShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.90),rgba(0,0,0,.55) 58%,rgba(0,0,0,.20)),linear-gradient(0deg,rgba(0,0,0,.35),transparent 45%)}
+.jeDetailHeroContent{z-index:2;position:absolute;left:8%;right:8%;bottom:12%;max-width:840px}
+.jeDetailBack{display:block;width:fit-content;margin-bottom:40px;color:#fff;font-weight:700;font-size:13px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.5)}
+.jeDetailBack:hover{color:#f9aab2}
+.jeDetailHeroContent .jeEyebrow{color:#ff9caa}
+.jeDetailHeroContent h1{font-size:clamp(42px,5.4vw,75px);color:#fff;letter-spacing:-2px;line-height:1.12;margin:17px 0}
+.jeDetailIntro{max-width:650px;color:#e3dedb;font-size:17px;line-height:1.8}
+.jeDetailChips{display:flex;flex-wrap:wrap;gap:8px;margin-top:27px}
+.jeDetailChips span{padding:10px 15px;border:1px solid rgba(255,255,255,.32);background:rgba(0,0,0,.20);border-radius:25px;font-size:12px;color:#fff}
+.jeDetailBody{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.7fr);gap:8%;padding:100px 6%}
+.jeDetailArticle h2{font-size:clamp(32px,3vw,47px);margin:17px 0 23px;letter-spacing:-1px}
+.jeDetailArticle>p{color:#78716e;font-size:15px;line-height:1.95;margin-bottom:27px}
+.jeDetailArticle h3{font-size:25px;margin:36px 0 15px}
+.jeDetailStoryImage{display:flex;justify-content:center;align-items:center;background:#faf8f6;padding:28px;min-height:330px;border-radius:17px}
+.jeDetailStoryImage img{max-width:100%;max-height:480px;object-fit:contain;border-radius:10px;box-shadow:0 10px 25px rgba(30,24,22,.1)}
+.jeDetailNotice{border-left:3px solid #CE1126;background:#fff3f4;padding:15px 19px;color:#724046!important;border-radius:0 9px 9px 0}
+.jeDetailBooking{position:sticky;top:105px;align-self:start;border:1px solid #eae5e2;border-radius:17px;padding:31px;background:#faf9f7;box-shadow:0 10px 30px rgba(0,0,0,.04)}
+.jeDetailInfoItem{padding:22px 0;border-bottom:1px solid #e5dfdc;display:flex;flex-direction:column;gap:7px}
+.jeDetailInfoItem>span{color:#8a807c;font-size:12px}
+.jeDetailInfoItem>strong{font-size:16px;color:#26201e;line-height:1.5}
+.jeDetailOfficial,.jeDetailCalendar,.jeDetailReturn{display:block;text-align:center;border-radius:9px;padding:16px 12px;margin-top:20px;font-weight:750;font-size:13px;transition:.2s}
+.jeDetailOfficial{background:#CE1126;color:#fff!important}
+.jeDetailOfficial:hover{background:#A50E1E}
+.jeDetailCalendar{border:1px solid #ded5d0;color:#292321;background:#fff}
+.jeDetailCalendar:hover,.jeDetailReturn:hover{color:#CE1126;border-color:#CE1126}
+.jeDetailReturn{font-size:12px;color:#777;margin-top:10px}
+.jeMoreEvents{max-width:1320px;padding:0 6% 105px;margin:0 auto}
+.jeMoreHead{margin-bottom:33px}
+.jeMoreHead h2{font-size:clamp(30px,3.5vw,45px);letter-spacing:-1px;margin:11px 0}
+
+/* Use existing theme toggle, without changing the established palette. */
+.jePage.darkTheme{background:#181717;color:#f3eeee}
+.jePage.darkTheme .jeDiscover,.jePage.darkTheme .jeDetailBody,.jePage.darkTheme .jeMoreEvents{background:#181717}
+.jePage.darkTheme .jeSectionTitle h2,.jePage.darkTheme .jeResultsTop h3,.jePage.darkTheme .jeMoreHead h2,.jePage.darkTheme .jeDetailArticle h2,.jePage.darkTheme .jeDetailArticle h3{color:#f3eeee}
+.jePage.darkTheme .jeSidebar,.jePage.darkTheme .jeDetailBooking,.jePage.darkTheme .jeEventCard{background:#282323;border-color:#4a3938}
+.jePage.darkTheme .jeFilterGroup,.jePage.darkTheme .jeFilterSearch,.jePage.darkTheme .jeFilterTop,.jePage.darkTheme .jeResultsTop,.jePage.darkTheme .jeDetailInfoItem{border-color:#493b39}
+.jePage.darkTheme .jeFilterTop h3,.jePage.darkTheme .jeFilterGroup legend,.jePage.darkTheme .jeCardInfo h3,.jePage.darkTheme .jeDetailInfoItem strong{color:#f3eeee}
+.jePage.darkTheme .jeCheck,.jePage.darkTheme .jeSearchWrap,.jePage.darkTheme .jeMonthTab,.jePage.darkTheme .jeSortControl select,.jePage.darkTheme .jeResetFilters,.jePage.darkTheme .jePagination button,.jePage.darkTheme .jeDetailCalendar{background:#332c2b;border-color:#534341;color:#eee}
+.jePage.darkTheme .jeCheck:has(input:checked),.jePage.darkTheme .jeMonthTab.isActive,.jePage.darkTheme .jePagination button.isCurrent{background:#CE1126;color:#fff}
+.jePage.darkTheme .jeCardPlace,.jePage.darkTheme .jeCardSummary,.jePage.darkTheme .jeDetailArticle>p,.jePage.darkTheme .jeSectionTitle p{color:#b7abaa}
+.jePage.darkTheme .jeCardTags span{background:#433735;color:#e8d7d5}
+.jePage.darkTheme .jeSearchWrap input{color:#fff}
+.jePage.darkTheme .jeDetailStoryImage{background:#282323}
+.jePage.darkTheme .jeEmptyState{background:#282323;border-color:#493b39}
+
+@media(max-width:1350px){
+ .jeEventsLayout{grid-template-columns:260px minmax(0,1fr);gap:26px}
+ .jeCardGrid{gap:20px 16px}
+ .jeCardPicture{height:205px}
+ .jeCardInfo{padding:20px 17px}
+ .jeCardInfo h3{font-size:18px}
+}
+@media(max-width:1080px){
+ .jeEventsLayout{grid-template-columns:255px minmax(0,1fr)}
+ .jeCardGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jeCardPicture{height:235px}
+ .jeHeroInner{padding-top:185px}
+ .jeHeroCaption h1{font-size:60px}
+}
+@media(max-width:760px){
+ .jeHero{height:730px;min-height:630px}
+ .jeHeroInner{padding:155px 6% 35px}
+ .jeHeroCaption{min-height:300px}
+ .jeHeroCaption h1{font-size:clamp(35px,8vw,55px);letter-spacing:-1px}
+ .jeHeroText{font-size:14px}
+ .jeHeroFacts{font-size:12px}
+ .jeHeroDot{width:25px}
+ .jeHeroArrows button{width:45px;height:45px}
+ .jeDiscover{padding:75px 4%}
+ .jeEventsLayout{grid-template-columns:1fr}
+ .jeSidebar{position:static}
+ .jeCheckGroup{gap:9px}
+ .jeCardGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jeDetailBody{grid-template-columns:1fr;gap:30px;padding:65px 5%}
+ .jeDetailBooking{position:static}
+ .jeMoreEvents{padding:0 5% 75px}
+ .jeDetailHeroContent{bottom:10%}
+}
+@media(max-width:550px){
+ .jeHeroInner{padding-top:135px}
+ .jeHeroBottom{align-items:center}
+ .jeHeroProgress{max-width:60%;gap:4px}
+ .jeHeroDot{min-width:18px;width:19px}
+ .jeHeroEdition{margin-top:16px}
+ .jeHeroCaption h1{font-size:36px}
+ .jeHeroLink{padding:13px 17px}
+ .jeSectionTitle h2{letter-spacing:-1px}
+ .jeMonthTab{font-size:11px;padding:11px 14px}
+ .jeResultsTop{align-items:start;flex-direction:column;gap:18px}
+ .jeCardGrid{grid-template-columns:1fr}
+ .jeCardPicture{height:240px}
+ .jeCardInfo h3{min-height:0;font-size:22px}
+ .jeCardSummary{min-height:0}
+ .jeDetailHero{min-height:620px}
+ .jeDetailHeroContent h1{font-size:36px}
+ .jeDetailIntro{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.jeHeroSlide,.jeEventCard,.jeCardPicture img,.jeHeroLink,.jeHeroArrows button{transition:none!important}}

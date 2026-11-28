@@ -1,0 +1,96 @@
+/* ==============================================================
+   VISIT JORDAN — GETTING AROUND
+   Uses the existing landingPage.css for the site's real header/footer.
+   Only ga-prefixed classes are page-specific.
+   ================================================================ */
+:root {--gaRed:#ce1126;--gaWine:#9b1b30;--gaDark:#171717;--gaCream:#faf8f5;--gaMuted:#766f69;--gaLine:#e9e3de;}
+html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;color:var(--gaDark);background:#fff}button{font-family:inherit}img{display:block;max-width:100%}.gaSkip{position:absolute;left:12px;top:-60px;z-index:1000;padding:12px;background:white;color:#171717}.gaSkip:focus{top:12px}
+/* Exactly sized and non-fixed like the existing landing navbar */
+.siteHeader{position:absolute;inset:0 0 auto;z-index:200;color:#fff}
+.siteHeader .topBar{min-height:38px;padding:8px 5%}
+.siteHeader .mainNavbar{position:relative;min-height:88px;padding:12px 5%;background:transparent}
+.siteHeader .mainNavbar.isScrolled{position:relative;background:transparent;box-shadow:none;min-height:88px}
+.siteHeader .navLinks{gap:clamp(20px,2.35vw,42px)}
+.siteHeader .navLinks .gaNavPending{font-size:13px;font-weight:600;display:block;color:#fff;opacity:.85}
+.siteHeader:has(.aboutDetails[open]) .gaNavPending{color:#171717}
+.siteHeader .languageMenu{z-index:1000}
+/* Hero: same visual hierarchy, subdued red overlay, local screenshot photo */
+.gaHero{height:570px;min-height:500px;position:relative;background:#334251;isolation:isolate;overflow:hidden;color:white}
+.gaHeroImage{position:absolute;inset:0;background-image:url('../planImage/gettingAround/navBar.png');background-position:center 54%;background-size:cover;z-index:-3;transform:scale(1.02)}
+.gaHeroShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,23,.76) 0%,rgba(14,24,29,.53) 41%,rgba(13,20,26,.10) 100%),linear-gradient(180deg,rgba(7,10,16,.45),transparent 40%,rgba(5,8,10,.34));z-index:-2}
+.gaHeroContent{position:absolute;left:8%;bottom:95px;max-width:690px}
+.gaHeroKicker{font-size:11px;color:#f2c2c8;font-weight:700;letter-spacing:3.5px;margin:0 0 16px}
+.gaHero h1{font-size:clamp(56px,6.1vw,97px);line-height:1.05;letter-spacing:-3px;font-weight:700;margin:0 0 19px}
+.gaHero h1 span{color:#ffbdc7}.gaHeroContent>p:last-child{font-size:17px;line-height:1.8;color:#f4f0ee;max-width:590px;font-weight:400}
+.gaContainer{width:min(1190px,90%);margin:0 auto}.gaBreadcrumb{border-bottom:1px solid var(--gaLine);background:#fff}.gaBreadcrumb .gaContainer{display:flex;align-items:center;gap:13px;height:57px;font-size:12px;color:#89827e}.gaBreadcrumb a{color:#7a7774}.gaBreadcrumb a:hover{color:var(--gaRed)}.gaBreadcrumb strong{color:#333;font-weight:600}
+.gaIntro{text-align:center;padding:93px 0 100px;max-width:900px}.gaOverline{color:var(--gaRed);font-size:11px;letter-spacing:2.5px;font-weight:800;display:block}.gaIntro h2,.gaSectionHead h2,.gaTipsHeading h2{font-size:clamp(34px,4vw,53px);line-height:1.2;margin:20px 0;font-weight:600;letter-spacing:-1.6px}.gaIntro h2 em,.gaSectionHead h2 em,.gaTipsHeading h2 em,.gaPanelIntro h3 em{font-style:normal;color:var(--gaRed)}.gaIntro>p{color:#736b65;font-size:17px;line-height:1.85;max-width:740px;margin:0 auto}
+/* Editorial tab bar inspired by the horizontal Qatar reference */
+.gaTransport{padding:85px 0 115px;background:var(--gaCream)}.gaSectionHead{text-align:center;margin-bottom:38px}.gaSectionHead h2{margin-bottom:0}.gaTabScroller{overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid #ded7d1}.gaTabs{display:flex;justify-content:space-between;align-items:stretch;min-width:760px;gap:0}.gaTab{flex:1;background:transparent;border:0;border-bottom:2px solid transparent;color:#8d8782;padding:21px 14px;font-size:14px;white-space:nowrap;font-weight:500;transition:color .18s,border-color .18s;cursor:pointer;margin-bottom:-1px}.gaTab:hover,.gaTab.isActive{color:#9b1b30}.gaTab.isActive{border-bottom-color:var(--gaRed)}.gaTab:focus-visible{outline:2px solid var(--gaRed);outline-offset:-3px}
+.gaPanel{padding-top:65px;animation:gaFade .3s ease}.gaPanel[hidden]{display:none!important}@keyframes gaFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.gaPanelIntro{text-align:center;max-width:770px;margin:0 auto 49px}.gaEyebrow{display:block;color:var(--gaRed);font-size:11px;font-weight:700;letter-spacing:2.3px}.gaPanelIntro h3{font-size:clamp(31px,3vw,43px);line-height:1.2;letter-spacing:-1.15px;font-weight:600;margin:15px 0 15px}.gaPanelIntro p{font-size:15px;color:var(--gaMuted);line-height:1.9;margin:0}
+/* Public transport featured cards */
+.gaBusHighlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:29px;margin:0 0 27px}.gaFeatureCard{background:white;overflow:hidden;border:1px solid #ebe5df;transition:transform .25s,box-shadow .25s}.gaFeatureCard:hover,.gaSmallCard:hover,.gaAppCard:hover{transform:translateY(-4px);box-shadow:0 16px 37px rgba(40,27,18,.09)}.gaFeaturePhoto{height:292px;background:#e6e7e6;overflow:hidden}.gaFeaturePhoto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gaFeatureCard:hover img,.gaSmallCard:hover img{transform:scale(1.05)}.gaFeatureBody{padding:32px 31px 34px}.gaCardIndex{font-size:10px;letter-spacing:1.9px;font-weight:700;color:var(--gaRed)}.gaFeatureBody h4,.gaSmallCard h4,.gaTextCard h4{font-size:26px;letter-spacing:-.7px;margin:11px 0 15px;font-weight:700}.gaFeatureBody p,.gaSmallCard p,.gaTextCard p{font-size:14px;line-height:1.85;color:var(--gaMuted);margin:0 0 20px}.gaTextLink{display:inline-flex;gap:14px;align-items:center;color:var(--gaWine);font-size:13px;font-weight:700;border-bottom:1px solid #c89ca3;padding:4px 0 8px;text-decoration:none}.gaTextLink:hover{border-bottom-color:var(--gaRed);color:var(--gaRed)}
+.gaThreeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.gaSmallCard{background:#fff;border:1px solid #ebe5df;overflow:hidden;transition:transform .25s,box-shadow .25s}.gaSmallImage{height:183px;overflow:hidden;background:#ebe7e3}.gaSmallImage img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gaSmallContent{padding:25px 22px 27px}.gaSmallCard h4{font-size:21px;margin:12px 0}.gaSmallCard p{font-size:13px}.gaJettCard{position:relative;background:#521f2f;color:white;display:flex;flex-direction:column;justify-content:flex-end;min-height:345px}.gaJettCard .gaSmallContent{position:relative;z-index:2}.gaJettCard .gaSimpleIcon{font-size:88px;color:#ffffff18;line-height:1;position:absolute;right:23px;top:13px}.gaJettCard .gaCardIndex{color:#f3bec7}.gaJettCard p{color:#f2dce0}.gaJettCard .gaTextLink{color:white;border-color:#ffffff80}
+.gaInfoStrip{display:flex;align-items:flex-start;gap:14px;padding:21px 25px;margin-top:28px;background:#fff;border-left:3px solid var(--gaRed)}.gaInfoStrip>span{font-size:20px;color:var(--gaRed)}.gaInfoStrip p{margin:0;font-size:13px;line-height:1.85;color:#766a62}.gaInfoStrip strong{color:#2f2926}.gaInlineSwitch{background:transparent;color:var(--gaWine);text-decoration:underline;border:0;font-size:inherit;padding:0;font-weight:600;cursor:pointer}
+/* Editorial Taxi, Car and Airport panels */
+.gaEditorial{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:clamp(40px,5.5vw,84px);align-items:center}.gaEditorialPhoto{height:475px;position:relative;background:#e7ded6;overflow:hidden;border-radius:5px}.gaEditorialPhoto img{width:100%;height:100%;object-fit:cover}.gaImageLabel{position:absolute;bottom:19px;left:20px;background:#171717d9;color:white;padding:12px 14px;font-size:10px;font-weight:700;letter-spacing:1.7px}.gaEditorialBody h4{font-size:clamp(29px,3.2vw,43px);font-weight:600;line-height:1.25;letter-spacing:-1px;margin:15px 0 17px}.gaEditorialBody>p{line-height:1.9;color:var(--gaMuted);font-size:15px}.gaFactList{margin-top:28px}.gaFactList>div{display:flex;gap:17px;border-top:1px solid #ded6cf;padding:15px 0}.gaFactList span{font-size:12px;font-weight:800;color:var(--gaRed);padding-top:4px}.gaFactList p{margin:0;color:#756b64;font-size:13px;line-height:1.7}.gaFactList strong{color:#2e2926}
+.gaButtonLink{display:inline-flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 19px;background:var(--gaWine);color:white;font-size:13px;font-weight:700;margin-top:21px;border-radius:3px;text-decoration:none}.gaButtonLink:hover{background:#721428;color:#fff}.gaSecondaryLink{color:var(--gaWine);font-weight:700;font-size:13px;border-bottom:1px solid #ba9b9e;padding:8px 0}.gaAirportActions{display:flex;align-items:center;flex-wrap:wrap;gap:24px}.gaAirportEditorial{margin-bottom:29px}.gaAirportCards .gaTextCard{border:1px solid #e9e2dd;background:white;padding:29px 24px;min-height:245px}.gaTextCard h4{font-size:19px}.gaTextCard p{font-size:13px}.gaCardLinks{display:flex;gap:16px;flex-wrap:wrap}.gaCardLinks a{color:var(--gaWine);font-weight:700;font-size:13px}
+/* Smart transportation brand grid */
+.gaAppGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}.gaAppCard{background:white;border:1px solid #ebe6e1;text-align:center;padding:28px 14px 25px;transition:transform .25s,box-shadow .25s;min-width:0}.gaAppLogo{height:110px;width:110px;max-width:100%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:#fff}.gaAppLogo img{width:100%;height:100%;object-fit:contain}.gaAppCard h4{font-size:20px;margin:0 0 8px}.gaAppCard>span{font-size:12px;color:#8d817a;display:block}.gaAppCard a{display:inline-block;color:var(--gaWine);font-size:12px;border-bottom:1px solid #d3b5b8;font-weight:700;margin-top:22px;padding-bottom:5px}.gaAppCard a:hover{color:var(--gaRed)}
+/* Always-visible travel tips and ending photograph */
+.gaTips{padding:95px 0 100px;background:white}.gaTipsHeading{text-align:center;margin-bottom:55px}.gaTipsHeading h2{margin-bottom:12px}.gaTipsHeading p{font-size:15px;color:#847b75}.gaTipsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px}.gaTip{border-top:2px solid #d8c1c2;padding-top:25px}.gaTip>span{font-size:14px;color:var(--gaRed);font-weight:800;letter-spacing:2px}.gaTip h3{font-size:19px;font-weight:700;margin:22px 0 13px}.gaTip p{font-size:14px;line-height:1.8;color:#81766e;margin:0}.gaBottomPhoto{min-height:285px;background-image:linear-gradient(90deg,#1c1720b5,#31242c3b),url('../planImage/gettingAround/royal.png');background-size:cover;background-position:center 55%;display:flex;align-items:center;padding:50px 8%;color:white}.gaBottomOverlay span{letter-spacing:3px;font-size:11px;font-weight:700;color:#f6b9c5}.gaBottomOverlay p{font-size:clamp(23px,3vw,38px);line-height:1.25;font-weight:600;margin:15px 0 0}
+/* The footer comes from the actual landing file and retains its styling. */
+.siteFooter{position:relative}
+@media(max-width:1120px){.gaAppGrid{grid-template-columns:repeat(3,1fr)}.gaThreeGrid{gap:16px}.gaContainer{width:min(1190px,92%)}.siteHeader .navLinks{gap:17px}}
+@media(max-width:1050px){.siteHeader .navLinks{display:none}.siteHeader .navLinks.isOpen{display:flex}.siteHeader .menuToggleBtn{display:block}.siteHeader .mainNavbar{min-height:76px}.gaHero{height:520px}.gaHeroContent{bottom:72px}.gaBusHighlights{gap:20px}.gaThreeGrid{grid-template-columns:repeat(2,1fr)}.gaJettCard{min-height:320px}.gaTipsGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:750px){.gaContainer{width:calc(100% - 40px)}.gaHero{height:560px}.gaHeroContent{left:6%;right:6%;bottom:78px}.gaHero h1{font-size:clamp(50px,11vw,76px)}.gaHeroContent>p:last-child{font-size:15px}.gaIntro{padding:65px 0 75px}.gaIntro>p{font-size:15px}.gaTransport{padding:65px 0 75px}.gaPanel{padding-top:40px}.gaBusHighlights{grid-template-columns:1fr}.gaFeaturePhoto{height:250px}.gaThreeGrid{grid-template-columns:1fr}.gaJettCard{min-height:300px}.gaEditorial{grid-template-columns:1fr;gap:32px}.gaEditorialPhoto{height:360px}.gaAppGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gaTips{padding:70px 0}.gaBottomPhoto{min-height:225px}.gaAirportActions{gap:12px}}
+@media(max-width:430px){.gaTab{padding:17px 12px}.gaHero h1{font-size:48px}.gaFeatureBody{padding:23px}.gaAppLogo{height:88px;width:88px}.gaAppCard{padding:18px 9px}.gaAppCard h4{font-size:17px}.gaTipsGrid{grid-template-columns:1fr}.gaEditorialPhoto{height:290px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gaPanel{animation:none!important}*,*::before,*::after{transition:none!important}}
+
+
+/* Public transport — JETT removed: two even shared-transport cards */
+.gaPublicSharedGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin:0 auto}
+.gaPublicSharedGrid .gaSmallImage{height:230px}
+.gaPublicSharedGrid .gaSmallCard{min-width:0}
+
+/* 25 car-rental providers — cohesive with the landing's Visit Jordan palette */
+.gaRentalDirectory{margin-top:70px}
+.gaRentalTop{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.gaRentalTop h4{font-size:clamp(28px,3.4vw,44px);margin:12px 0 10px;letter-spacing:-1px;line-height:1.2;font-weight:650}
+.gaRentalTop h4 em{color:var(--gaWine);font-style:normal}
+.gaRentalTop p{color:var(--gaMuted);font-size:14px;line-height:1.7;margin:0}
+.gaRentalTotal{display:flex;flex-direction:column;align-items:center;padding-left:26px;border-left:1px solid #dfd5ce;flex-shrink:0}
+.gaRentalTotal strong{color:var(--gaWine);font-size:42px;line-height:1;font-weight:600}
+.gaRentalTotal small{font-size:10px;letter-spacing:1.8px;color:#8f8075;margin-top:7px;font-weight:700}
+.gaRentalControls{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,1fr);gap:18px;margin-bottom:24px;padding:23px 27px;background:#fff;border:1px solid #e8e1da}
+.gaRentalControl{min-width:0}
+.gaRentalControl label{display:block;font-size:10px;font-weight:700;letter-spacing:1.15px;color:#6d625c;margin-bottom:10px}
+.gaRentalControl input,.gaRentalControl select{height:46px;width:100%;font:inherit;font-size:13px;outline:0;border:1px solid #e1d9d2;background:#fff;padding:0 14px;color:#2c2826;border-radius:3px}
+.gaRentalControl input:focus-visible,.gaRentalControl select:focus-visible{border-color:var(--gaWine);box-shadow:0 0 0 3px #9b1b3022}
+.gaRentalGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.gaRentalCard{min-width:0;display:flex;flex-direction:column;align-items:stretch;text-align:center;background:#fff;border:1px solid #ebe2dc;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.gaRentalCard:hover{transform:translateY(-4px);border-color:#d7bbb4;box-shadow:0 16px 36px #44272113}
+.gaRentalLogo{height:140px;display:grid;place-items:center;padding:28px 17px 17px;background:#fff}
+.gaRentalLogo img{max-width:100%;max-height:92px;object-fit:contain}
+.gaRentalCard h5{font-size:17px;line-height:1.25;min-height:43px;display:flex;align-items:center;justify-content:center;margin:0 14px 10px;font-weight:700;color:#242121}
+.gaRentalCities{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;margin-bottom:15px}
+.gaRentalCityTag{color:#705f58;background:#f7f2ee;padding:6px 9px;font-size:11px;border-radius:2px}
+.gaRentalKind{font-size:11px;color:#886c65;margin:0 15px 15px;line-height:1.5;min-height:16px}
+.gaRentalCardFooter{border-top:1px solid #efe9e3;padding:16px 12px;margin-top:auto}
+.gaRentalCardFooter a{color:var(--gaWine);font-size:12px;font-weight:700;text-decoration:none}
+.gaRentalCardFooter a:hover{text-decoration:underline;color:var(--gaRed)}
+.gaRentalCardFooter span{display:block;color:#9a8f88;font-size:11px;line-height:1.4}
+.gaRentalNote{display:flex;gap:12px;background:#fff;padding:22px 24px;border-left:3px solid var(--gaWine);margin-top:26px}
+.gaRentalNote>span{color:var(--gaWine);font-size:20px}
+.gaRentalNote p{font-size:12px;line-height:1.85;color:#756a65;margin:0}
+.gaRentalEmpty{text-align:center;color:#847770;background:#fff;padding:34px 18px;font-size:14px}
+
+/* Footer: copy the actual landing footer layout, independent of transport sections */
+.siteFooter{display:block;background:#171717;color:#fff;padding:56px 6% 24px;border-top:3px solid #ce1126;position:relative}
+.siteFooter .footerContainer{width:100%;max-width:1200px;margin:0 auto}
+.siteFooter .footerTop{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.15)}
+.siteFooter .footerNavigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding:36px 0 40px}
+.siteFooter .footerColumn{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.siteFooter .footerBottom{border-top:1px solid rgba(255,255,255,.15);padding-top:24px;text-align:center}
+@media(max-width:1120px){.gaRentalGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){.gaPublicSharedGrid{grid-template-columns:1fr}.gaRentalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gaRentalControls{grid-template-columns:1fr;padding:19px}.gaRentalDirectory{margin-top:52px}.gaRentalTotal strong{font-size:32px}.siteFooter .footerTop{flex-direction:column;gap:24px}.siteFooter .footerNavigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+@media(max-width:440px){.gaRentalGrid{gap:11px}.gaRentalLogo{height:112px;padding:18px 10px 12px}.gaRentalLogo img{max-height:75px}.gaRentalCard h5{font-size:14px;margin:0 9px 12px}.gaRentalCityTag{font-size:10px;padding:5px 6px}.gaRentalCities{padding:0 5px}.gaRentalCardFooter{padding:12px 7px}.gaRentalTop{align-items:center}.gaRentalTotal{padding-left:12px}.siteFooter .footerNavigation{grid-template-columns:1fr}}

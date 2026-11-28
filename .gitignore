@@ -1,0 +1,6 @@
+
+*.zip
+desktop.ini
+Thumbs.db
+.env
+.env.*
