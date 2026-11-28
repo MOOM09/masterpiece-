@@ -1,0 +1,44 @@
+/.phpunit.cache
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/auth.json
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+# Environment files
+.env.*
+!.env.example
+
+# Browser testing reports
+/playwright-report/
+/test-results/
+/playwright/.auth/
+
+# Temporary development files
+/VisitJordan-AdminAPI/
+/VisitJordan-Database/
+/generate-admin-api.php
+/browser-testing-source.txt
+/project-testing-source.txt
+/visitJordan.zip
+
+# Local database files
+/database/*.sqlite
+/database/*.sqlite-*
+*.zip

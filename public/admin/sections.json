@@ -1,0 +1,1080 @@
+{
+  "governorates": {
+    "label": "Governorates",
+    "group": "Discover Jordan",
+    "columns": [
+      "id",
+      "name",
+      "slug",
+      "is_active"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "description",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "images",
+        "type": "list",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "slug",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "latitude",
+        "type": "number",
+        "required": false,
+        "step": "any"
+      },
+      {
+        "key": "longitude",
+        "type": "number",
+        "required": false,
+        "step": "any"
+      }
+    ],
+    "filters": {
+      "is_active": [
+        "0",
+        "1"
+      ]
+    },
+    "action": null
+  },
+  "place-categories": {
+    "label": "Place categories",
+    "group": "Discover Jordan",
+    "columns": [
+      "id",
+      "name",
+      "slug",
+      "is_active"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "slug",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      }
+    ],
+    "filters": {
+      "is_active": [
+        "0",
+        "1"
+      ]
+    },
+    "action": null
+  },
+  "places": {
+    "label": "Places",
+    "group": "Discover Jordan",
+    "columns": [
+      "id",
+      "name",
+      "governorate.name",
+      "entrance_fee",
+      "is_active"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "description",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "images",
+        "type": "list",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "slug",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "governorate_id",
+        "type": "relation",
+        "required": true,
+        "endpoint": "governorates"
+      },
+      {
+        "key": "address",
+        "type": "translation",
+        "required": false
+      },
+      {
+        "key": "google_maps_url",
+        "type": "url",
+        "required": false
+      },
+      {
+        "key": "latitude",
+        "type": "number",
+        "required": false,
+        "step": "any"
+      },
+      {
+        "key": "longitude",
+        "type": "number",
+        "required": false,
+        "step": "any"
+      },
+      {
+        "key": "entrance_fee",
+        "type": "number",
+        "required": false,
+        "step": "0.001",
+        "min": 0
+      },
+      {
+        "key": "category_ids",
+        "type": "relations",
+        "required": false,
+        "endpoint": "place-categories"
+      }
+    ],
+    "filters": {
+      "is_active": [
+        "0",
+        "1"
+      ]
+    },
+    "action": null
+  },
+  "foods": {
+    "label": "Our cuisine",
+    "group": "Discover Jordan",
+    "columns": [
+      "id",
+      "name",
+      "is_active"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "description",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "images",
+        "type": "list",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "youtube_url",
+        "type": "url",
+        "required": false
+      }
+    ],
+    "filters": {
+      "is_active": [
+        "0",
+        "1"
+      ]
+    },
+    "action": null
+  },
+  "traditions": {
+    "label": "Our traditions",
+    "group": "Discover Jordan",
+    "columns": [
+      "id",
+      "name",
+      "occasion",
+      "is_active"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "description",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "images",
+        "type": "list",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "occasion",
+        "type": "translation",
+        "required": false
+      }
+    ],
+    "filters": {
+      "is_active": [
+        "0",
+        "1"
+      ]
+    },
+    "action": null
+  },
+  "events": {
+    "label": "Jordan events",
+    "group": "Events",
+    "columns": [
+      "id",
+      "name",
+      "governorate.name",
+      "start_date",
+      "is_trending",
+      "is_active"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "description",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "images",
+        "type": "list",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "slug",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "governorate_id",
+        "type": "relation",
+        "required": true,
+        "endpoint": "governorates"
+      },
+      {
+        "key": "start_date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "end_date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "start_time",
+        "type": "time",
+        "required": false
+      },
+      {
+        "key": "end_time",
+        "type": "time",
+        "required": false
+      },
+      {
+        "key": "location",
+        "type": "translation",
+        "required": false
+      },
+      {
+        "key": "google_maps_url",
+        "type": "url",
+        "required": false
+      },
+      {
+        "key": "event_url",
+        "type": "url",
+        "required": false
+      },
+      {
+        "key": "is_free",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "ticket_price",
+        "type": "number",
+        "required": false,
+        "step": "0.001",
+        "min": 0
+      },
+      {
+        "key": "is_trending",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      {
+        "key": "category_ids",
+        "type": "relations",
+        "required": false,
+        "endpoint": "event-categories"
+      }
+    ],
+    "filters": {
+      "is_active": [
+        "0",
+        "1"
+      ],
+      "is_trending": [
+        "0",
+        "1"
+      ],
+      "is_free": [
+        "0",
+        "1"
+      ]
+    },
+    "action": null
+  },
+  "event-categories": {
+    "label": "Event categories",
+    "group": "Events",
+    "columns": [
+      "id",
+      "name",
+      "slug",
+      "is_active"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "slug",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      }
+    ],
+    "filters": {
+      "is_active": [
+        "0",
+        "1"
+      ]
+    },
+    "action": null
+  },
+  "hotels": {
+    "label": "Hotels",
+    "group": "Travel services",
+    "columns": [
+      "id",
+      "name",
+      "governorate.name",
+      "stars",
+      "approval_status"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "description",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "images",
+        "type": "list",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "owner_id",
+        "type": "relation",
+        "required": false,
+        "endpoint": "owners"
+      },
+      {
+        "key": "governorate_id",
+        "type": "relation",
+        "required": true,
+        "endpoint": "governorates"
+      },
+      {
+        "key": "address",
+        "type": "translation",
+        "required": false
+      },
+      {
+        "key": "google_maps_url",
+        "type": "url",
+        "required": false
+      },
+      {
+        "key": "latitude",
+        "type": "number",
+        "required": false,
+        "step": "any"
+      },
+      {
+        "key": "longitude",
+        "type": "number",
+        "required": false,
+        "step": "any"
+      },
+      {
+        "key": "email",
+        "type": "email",
+        "required": false
+      },
+      {
+        "key": "phone",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "website_url",
+        "type": "url",
+        "required": false
+      },
+      {
+        "key": "external_id",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "external_provider",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "stars",
+        "type": "number",
+        "required": false,
+        "min": 1,
+        "max": 5
+      }
+    ],
+    "filters": {
+      "approval_status": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "is_active": [
+        "0",
+        "1"
+      ]
+    },
+    "action": "approval"
+  },
+  "restaurants": {
+    "label": "Restaurants",
+    "group": "Travel services",
+    "columns": [
+      "id",
+      "name",
+      "governorate.name",
+      "average_meal_price",
+      "approval_status"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "description",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "images",
+        "type": "list",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "owner_id",
+        "type": "relation",
+        "required": false,
+        "endpoint": "owners"
+      },
+      {
+        "key": "governorate_id",
+        "type": "relation",
+        "required": true,
+        "endpoint": "governorates"
+      },
+      {
+        "key": "address",
+        "type": "translation",
+        "required": false
+      },
+      {
+        "key": "google_maps_url",
+        "type": "url",
+        "required": false
+      },
+      {
+        "key": "latitude",
+        "type": "number",
+        "required": false,
+        "step": "any"
+      },
+      {
+        "key": "longitude",
+        "type": "number",
+        "required": false,
+        "step": "any"
+      },
+      {
+        "key": "email",
+        "type": "email",
+        "required": false
+      },
+      {
+        "key": "phone",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "website_url",
+        "type": "url",
+        "required": false
+      },
+      {
+        "key": "external_id",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "external_provider",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "cuisine_type",
+        "type": "translation",
+        "required": false
+      },
+      {
+        "key": "average_meal_price",
+        "type": "number",
+        "required": false,
+        "step": "0.001",
+        "min": 0
+      }
+    ],
+    "filters": {
+      "approval_status": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "is_active": [
+        "0",
+        "1"
+      ]
+    },
+    "action": "approval"
+  },
+  "companies": {
+    "label": "Companies",
+    "group": "Travel services",
+    "columns": [
+      "id",
+      "name",
+      "type",
+      "email",
+      "approval_status"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "description",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "images",
+        "type": "list",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "owner_id",
+        "type": "relation",
+        "required": false,
+        "endpoint": "owners"
+      },
+      {
+        "key": "email",
+        "type": "email",
+        "required": false
+      },
+      {
+        "key": "phone",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "website_url",
+        "type": "url",
+        "required": false
+      },
+      {
+        "key": "type",
+        "type": "select",
+        "required": true,
+        "options": [
+          "airline",
+          "tourism",
+          "transportation"
+        ]
+      }
+    ],
+    "filters": {
+      "approval_status": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "type": [
+        "airline",
+        "tourism",
+        "transportation"
+      ]
+    },
+    "action": "approval"
+  },
+  "tour-guides": {
+    "label": "Tour guides",
+    "group": "Travel services",
+    "columns": [
+      "id",
+      "first_name",
+      "last_name",
+      "price",
+      "approval_status"
+    ],
+    "fields": [
+      {
+        "key": "owner_id",
+        "type": "relation",
+        "required": true,
+        "endpoint": "owners"
+      },
+      {
+        "key": "first_name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "last_name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "email",
+        "type": "email",
+        "required": false
+      },
+      {
+        "key": "phone",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "bio",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "qualification",
+        "type": "translation",
+        "required": false
+      },
+      {
+        "key": "license_number",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "years_of_experience",
+        "type": "number",
+        "required": false,
+        "min": 0,
+        "default": 0
+      },
+      {
+        "key": "languages",
+        "type": "list",
+        "required": true
+      },
+      {
+        "key": "price",
+        "type": "number",
+        "required": true,
+        "step": "0.001",
+        "min": 0
+      },
+      {
+        "key": "price_unit",
+        "type": "select",
+        "required": true,
+        "options": [
+          "hour",
+          "day"
+        ]
+      },
+      {
+        "key": "images",
+        "type": "list",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "place_ids",
+        "type": "relations",
+        "required": false,
+        "endpoint": "places"
+      }
+    ],
+    "filters": {
+      "approval_status": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "action": "approval"
+  },
+  "tourism-programs": {
+    "label": "Tourism programs",
+    "group": "Travel services",
+    "columns": [
+      "id",
+      "name",
+      "company.name",
+      "duration_days",
+      "price_per_person",
+      "approval_status"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "description",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "images",
+        "type": "list",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      {
+        "key": "company_id",
+        "type": "relation",
+        "required": true,
+        "endpoint": "companies"
+      },
+      {
+        "key": "duration_days",
+        "type": "number",
+        "required": true,
+        "min": 1
+      },
+      {
+        "key": "price_per_person",
+        "type": "number",
+        "required": true,
+        "step": "0.001",
+        "min": 0
+      },
+      {
+        "key": "capacity",
+        "type": "number",
+        "required": false,
+        "min": 1
+      }
+    ],
+    "filters": {
+      "approval_status": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "action": "approval"
+  },
+  "program-activities": {
+    "label": "Program activities",
+    "group": "Travel services",
+    "columns": [
+      "id",
+      "name",
+      "tourism_program.name",
+      "day_number",
+      "activity_order"
+    ],
+    "fields": [
+      {
+        "key": "tourism_program_id",
+        "type": "relation",
+        "required": true,
+        "endpoint": "tourism-programs"
+      },
+      {
+        "key": "place_id",
+        "type": "relation",
+        "required": false,
+        "endpoint": "places"
+      },
+      {
+        "key": "day_number",
+        "type": "number",
+        "required": true,
+        "min": 1
+      },
+      {
+        "key": "activity_order",
+        "type": "number",
+        "required": true,
+        "min": 1
+      },
+      {
+        "key": "name",
+        "type": "translation",
+        "required": true
+      },
+      {
+        "key": "description",
+        "type": "translation-long",
+        "required": false
+      }
+    ],
+    "filters": {},
+    "action": null
+  },
+  "users": {
+    "label": "Users",
+    "group": "Management",
+    "columns": [
+      "id",
+      "first_name",
+      "last_name",
+      "email",
+      "role",
+      "is_active"
+    ],
+    "fields": null,
+    "filters": {
+      "role": [
+        "admin",
+        "owner",
+        "user"
+      ],
+      "is_active": [
+        "0",
+        "1"
+      ]
+    },
+    "action": "status"
+  },
+  "owners": {
+    "label": "Owner requests",
+    "group": "Management",
+    "columns": [
+      "id",
+      "business_name",
+      "user.email",
+      "approval_status"
+    ],
+    "fields": null,
+    "filters": {
+      "approval_status": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "action": "approval"
+  },
+  "bookings": {
+    "label": "Bookings",
+    "group": "Operations",
+    "columns": [
+      "id",
+      "user.email",
+      "booking_type",
+      "total_amount",
+      "currency",
+      "status"
+    ],
+    "fields": null,
+    "filters": {
+      "status": [
+        "pending",
+        "confirmed",
+        "completed",
+        "cancelled",
+        "failed"
+      ],
+      "booking_type": [
+        "hotel",
+        "restaurant",
+        "flight",
+        "tour_guide",
+        "tourism_program"
+      ]
+    },
+    "action": "booking"
+  },
+  "payments": {
+    "label": "Payments",
+    "group": "Operations",
+    "columns": [
+      "id",
+      "booking_id",
+      "amount",
+      "currency",
+      "refunded_amount",
+      "status"
+    ],
+    "fields": null,
+    "filters": {
+      "status": [
+        "pending",
+        "paid",
+        "failed",
+        "refunded",
+        "partially_refunded"
+      ]
+    },
+    "action": null
+  },
+  "reviews": {
+    "label": "Reviews",
+    "group": "Operations",
+    "columns": [
+      "id",
+      "booking_id",
+      "rating",
+      "comment",
+      "is_active"
+    ],
+    "fields": null,
+    "filters": {
+      "is_active": [
+        "0",
+        "1"
+      ],
+      "rating": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "action": "status"
+  }
+}
