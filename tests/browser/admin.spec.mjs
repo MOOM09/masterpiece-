@@ -306,3 +306,20 @@ test('Mobile navigation', async ({ page }) => {
 
     expect(overflow).toBe(false);
 });
+test('Image picker previews multiple images and removes a selected file', async ({ page }) => {
+    await login(page);
+    await openSection(page, 'foods');
+    await page.locator('#add-record').click();
+    const dialog = page.locator('#record-dialog');
+    await expect(dialog.getByRole('button', {name:'Upload Images'})).toBeVisible();
+    const buffer = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aSRsAAAAASUVORK5CYII=', 'base64');
+    await dialog.locator('#field-image-files').setInputFiles([
+        {name:'one.png',mimeType:'image/png',buffer},
+        {name:'two.png',mimeType:'image/png',buffer},
+    ]);
+    await expect(dialog.locator('.image-preview')).toHaveCount(2);
+    await dialog.locator('.image-preview').first().getByRole('button',{name:'Remove'}).click();
+    await expect(dialog.locator('.image-preview')).toHaveCount(1);
+    await dialog.getByRole('button',{name:'Cancel',exact:true}).click();
+    await expect(dialog).not.toBeVisible();
+});

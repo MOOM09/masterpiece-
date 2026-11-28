@@ -5,7 +5,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>Visit Jordan | Admin</title>
 @vite(['resources/css/app.css', 'resources/js/app.js'])
-<link rel="stylesheet" href="{{ asset('admin/admin.css') }}">
+<link rel="stylesheet" href="{{ asset('admin/admin.css').'?v=images-1' }}">
 </head>
 @php
 $sections = json_decode(file_get_contents(public_path('admin/sections.json')), true);
@@ -30,5 +30,5 @@ $section = $section ?? 'dashboard';
 <main class="content">@yield('content')</main>
 <footer class="footer">© {{ date('Y') }} Visit Jordan</footer>
 </div>
-<script defer src="{{ asset('admin/admin.js') }}"></script>
+<script defer src="{{ asset('admin/admin.js').'?v=images-1' }}"></script>
 </body></html>

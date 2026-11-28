@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Database\QueryException;
+use App\Support\AdminImageUploads;
 
 abstract class BaseCrudController extends Controller
 {
@@ -98,9 +99,11 @@ abstract class BaseCrudController extends Controller
 
     public function store(Request $request)
     {
+        $uploads = new AdminImageUploads($request, array_key_exists('images', $this->rules));
         $data = $this->validatedData($request);
 
-        $record = \Illuminate\Support\Facades\DB::transaction(
+        $record = $uploads->persist($data, function (array $data) {
+            return \Illuminate\Support\Facades\DB::transaction(
             function () use ($data) {
                 $record = ($this->model)::create(
                     array_diff_key($data, $this->categoryFields)
@@ -110,7 +113,8 @@ abstract class BaseCrudController extends Controller
 
                 return $record;
             }
-        );
+            );
+        });
 
         return response()->json([
             'message' => 'Record created successfully.',
@@ -122,9 +126,11 @@ abstract class BaseCrudController extends Controller
     {
         $record = ($this->model)::findOrFail($id);
 
+        $uploads = new AdminImageUploads($request, array_key_exists('images', $this->rules));
         $data = $this->validatedData($request, $record);
 
-        \Illuminate\Support\Facades\DB::transaction(
+        $uploads->persist($data, function (array $data) use ($record) {
+            return \Illuminate\Support\Facades\DB::transaction(
             function () use ($record, $data) {
                 $record->update(
                     array_diff_key($data, $this->categoryFields)
@@ -132,7 +138,8 @@ abstract class BaseCrudController extends Controller
 
                 $this->syncRelations($record, $data);
             }
-        );
+            );
+        });
 
         return response()->json([
             'message' => 'Record updated successfully.',
