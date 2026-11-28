@@ -1,47 +1,13 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+@extends('visit-jordan.auth.layout')
+@section('title', 'Welcome back')
+@section('content')
+<div class="form-header"><span class="pill">WELCOME BACK</span><h2>Ready to explore again?</h2><p>Sign in to continue your journey through Jordan.</p></div>
+@if (session('status')) <div role="status" class="notice success">{{ session('status') }}</div> @endif
+@if ($errors->any()) <div role="alert" class="notice error">Please check your details and try again.</div> @endif
+<form action="{{ route('login') }}" method="POST" class="auth-form">@csrf
+<label for="email">Email address</label><input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" placeholder="you@example.com" required autofocus>@error('email') <small class="field-error">{{ $message }}</small> @enderror
+<div class="label-row"><label for="password">Password</label>@if (Route::has('password.request')) <a href="{{ route('password.request') }}">Forgot password?</a>@endif</div><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="reveal" type="button" aria-label="Show password" data-toggle-password="password">Show</button></div>@error('password') <small class="field-error">{{ $message }}</small> @enderror
+<label class="check"><input type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}><span>Remember me</span></label>
+<button class="primary" type="submit">Log in <span aria-hidden="true">→</span></button>
+</form><div class="form-divider"><span>NEW TO VISIT JORDAN?</span></div><p class="auth-switch">Don't have an account? <a href="{{ route('register') }}">Create an account</a></p>
+@endsection

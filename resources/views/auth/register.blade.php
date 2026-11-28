@@ -1,52 +1,14 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
-
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
-
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+@extends('visit-jordan.auth.layout')
+@section('title', 'Create an account')
+@section('content')
+<div class="form-header"><span class="pill">JOIN THE ADVENTURE</span><h2>Your Jordan story starts here.</h2><p>Create your traveler account to explore, save, and plan.</p></div>
+@if ($errors->any()) <div role="alert" class="notice error">Please correct the highlighted details before continuing.</div> @endif
+<form action="{{ route('register') }}" method="POST" class="auth-form" id="vjRegisterForm">@csrf
+<div class="field-grid"><div><label for="first_name">First name</label><input id="first_name" name="first_name" type="text" maxlength="100" value="{{ old('first_name') }}" autocomplete="given-name" placeholder="First name" required>@error('first_name')<small class="field-error">{{ $message }}</small>@enderror</div><div><label for="last_name">Last name</label><input id="last_name" name="last_name" type="text" maxlength="100" value="{{ old('last_name') }}" autocomplete="family-name" placeholder="Last name" required>@error('last_name')<small class="field-error">{{ $message }}</small>@enderror</div></div>
+<label for="email">Email address</label><input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" placeholder="you@example.com" required>@error('email')<small class="field-error">{{ $message }}</small>@enderror
+<div class="field-grid"><div><label for="country">Country</label><select name="country" id="country" required><option value="">Select a country</option>@foreach (['JO'=>'Jordan','SA'=>'Saudi Arabia','AE'=>'United Arab Emirates','PS'=>'Palestine','EG'=>'Egypt','US'=>'United States','GB'=>'United Kingdom','FR'=>'France','DE'=>'Germany','TR'=>'Türkiye','IN'=>'India','CA'=>'Canada'] as $code => $name)<option value="{{ $code }}" @selected(old('country') === $code)>{{ $name }}</option>@endforeach</select>@error('country')<small class="field-error">{{ $message }}</small>@enderror</div><div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" value="{{ old('phone') }}" autocomplete="tel" placeholder="+9627XXXXXXXX" pattern="\+[1-9][0-9]{7,14}" title="Include country code, for example +9627XXXXXXXX" required>@error('phone')<small class="field-error">{{ $message }}</small>@enderror</div></div>
+<label for="password">Password</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required><button class="reveal" type="button" data-toggle-password="password" aria-label="Show password">Show</button></div>@error('password')<small class="field-error">{{ $message }}</small>@enderror
+<label for="password_confirmation">Confirm password</label><div class="password-wrap"><input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Repeat your password" minlength="8" required><button class="reveal" type="button" data-toggle-password="password_confirmation" aria-label="Show password">Show</button></div>
+<button class="primary" type="submit">Create account <span aria-hidden="true">→</span></button><p class="fine-print">By continuing, you agree to use Visit Jordan responsibly. Email and phone verification are required before account access.</p>
+</form><p class="auth-switch">Already have an account? <a href="{{ route('login') }}">Log in</a></p>
+@endsection
