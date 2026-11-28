@@ -45,6 +45,18 @@ class OriginalContentSeeder extends Seeder
                 }
             }
             foreach ($data['events'] as $row) {
+                $start = $row['start_date'] ?? null;
+                $end = $row['end_date'] ?? null;
+                if (!$this->validDate($start)) {
+                    $this->command?->warn('Skipping event without a valid start date: '.$row['name']['en']);
+                    continue;
+                }
+                if ($end === '' || $end === null) {
+                    $row['end_date'] = null;
+                } elseif (!$this->validDate($end) || $end < $start) {
+                    $this->command?->warn('Skipping event with an invalid end date: '.$row['name']['en']);
+                    continue;
+                }
                 $gov = Governorate::where('slug',Str::slug($row['governorate']))->first();
                 if (!$gov) continue;
                 $category = EventCategory::where('slug',Str::slug($row['category']))->first();
@@ -61,5 +73,12 @@ class OriginalContentSeeder extends Seeder
                 }
             }
         });
+    }
+    private function validDate(mixed $value): bool
+    {
+        if (!is_string($value) || !preg_match('/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/D', $value, $parts)) {
+            return false;
+        }
+        return (int) $parts[1] >= 1000 && checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1]);
     }
 }
