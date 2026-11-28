@@ -33,9 +33,6 @@ class AuthenticatedSessionController extends Controller
         $request->session()->forget('pending_verification');
         $request->session()->regenerate();
 
-        if ($request->user()->isAdmin()) {
-            return redirect()->intended(route('dashboard', absolute: false));
-        }
         $request->session()->forget('url.intended');
         return redirect()->route('home');
     }
@@ -45,6 +42,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        abort_if($request->user()?->isAdmin(), 403);
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

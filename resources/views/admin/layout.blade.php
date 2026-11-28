@@ -26,7 +26,7 @@ $section = $section ?? 'dashboard';
 <div class="sidebar-footer">Visit Jordan · Admin</div>
 </aside>
 <div class="workspace">
-<header class="topbar"><div class="topbar-left"><button type="button" id="menu-toggle" class="secondary" aria-controls="sidebar" aria-expanded="false">☰ <span class="sr-only">Menu</span></button><span>Admin panel / {{ $section === 'dashboard' ? 'Overview' : $sections[$section]['label'] }}</span></div><div class="account"><span>{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}<small>Administrator</small></span><form action="{{ route('logout') }}" method="POST">@csrf<button class="secondary" type="submit">Log out</button></form></div></header>
+<header class="topbar"><div class="topbar-left"><button type="button" id="menu-toggle" class="secondary" aria-controls="sidebar" aria-expanded="false">☰ <span class="sr-only">Menu</span></button><span>Admin panel / {{ $section === 'dashboard' ? 'Overview' : $sections[$section]['label'] }}</span></div><div class="account"><span>{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}<small>Administrator</small></span><form action="{{ route('admin.logout') }}" method="POST">@csrf<button class="secondary" type="submit">Log out</button></form></div></header>
 <main class="content">@yield('content')</main>
 <footer class="footer">© {{ date('Y') }} Visit Jordan</footer>
 </div>

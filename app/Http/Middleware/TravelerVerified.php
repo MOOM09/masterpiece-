@@ -9,7 +9,7 @@ class TravelerVerified
 {
     public function handle(Request $request, Closure $next)
     {
-        abort_unless($request->user()?->is_active && $request->user()->isFullyVerified(), 403);
+        abort_unless($request->user()?->is_active && !$request->user()->isAdmin() && $request->user()->isFullyVerified(), 403);
         return $next($request);
     }
 }

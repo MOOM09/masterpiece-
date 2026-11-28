@@ -111,16 +111,16 @@ class AdminDashboardTest extends TestCase
     {
         $admin = User::factory()->admin()->create();
 
-        $this->post('/login', [
+        $this->post('/admin/login', [
             'email' => $admin->email,
             'password' => 'password',
-        ])->assertRedirect('/dashboard');
+        ])->assertRedirect('/admin/dashboard');
 
         $this->assertAuthenticatedAs($admin);
 
-        $this->get('/dashboard')->assertOk();
+        $this->get('/admin/dashboard')->assertOk();
 
-        $this->post('/logout')->assertRedirect('/');
+        $this->post('/admin/logout')->assertRedirect('/admin/login');
 
         $this->assertGuest();
     }

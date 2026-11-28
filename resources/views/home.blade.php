@@ -1,212 +1,6 @@
-<!DOCTYPE html>
-
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>
-   Home | Visit Jordan
-  </title>
-<link href="{{ asset('css/landing.css') }}" rel="stylesheet"/>
-<meta content="Discover Jordan, local experiences and unforgettable destinations." name="description"/><meta content="#171717" name="theme-color"/><link href="{{ asset('css/landing-patch.css') }}" rel="stylesheet"/></head>
-<body>
-<!-- ================= HEADER ================= -->
-<header class="siteHeader">
-<!-- Top Bar -->
-<div class="topBar">
-<a class="siteName" href="{{ url('/') }}">
-     Visit Jordan
-    </a>
-<div class="languageSelector">
-<button class="languageBtn" type="button">
-      EN | English
-     </button>
-<ul class="languageMenu">
-<li>
-<button type="button">
-        English
-       </button>
-</li>
-<li>
-<button type="button">
-        العربية
-       </button>
-</li>
-<li>
-<button type="button">
-        Français
-       </button>
-</li>
-</ul>
-</div>
-</div>
-<!-- Main Navbar -->
-<nav aria-label="Main navigation" class="mainNavbar">
-<!-- Logo -->
-<a class="navLogo" href="{{ url('/') }}">
-<span>
-      visit
-     </span>
-<strong>
-      JORDAN
-     </strong>
-</a>
-<!-- Navigation Links -->
-<ul class="navLinks">
-<li class="aboutDropdown">
-<details class="aboutDetails" id="aboutMenu" name="visitJordanMenus">
-<summary class="aboutDropdownBtn">
-        About
-       </summary>
-<div class="aboutMegaMenu">
-<div class="aboutMegaInner">
-<div class="aboutMegaLinks">
-<a href="#trendingNow">
-           About Jordan
-          </a>
-<a href="#trendingNow">
-           Our Geography
-          </a>
-<a href="#trendingNow">
-           Our History
-          </a>
-<a href="#trendingNow">
-           Governorates
-          </a>
-<a href="#trendingNow">
-           Our Traditions
-          </a>
-<a href="#trendingNow">
-           Our Cuisine
-          </a>
-</div>
-<div class="aboutMegaFeature">
-<h2>
-           About
-          </h2>
-<p>
-           Explore Jordan and discover more.
-          </p>
-<div aria-label="Photo placeholder" class="aboutMegaPhoto" role="img">
-</div>
-</div>
-</div>
-</div>
-</details>
-</li>
-<li class="aboutDropdown">
-<details class="aboutDetails" id="planMenu" name="visitJordanMenus">
-<summary class="aboutDropdownBtn">
-        Plan Your Trip
-       </summary>
-<div class="aboutMegaMenu">
-<div class="aboutMegaInner">
-<div class="aboutMegaLinks">
-<a href="#travelInformation">
-           Getting Here
-          </a>
-<a href="#travelInformation">
-           Getting Around
-          </a>
-<a href="#travelInformation">
-           Hotels
-          </a>
-<a href="#travelInformation">
-           Tour Guides
-          </a>
-<a href="#travelInformation">
-           Tourism Companies
-          </a>
-<a href="#travelInformation">
-           Tourism Programs
-          </a>
-</div>
-<div class="aboutMegaFeature">
-<h2>
-           Plan Your Trip
-          </h2>
-<p>
-           Explore Jordan and discover more.
-          </p>
-<div aria-label="Photo placeholder" class="aboutMegaPhoto" role="img">
-</div>
-</div>
-</div>
-</div>
-</details>
-</li>
-<li class="aboutDropdown">
-<details class="aboutDetails" id="thingsMenu" name="visitJordanMenus">
-<summary class="aboutDropdownBtn">
-        Things To Do
-       </summary>
-<div class="aboutMegaMenu">
-<div class="aboutMegaInner">
-<div class="aboutMegaLinks">
-<a href="#trendingNow">
-           Art &amp; Culture
-          </a>
-<a href="#trendingNow">
-           Beaches
-          </a>
-<a href="#trendingNow">
-           Family
-          </a>
-<a href="#trendingNow">
-           Restaurants
-          </a>
-<a href="#trendingNow">
-           Historical Sites
-          </a>
-<a href="#trendingNow">
-           Shopping
-          </a>
-<a href="#trendingNow">
-           Sports
-          </a>
-</div>
-<div class="aboutMegaFeature">
-<h2>
-           Things To Do
-          </h2>
-<p>
-           Explore Jordan and discover more.
-          </p>
-<div aria-label="Photo placeholder" class="aboutMegaPhoto" role="img">
-</div>
-</div>
-</div>
-</div>
-</details>
-</li>
-<li class="aboutDropdown">
-<a class="navLink" href="#jordanEvents">
-    Jordan Events
-</a>
-</li>
-<li>
-<a href="#currencyConverter">
-       Currency Converter
-      </a>
-</li>
-</ul>
-<!-- Right Actions -->
-<div class="navActions">
-<!-- Profile Dropdown -->
-<div class="vj-auth-actions">
- @guest <a class="vj-signin" href="{{ route('login') }}">Log in</a><a class="vj-signup" href="{{ route('register') }}">Sign up</a> @else
- <a class="vj-auth-name" href="{{ route('traveler.profile') }}">{{ auth()->user()->first_name ?? auth()->user()->name ?? 'Traveler' }}</a>
-<form action="{{ route('logout') }}" class="vj-logout" method="POST">@csrf <button type="submit">Log out</button></form>
- @endguest
- </div>
-<!-- Mobile Menu -->
-<button aria-expanded="false" aria-label="Open navigation menu" class="menuToggleBtn" type="button">
-      ☰
-     </button>
-</div>
-</nav>
-</header>
-<!-- ================= MAIN CONTENT ================= -->
+@extends('public.layout')
+@section('title', 'Home | Visit Jordan')
+@section('content')
 <main>
 <!-- Hero Slider -->
 <section aria-label="Discover Jordan" class="heroSection">
@@ -235,7 +29,7 @@
         Wander through vibrant streets, discover local treasures,
             and experience the soul of Jordan's capital.
        </p>
-<a class="heroBtn" href="#trendingNow">
+<a class="heroBtn" href="/about/governorates#city-amman">
         Explore Amman
        </a>
 </div>
@@ -251,7 +45,7 @@
         Experience the magic of the Dead Sea,
             where breathtaking landscapes meet peaceful waters.
        </p>
-<a class="heroBtn" href="#trendingNow">
+<a class="heroBtn" href="/about/governorates#city-balqa">
         Discover the Dead Sea
        </a>
 </div>
@@ -267,7 +61,7 @@
         Journey through ancient sandstone canyons
             and discover Jordan's legendary rose-red city.
        </p>
-<a class="heroBtn" href="#trendingNow">
+<a class="heroBtn" href="/about/governorates#city-maan">
         Explore Petra
        </a>
 </div>
@@ -294,7 +88,7 @@
 </div>
 <div aria-label="Trending events in Jordan" aria-roledescription="carousel" class="glassCarousel" id="trendingCarousel" tabindex="0">
 <div class="glassCarouselStage" id="trendingSlider">
-<a aria-label="Explore Andrea Bocelli in Petra" class="glassCard" href="#jordanEvents">
+<a aria-label="Explore Andrea Bocelli in Petra" class="glassCard" href="/events">
 <img alt="Andrea Bocelli in Petra" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Andrea Bocelli1.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
@@ -306,7 +100,7 @@
 <span class="glassExplore">Explore Event <span aria-hidden="true">→</span></span>
 </div>
 </a>
-<a aria-label="Explore Amman Design Week 2026" class="glassCard" href="#jordanEvents">
+<a aria-label="Explore Amman Design Week 2026" class="glassCard" href="/events">
 <img alt="Amman Design Week 2026" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Amman Design2.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
@@ -318,7 +112,7 @@
 <span class="glassExplore">Explore Event <span aria-hidden="true">→</span></span>
 </div>
 </a>
-<a aria-label="Explore MDS 120 Jordan" class="glassCard" href="#jordanEvents">
+<a aria-label="Explore MDS 120 Jordan" class="glassCard" href="/events">
 <img alt="MDS 120 Jordan" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/MDS 1201.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
@@ -330,7 +124,7 @@
 <span class="glassExplore">Explore Event <span aria-hidden="true">→</span></span>
 </div>
 </a>
-<a aria-label="Explore Amwaj Al Aqaba Festival" class="glassCard" href="#jordanEvents">
+<a aria-label="Explore Amwaj Al Aqaba Festival" class="glassCard" href="/events">
 <img alt="Amwaj Al Aqaba Festival" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Amwaj2.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
@@ -342,7 +136,7 @@
 <span class="glassExplore">Explore Event <span aria-hidden="true">→</span></span>
 </div>
 </a>
-<a aria-label="Explore Jordan Hybrid Race" class="glassCard" href="#jordanEvents">
+<a aria-label="Explore Jordan Hybrid Race" class="glassCard" href="/events">
 <img alt="Jordan Hybrid Race" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Jordan Hybrid.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
@@ -354,7 +148,7 @@
 <span class="glassExplore">Explore Event <span aria-hidden="true">→</span></span>
 </div>
 </a>
-<a aria-label="Explore Global Real Estate Investment Expo" class="glassCard" href="#jordanEvents">
+<a aria-label="Explore Global Real Estate Investment Expo" class="glassCard" href="/events">
 <img alt="Global Real Estate Investment Expo" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Expo.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
@@ -366,7 +160,7 @@
 <span class="glassExplore">Explore Event <span aria-hidden="true">→</span></span>
 </div>
 </a>
-<a aria-label="Explore Ayla Red Sea Half Marathon" class="glassCard" href="#jordanEvents">
+<a aria-label="Explore Ayla Red Sea Half Marathon" class="glassCard" href="/events">
 <img alt="Ayla Red Sea Half Marathon" class="glassCardImage" decoding="async" loading="lazy" src="{{ asset('images/Ayla.webp') }}"/>
 <div class="glassCardShade"></div>
 <div class="glassCardDetails">
@@ -405,7 +199,7 @@
 </div>
 <div class="eventsGrid">
 <!-- 1. Amman Design Week -->
-<a class="eventCard" href="#jordanEvents">
+<a class="eventCard" href="/events">
 <div class="eventImage">
 <img alt="Amman Design Week 2026" decoding="async" loading="lazy" src="{{ asset('images/Amman Design1.webp') }}">
 <div class="eventDateBadge">
@@ -447,7 +241,7 @@
 </div>
 </a>
 <!-- 2. Jordan Hybrid Race -->
-<a class="eventCard" href="#jordanEvents">
+<a class="eventCard" href="/events">
 <div class="eventImage">
 <img alt="Jordan Hybrid Race" loading="lazy" src="{{ asset('images/Jordan Hybrid.webp') }}">
 <div class="eventDateBadge">
@@ -480,7 +274,7 @@
 </div>
 </a>
 <!-- 3. SOFEX 2026 -->
-<a class="eventCard" href="#jordanEvents">
+<a class="eventCard" href="/events">
 <div class="eventImage">
 <img alt="SOFEX 2026 Exhibition" loading="lazy" src="{{ asset('images/JFEX.webp') }}">
 <div class="eventDateBadge">
@@ -522,7 +316,7 @@
 </div>
 </a>
 <!-- 4. Global Real Estate Investment Expo -->
-<a class="eventCard" href="#jordanEvents">
+<a class="eventCard" href="/events">
 <div class="eventImage">
 <img alt="Global Real Estate Investment Expo 2026" loading="lazy" src="{{ asset('images/Expo.webp') }}">
 <div class="eventDateBadge">
@@ -564,7 +358,7 @@
 </div>
 </a>
 <!-- 5. MDS 120 Jordan -->
-<a class="eventCard" href="#jordanEvents">
+<a class="eventCard" href="/events">
 <div class="eventImage">
 <img alt="MDS 120 Jordan Desert Race" loading="lazy" src="{{ asset('images/MDS 1202.webp') }}">
 <div class="eventDateBadge">
@@ -606,7 +400,7 @@
 </div>
 </a>
 <!-- 6. Amwaj Al Aqaba Festival -->
-<a class="eventCard" href="#jordanEvents">
+<a class="eventCard" href="/events">
 <div class="eventImage">
 <img alt="Amwaj Al Aqaba Festival" decoding="async" loading="lazy" src="{{ asset('images/AmwaJ.webp') }}">
 <div class="eventDateBadge">
@@ -648,7 +442,7 @@
 </div>
 </a>
 <!-- 7. Andrea Bocelli in Petra -->
-<a class="eventCard" href="#jordanEvents">
+<a class="eventCard" href="/events">
 <div class="eventImage">
 <img alt="Andrea Bocelli Concert in Petra" loading="lazy" src="{{ asset('images/Andrea Bocelli2.webp') }}">
 <div class="eventDateBadge">
@@ -681,7 +475,7 @@
 </div>
 </a>
 <!-- 8. Ayla Red Sea Half Marathon -->
-<a class="eventCard" href="#jordanEvents">
+<a class="eventCard" href="/events">
 <div class="eventImage">
 <img alt="Ayla Red Sea Half Marathon" loading="lazy" src="{{ asset('images/Ayla.webp') }}"/>
 <div class="eventDateBadge">
@@ -715,7 +509,7 @@
 </a>
 </div>
 <div class="eventsFooter">
-<a class="viewAllEventsBtn" href="#jordanEvents">
+<a class="viewAllEventsBtn" href="/events">
       View All Events →
      </a>
 </div>
@@ -742,7 +536,7 @@
 
                 Discover how to reach our beautiful country.
       </p>
-<a class="travelInfoLink" href="#travelInformation">
+<a class="travelInfoLink" href="/plan/getting-here">
        Read More →
       </a>
 </article>
@@ -790,96 +584,14 @@
 
                 transportation options across the country.
       </p>
-<a class="travelInfoLink" href="#travelInformation">
+<a class="travelInfoLink" href="/plan/getting-around">
        Read More →
       </a>
 </article>
 </div>
 </section>
 </main>
-<!-- ================= FOOTER ================= -->
-<footer class="siteFooter">
-<div class="footerContainer">
-<div class="footerTop">
-<div class="footerBrand">
-<a aria-label="Visit Jordan Home" class="footerLogo" href="{{ url('/') }}">
-<span>
-        visit
-       </span>
-<strong>
-        JORDAN
-       </strong>
-</a>
-<p class="footerDescription">
-       Discover the beauty, history and culture of Jordan.
-      </p>
-</div>
-<div aria-label="Social media" class="footerSocial">
-<!-- Replace these platform links with Visit Jordan's official profiles when available. -->
-<a aria-label="Instagram" href="https://www.instagram.com/" rel="noopener noreferrer" target="_blank">
-       Instagram
-      </a>
-<a aria-label="Facebook" href="https://www.facebook.com/" rel="noopener noreferrer" target="_blank">
-       Facebook
-      </a>
-<a aria-label="YouTube" href="https://www.youtube.com/" rel="noopener noreferrer" target="_blank">
-       YouTube
-      </a>
-</div>
-</div>
-<nav aria-label="Footer navigation" class="footerNavigation">
-<div class="footerColumn">
-<h3>
-       Explore
-      </h3>
-<a href="#trendingNow">
-       Governorates
-      </a>
-<a href="#trendingNow">
-       Things to Do
-      </a>
-<a href="#jordanEvents">
-       Events
-      </a>
-</div>
-<div class="footerColumn">
-<h3>
-       Plan Your Trip
-      </h3>
-<a href="#travelInformation">
-       Hotels
-      </a>
-<a href="#travelInformation">
-       Tour Guides
-      </a>
-<a href="#travelInformation">
-       Getting Around
-      </a>
-</div>
-<div class="footerColumn">
-<h3>
-       Information
-      </h3>
-<a href="#trendingNow">
-       About Jordan
-      </a>
-<span class="footerPending">
-       Contact Us
-      </span>
-<span class="footerPending">
-       Privacy Policy
-      </span>
-</div>
-</nav>
-<div class="footerBottom">
-<p class="footerCopyright">
-      © 2026 Visit Jordan. All Rights Reserved.
-     </p>
-</div>
-</div>
-</footer>
-<script defer="" src="{{ asset('js/landing.js') }}">
-</script>
-</body>
-</html>
-
+@endsection
+@push('scripts')
+<script defer src="{{ asset('js/landing.js') }}"></script>
+@endpush

@@ -25,7 +25,7 @@ test.beforeAll(() => {
 });
 
 async function login(page) {
-    await page.goto(baseURL + '/login');
+    await page.goto(baseURL + '/admin/login');
 
     await page.locator('#email').fill(email);
     await page.locator('#password').fill(password);
@@ -35,7 +35,7 @@ async function login(page) {
         exact: true
     }).click();
 
-    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page).toHaveURL(/\/admin\/dashboard$/);
 
     await expect(
         page.locator('#dashboard-content .metric').first()
@@ -72,7 +72,7 @@ async function openSection(page, section) {
 test('Guest cannot access dashboard', async ({ page }) => {
     await page.goto('/dashboard');
 
-    await expect(page).toHaveURL(/\/login$/);
+    await expect(page).toHaveURL(/\/admin\/login$/);
 });
 
 test('Admin login and logout', async ({ page }) => {
@@ -85,7 +85,7 @@ test('Admin login and logout', async ({ page }) => {
 
     await page.goto('/dashboard');
 
-    await expect(page).toHaveURL(/\/login$/);
+    await expect(page).toHaveURL(/\/admin\/login$/);
 });
 
 test('Dashboard statistics load through Axios', async ({ page }) => {

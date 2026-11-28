@@ -2,96 +2,68 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use App\Models\User;
 
 class LoginRequest extends FormRequest
 {
-    
-    public function authorize(): bool
-    {
-        return true;
-    }
+    public function authorize(): bool { return true; }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'string'],
+            'email' => ['required','string','email','max:255'],
+            'password' => ['required','string','max:1024'],
         ];
     }
 
-    /**
-     * Attempt to authenticate the request's credentials.
-     *
-     * @throws ValidationException
-     */
-   public function authenticate(): void
-{
-    $this->ensureIsNotRateLimited();
-
-    $user = User::where('email', $this->input('email'))->first();
-    if ($user && $user->is_active && !$user->isFullyVerified() && !$user->isAdmin()
-        && \Illuminate\Support\Facades\Hash::check($this->input('password'), $user->password)) {
-        RateLimiter::hit($this->throttleKey());
-        $this->session()->regenerate();
-        $this->session()->put('pending_verification', $user->id);
-        return;
-    }
-
-    if (! Auth::attemptWhen(
-        $this->only('email', 'password'),
-        fn (User $user) => $user->is_active
-            && $user->isFullyVerified(),
-        $this->boolean('remember')
-    )) {
-        RateLimiter::hit($this->throttleKey());
-
-        throw ValidationException::withMessages([
-            'email' => trans('auth.failed'),
-        ]);
-    }
-
-    RateLimiter::clear($this->throttleKey());
-}
-
-    /**
-     * Ensure the login request is not rate limited.
-     *
-     * @throws ValidationException
-     */
-    public function ensureIsNotRateLimited(): void
+    public function authenticate(): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
-            return;
+        $this->ensureIsNotRateLimited();
+        $admin = $this->routeIs('admin.login.store');
+        $this->session()->forget('pending_verification');
+
+        if (!$admin) {
+            $user = User::where('email', $this->input('email'))->first();
+            if ($user && !$user->isAdmin() && $user->is_active &&
+                !$user->isFullyVerified() &&
+                Hash::check($this->input('password'), $user->password)) {
+                RateLimiter::hit($this->throttleKey());
+                $this->session()->regenerate();
+                $this->session()->put('pending_verification', $user->id);
+                return;
+            }
         }
 
+        if (!Auth::attemptWhen(
+            $this->only('email','password'),
+            fn (User $user) => $user->isAdmin() === $admin
+                && $user->is_active && $user->isFullyVerified(),
+            $this->boolean('remember')
+        )) {
+            RateLimiter::hit($this->throttleKey());
+            throw ValidationException::withMessages(['email' => trans('auth.failed')]);
+        }
+
+        RateLimiter::clear($this->throttleKey());
+    }
+
+    public function ensureIsNotRateLimited(): void
+    {
+        if (!RateLimiter::tooManyAttempts($this->throttleKey(), 5)) return;
         event(new Lockout($this));
-
         $seconds = RateLimiter::availableIn($this->throttleKey());
-
         throw ValidationException::withMessages([
-            'email' => trans('auth.throttle', [
-                'seconds' => $seconds,
-                'minutes' => ceil($seconds / 60),
-            ]),
+            'email' => trans('auth.throttle', ['seconds'=>$seconds,'minutes'=>ceil($seconds/60)]),
         ]);
     }
 
-    /**
-     * Get the rate limiting throttle key for the request.
-     */
     public function throttleKey(): string
     {
         return Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip());
