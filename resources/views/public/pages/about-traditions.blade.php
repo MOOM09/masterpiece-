@@ -1,7 +1,7 @@
 @extends('public.layout')
 @section('title', 'Our Culture & Traditions | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('visit-jordan/pages/about/aboutCss/culture.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('visit-jordan/pages/about/aboutCss/culture.css') }}?v=4">
 @endsection
 @section('content')
 @php
