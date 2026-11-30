@@ -22,7 +22,10 @@ class PublicContentController extends Controller
         })->orderBy('start_date');
         return view('home', [
             'events' => (clone $upcoming)->limit(8)->get(),
-            'trending' => (clone $upcoming)->where('is_trending', true)->limit(8)->get(),
+            // Keep the original seven-card coverflow: prioritize admin-selected events,
+            // then fill remaining slots with active upcoming events.
+            'trending' => (clone $upcoming)->reorder('is_trending', 'desc')
+                ->orderBy('start_date')->orderBy('id')->limit(7)->get(),
         ]);
     }
 

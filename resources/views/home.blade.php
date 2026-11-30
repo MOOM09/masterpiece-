@@ -80,7 +80,7 @@
 <!-- ================= TRENDING NOW / GLASSY CAROUSEL ================= -->
 <section class="trendingSection" id="trendingNow" aria-labelledby="trendingTitle">
 @php($content = \App\Support\PublicContent::class)
-<div class="trendingHeader"><div class="trendingHeading"><span class="sectionEyebrow">DISCOVER WHAT'S HAPPENING</span><h2 id="trendingTitle">Trending Now <span>in Jordan</span></h2><p>Discover featured upcoming events.</p></div></div>
+<div class="trendingHeader"><div class="trendingHeading"><span class="sectionEyebrow">DISCOVER WHAT'S HAPPENING</span><h2 id="trendingTitle">Trending Now <span>in Jordan</span></h2><p>Discover featured and upcoming events.</p></div></div>
 @if($trending->isNotEmpty())
 <div class="glassCarousel" id="trendingCarousel" tabindex="0" aria-label="Trending events">
 <div class="glassCarouselStage" id="trendingSlider">
@@ -92,7 +92,7 @@
 @endforeach
 </div>
 <div class="glassCarouselControls"><button class="glassArrow" id="trendingPrevBtn" type="button" aria-label="Previous event">←</button><div class="glassCarouselCounter" id="trendingCounter"></div><button class="glassArrow" id="trendingNextBtn" type="button" aria-label="Next event">→</button></div><p class="glassCarouselHint">Use the arrows or swipe to explore more events</p></div>
-@else<div class="vj-catalog vj-empty">No featured upcoming events at the moment. Check back soon.</div>@endif
+@else<div class="vj-catalog vj-empty">No upcoming events at the moment. Check back soon.</div>@endif
 </section>
 <!-- ================= EXPLORE EVENTS ================= -->
 <section class="eventsSection" id="jordanEvents">

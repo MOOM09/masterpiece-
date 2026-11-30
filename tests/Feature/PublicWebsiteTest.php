@@ -119,6 +119,33 @@ class PublicWebsiteTest extends TestCase
         $this->get('/events/details?id='.$event->id)->assertNotFound();
     }
 
+    public function test_home_coverflow_prioritizes_featured_events_and_fills_seven_slots(): void
+    {
+        $gov = Governorate::create(['name'=>['en'=>'Amman'], 'slug'=>'amman', 'is_active'=>true]);
+        $ids = [];
+        for ($i = 1; $i <= 9; $i++) {
+            $ids[$i] = Event::create([
+                'name'=>['en'=>'Coverflow event '.$i], 'slug'=>'coverflow-'.$i,
+                'governorate_id'=>$gov->id, 'start_date'=>today()->addDays($i),
+                'is_active'=>true, 'is_trending'=>$i >= 6,
+            ])->id;
+        }
+        Event::create([
+            'name'=>['en'=>'Hidden coverflow event'], 'slug'=>'hidden-coverflow',
+            'governorate_id'=>$gov->id, 'start_date'=>today()->addDay(),
+            'is_active'=>false, 'is_trending'=>true,
+        ]);
+        Event::create([
+            'name'=>['en'=>'Past coverflow event'], 'slug'=>'past-coverflow',
+            'governorate_id'=>$gov->id, 'start_date'=>today()->subDays(2),
+            'end_date'=>today()->subDay(), 'is_active'=>true, 'is_trending'=>true,
+        ]);
+
+        $this->get('/')->assertOk()->assertViewHas('trending', fn ($events) =>
+            $events->pluck('id')->all() === [$ids[6], $ids[7], $ids[8], $ids[9], $ids[1], $ids[2], $ids[3]]
+        );
+    }
+
     public function test_inactive_governorates_and_places_are_not_public(): void
     {
         $gov = Governorate::create(['name'=>['en'=>'Integration district'],'slug'=>'integration','is_active'=>true]);
