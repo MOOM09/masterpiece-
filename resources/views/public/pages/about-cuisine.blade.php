@@ -31,6 +31,7 @@ $savory=$foods->reject(fn($f)=>$sweets->contains('id',$f->id))->values();
     <div class="kitchenMiniStats"><span><b>{{ $savory->count() }}</b> Savory favorites</span><i aria-hidden="true"></i><span><b>{{ $sweets->count() }}</b> Sweet treats</span><i aria-hidden="true"></i><span><b>{{ $foods->count() }}</b> Food stories</span></div>
   </section>
   <section class="kitchenDirectory kitchenContainer" aria-label="Explore savory dishes and sweets">
+<form class="vj-catalog-search" method="GET" action="{{ route('public.about-cuisine') }}"><input type="search" name="q" value="{{ $q }}" maxlength="100" placeholder="Find a dish" aria-label="Find a dish"><button type="submit">Search</button><a href="{{ route('public.about-cuisine') }}">Clear</a></form>
     <input class="kitchenRadio" type="radio" name="kitchenCategory" id="showSavory" checked>
     <input class="kitchenRadio" type="radio" name="kitchenCategory" id="showSweet">
     <div class="kitchenTabs" role="group" aria-label="Cuisine category">

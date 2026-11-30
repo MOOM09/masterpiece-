@@ -117,13 +117,13 @@ class PublicContentController extends Controller
 
     public function gettingHere()
     {
-        $companies = Content::approved(Company::query())->where('type','airline')->orderBy('id')->paginate(12);
+        $companies = Content::approved(Company::query())->where('type','airline')->orderBy('id')->get();
         return view('public.pages.plan-getting-here', compact('companies'));
     }
 
     public function gettingAround()
     {
-        $companies = Content::approved(Company::query())->where('type','transportation')->orderBy('id')->paginate(12);
+        $companies = Content::approved(Company::query())->where('type','transportation')->orderBy('id')->get();
         return view('public.pages.plan-getting-around', compact('companies'));
     }
 }

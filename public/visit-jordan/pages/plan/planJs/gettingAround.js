@@ -41,3 +41,70 @@ document.querySelectorAll('[data-switch-tab]').forEach(button => {
     });
 });
 
+
+const gaRentalProviders = (window.visitJordanRentalProviders || []).map(p=>({...p,cities:['amman','aqaba','maan','irbid'].filter(c=>String(p.metadata||'').toLowerCase().includes(c)),directoryOnly:false}));
+const gaRentalCityLabels = {amman:'Amman',aqaba:'Aqaba',maan:"Ma'an / Petra",irbid:'Irbid'};
+const gaRentalLogoPath = '/visit-jordan/pages/plan/planImage/gettingAround/rentCar/';
+const gaRentalGrid = document.getElementById('gaRentalGrid');
+const gaRentalSearch = document.getElementById('gaRentalSearch');
+const gaRentalCity = document.getElementById('gaRentalCity');
+const gaRentalCount = document.getElementById('gaRentalCount');
+const gaRentalEmpty = document.getElementById('gaRentalEmpty');
+
+function gaMakeRentalCard(provider) {
+    const card = document.createElement('article');
+    card.className = 'gaRentalCard';
+    const logoBox = document.createElement('div');
+    logoBox.className = 'gaRentalLogo';
+    const img = document.createElement('img');
+    img.src = provider.image;
+    img.alt = provider.name + ' logo';
+    img.loading = 'lazy';
+    logoBox.append(img);
+    const title = document.createElement('h5');
+    title.textContent = provider.name;
+    const locations = document.createElement('div');
+    locations.className = 'gaRentalCities';
+    provider.cities.forEach(city => {
+        const tag = document.createElement('span');
+        tag.className = 'gaRentalCityTag';
+        tag.textContent = gaRentalCityLabels[city];
+        locations.append(tag);
+    });
+    const kind = document.createElement('p');
+    kind.className = 'gaRentalKind';
+    kind.textContent = provider.kind || 'Car rental company';
+    const footer = document.createElement('div');
+    footer.className = 'gaRentalCardFooter';
+    const link = document.createElement('a');
+    if (provider.url) {
+        link.href = provider.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = provider.directoryOnly ? 'Business listing ↗' : 'Official website ↗';
+        footer.append(link);
+    } else {
+        const text = document.createElement('span');
+        text.textContent = 'Official site not verified';
+        footer.append(text);
+    }
+    card.append(logoBox,title,locations,kind,footer);
+    return card;
+}
+function gaRenderRentals() {
+    if (!gaRentalGrid) return;
+    const query = gaRentalSearch.value.trim().toLocaleLowerCase();
+    const city = gaRentalCity.value;
+    const matching = gaRentalProviders.filter(p =>
+        (city === 'all' || p.cities.includes(city)) &&
+        (!query || p.name.toLocaleLowerCase().includes(query))
+    );
+    gaRentalGrid.replaceChildren(...matching.map(gaMakeRentalCard));
+    gaRentalCount.textContent = String(matching.length);
+    gaRentalEmpty.hidden = matching.length > 0;
+}
+if (gaRentalGrid && gaRentalSearch && gaRentalCity) {
+    gaRentalSearch.addEventListener('input',gaRenderRentals);
+    gaRentalCity.addEventListener('change',gaRenderRentals);
+    gaRenderRentals();
+}

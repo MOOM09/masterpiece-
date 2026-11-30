@@ -5,6 +5,15 @@
 <script defer src="/visit-jordan/pages/plan/planJs/gettingAround.js"></script>
 @endsection
 @section('content')
+@php($content = \App\Support\PublicContent::class)
+@php
+$rentalRows=$companies->map(fn($company)=>[
+'name'=>$content::text($company->name),'image'=>$content::image($company->images),
+'metadata'=>$company->description['en'] ?? '', 'kind'=>$content::text($company->description),
+'url'=>$content::url($company->website_url),
+])->values();
+@endphp
+<script>window.visitJordanRentalProviders = {{ \Illuminate\Support\Js::from($rentalRows) }};</script>
 <a class="gaSkip" href="#gaMain">Skip to main content</a>
 
 <main id="gaMain">
@@ -109,8 +118,20 @@
                         </div>
                     </div>
                 </div>
-                <div class="gaRentalDirectory" id="rentalCompanies"><h4>Transportation directory</h4><p>Browse approved transport providers listed on Visit Jordan.</p><a class="gaButtonLink" href="#transportDirectory">View providers →</a></div>
-</section>
+                <div class="gaRentalDirectory" id="rentalCompanies">
+                    <div class="gaRentalTop">
+                        <div><span class="gaEyebrow">EXPLORE YOUR OPTIONS</span><h4>Find your <em>rental company.</em></h4><p>Browse approved companies and services from our local directory.</p></div>
+                        <span class="gaRentalTotal"><strong id="gaRentalCount">{{ $companies->count() }}</strong><small>PROVIDERS</small></span>
+                    </div>
+                    <div class="gaRentalControls" role="search" aria-label="Filter rental companies">
+                        <div class="gaRentalControl"><label for="gaRentalSearch">SEARCH BY COMPANY</label><input id="gaRentalSearch" type="search" placeholder="e.g. SIXT, Avis, Layth" autocomplete="off"></div>
+                        <div class="gaRentalControl"><label for="gaRentalCity">PICKUP AREA</label><select id="gaRentalCity"><option value="all">All locations</option><option value="amman">Amman</option><option value="aqaba">Aqaba</option><option value="maan">Ma'an / Petra</option><option value="irbid">Irbid</option></select></div>
+                    </div>
+                    <div class="gaRentalGrid" id="gaRentalGrid" aria-live="polite"></div>
+                    <p class="gaRentalEmpty" id="gaRentalEmpty" hidden>No providers match your search. Try another company or area.</p>
+                    <div class="gaRentalNote"><span aria-hidden="true">ⓘ</span><p>City labels reflect the supplied directory and locations identified on provider websites; confirm your exact pickup branch when booking. WePetra primarily offers private-driver transfers rather than self-drive rental. Some local providers may not have a verifiable official website.</p></div>
+                </div>
+            </section>
 
             <!-- 5. AIRPORT TRANSFERS -->
             <section role="tabpanel" id="gaPanelAirport" aria-labelledby="gaTabAirport" data-ga-panel="airport" class="gaPanel" tabindex="0" hidden>
@@ -128,6 +149,5 @@
         </div>
     </section>
     <section class="gaBottomPhoto" aria-label="Discover Jordan"><div class="gaBottomOverlay"><span>EVERY ROAD HAS A STORY</span><p>The journey is part of the experience.</p></div></section>
-@include('public.partials.company-directory',['directoryId'=>'transportDirectory','directoryTitle'=>'Approved transportation companies'])
 </main>
 @endsection

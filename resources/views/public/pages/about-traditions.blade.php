@@ -31,7 +31,8 @@ $usedTraditionIds = [];
     <section class="cultureIntroduction cultureContainer" id="ourCulture" aria-labelledby="cultureIntroTitle">
         <div class="cultureIntroHeading"><span class="cultureEyebrow">ROOTED IN HISTORY · ALIVE TODAY</span><h2 id="cultureIntroTitle">The soul of Jordan lives <em>in its people.</em></h2></div>
         <div class="cultureIntroBody"><p>Jordanian culture is shaped by generations of hospitality, faith, family and creativity. From Bedouin traditions and village gatherings to the celebrations of modern cities, every custom tells a story of belonging.</p><p>Explore eight expressions of our living heritage — and the small details that turn a visit into a connection.</p></div>
-        <div class="cultureCategoryIndex" aria-label="Jump to a tradition">
+        <form class="vj-catalog-search" method="GET" action="{{ route('public.about-traditions') }}"><input type="search" name="q" value="{{ $q }}" maxlength="100" placeholder="Find a tradition" aria-label="Find a tradition"><button type="submit">Search</button><a href="{{ route('public.about-traditions') }}">Clear</a></form>
+<div class="cultureCategoryIndex" aria-label="Jump to a tradition">
             <a href="#faith">Faith & Celebrations <span>↗</span></a>
             <a href="#hospitality">Hospitality <span>↗</span></a>
             <a href="#weddings">Weddings <span>↗</span></a>

@@ -51,13 +51,20 @@ function jeInitHero(){
 
 function jeInitListing(){
  const grid=jeElement('jeEventGrid');if(!grid)return;
- const state={month:'all',location:new Set(),category:new Set(),search:'',sort:'soonest',page:1};
+ const params=new URLSearchParams(location.search);
+ const state={month:params.get('month')||'all',location:new Set(params.get('governorate')?[params.get('governorate')]:[]),category:new Set(),search:params.get('q')||'',sort:['soonest','latest','az'].includes(params.get('sort'))?params.get('sort'):'soonest',page:1};
+ for(const e of jeEvents) e.categorySlugs.forEach((slug,i)=>{if(slug===params.get('category'))state.category.add(e.categories[i]);});
  const perPage=9;
  const categories=[...new Set(jeEvents.flatMap(event=>event.categories))].sort((a,b)=>a.localeCompare(b));
  const regions=[...new Map(jeEvents.map(e=>[e.governorate,e.governorateLabel])).entries()].filter(([key])=>key);
  function checkbox(name,value,label){return `<label class="jeCheck"><input type="checkbox" name="${name}" value="${jeEscape(value)}"><span class="jeCheckbox"></span><span>${jeEscape(label)}</span></label>`;}
  jeElement('jeLocationFilters').innerHTML=regions.map(([value,label])=>checkbox('location',value,label)).join('');
  jeElement('jeCategoryFilters').innerHTML=categories.map(value=>checkbox('category',value,value)).join('');
+ jeElement('jeSearch').value=state.search;jeElement('jeSort').value=state.sort;
+ for(const el of document.querySelectorAll('.jeCheck input'))el.checked=state[el.name].has(el.value);
+ const activeMonth=document.querySelectorAll('.jeMonthTab');
+ if(![...activeMonth].some(t=>t.dataset.month===state.month))state.month='all';
+ activeMonth.forEach(t=>{const on=t.dataset.month===state.month;t.classList.toggle('isActive',on);t.setAttribute('aria-pressed',String(on));});
  function overlapsMonth(event,month){if(month==='all')return true;if(!event.start)return false;const [year,monthNum]=month.split('-').map(Number);const start=`${month}-01`;const end=month+"-"+String(new Date(year,monthNum,0).getDate()).padStart(2,"0");return event.start<=end && event.end>=start;}
  function matches(event){
   if(!overlapsMonth(event,state.month))return false;

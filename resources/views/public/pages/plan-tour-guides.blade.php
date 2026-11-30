@@ -28,31 +28,21 @@
     <div class="tgIntroDetails"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Explore by destination</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18"/></svg> Find your language</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Discover local stories</span></div>
   </section>
 
-  <section class="vj-catalog" id="tgDiscover">
+  <section class="tgDiscover" id="tgDiscover" aria-labelledby="tgDiscoverTitle">
 @php($content = \App\Support\PublicContent::class)
-<h2>Meet our tour guides</h2>
-<form method="GET" class="vj-catalog-search vj-filters">
-<label>Search<input name="q" type="search" value="{{ $q }}" placeholder="Guide name" maxlength="100"></label>
-<label>Governorate<select name="governorate"><option value="">All</option>@foreach($governorates as $g)<option value="{{ $g->slug }}" @selected($governorate===$g->slug)>{{ $content::text($g->name) }}</option>@endforeach</select></label>
-<label>Language<select name="language"><option value="">All</option>@foreach($languages as $lang)<option value="{{ $lang }}" @selected($language===$lang)>{{ $lang }}</option>@endforeach</select></label>
-<button type="submit">Apply filters</button><a href="{{ route('public.plan-tour-guides') }}">Clear</a>
-</form><p>{{ $guides->total() }} guides</p>
-<div class="vj-catalog-grid">
+<div class="tgWrap"><div class="tgSectionHeading"><div><p class="tgEyebrow">FIND YOUR PERFECT GUIDE</p><h2 id="tgDiscoverTitle">Meet our <em>tour guides.</em></h2></div><p>Filter by governorate or language — or search by name.</p></div>
+<form class="tgResultsLayout" method="GET">
+<aside class="tgFilterSidebar" aria-label="Filter tour guides"><div class="tgSidebarHeading"><div><span class="tgSidebarEyebrow">REFINE YOUR SEARCH</span><h3>Filters</h3></div><a class="tgSidebarClear" href="{{ route('public.plan-tour-guides') }}">Clear all</a></div>
+<div class="tgFilterGroups"><details class="tgFilterGroup" open><summary>Governorate</summary><div class="tgFilterChoices"><label class="tgFilterChip"><input type="radio" name="governorate" value="" @checked($governorate==='')><span>All</span></label>@foreach($governorates as $g)<label class="tgFilterChip"><input type="radio" name="governorate" value="{{ $g->slug }}" @checked($governorate===$g->slug)><span>{{ $content::text($g->name) }}</span></label>@endforeach</div></details>
+<details class="tgFilterGroup" open><summary>Languages</summary><div class="tgFilterChoices"><label class="tgFilterChip"><input type="radio" name="language" value="" @checked($language==='')><span>All</span></label>@foreach($languages as $lang)<label class="tgFilterChip"><input type="radio" name="language" value="{{ $lang }}" @checked($language===$lang)><span>{{ $lang }}</span></label>@endforeach</div></details></div><button class="tgSidebarClear" type="submit">Apply filters</button></aside>
+<div class="tgResultsPanel"><div class="tgResultsToolbar"><div class="tgSearchField"><label for="tgGuideSearch">Search by guide name</label><div class="tgFieldInput"><input type="search" id="tgGuideSearch" name="q" value="{{ $q }}" placeholder="Search for a guide..." maxlength="100"></div></div><div class="tgResultsTotal"><strong>{{ $guides->total() }}</strong> guides to explore</div></div>
+<div class="tgGuideGrid">
 @forelse($guides as $guide)
-<article class="vj-catalog-card"><img src="{{ $content::image($guide->images,'images/profile.svg') }}" alt="" loading="lazy">
-<div class="vj-catalog-card-body"><h3>{{ $guide->first_name }} {{ $guide->last_name }}</h3>
-<p>{{ $guide->years_of_experience }} years of experience</p>
-<p>{{ implode(', ',array_filter($guide->languages ?? [],'is_string')) }}</p>
-<p>{{ $guide->price }} JOD / {{ $guide->price_unit }}</p>
-<p>{{ \Illuminate\Support\Str::limit($content::text($guide->bio),160) }}</p>
-<a href="{{ route('public.plan-tour-guides-details',['id'=>$guide->id]) }}">Discover profile →</a>
-</div></article>
-@empty<div class="vj-empty">No approved tour guides match your search.</div>@endforelse
-</div>
-@include('public.partials.pagination',['paginator'=>$guides])
-</section>
-
-
+<article class="tgGuideCard"><div class="tgCardMedia"><img src="{{ $content::image($guide->images,'images/profile.svg') }}" alt="{{ $guide->first_name }} {{ $guide->last_name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+<div class="tgCardContent"><span class="tgCardTag">LOCAL TOUR GUIDE</span><h3>{{ $guide->first_name }} {{ $guide->last_name }}</h3><p class="tgCardDescription">{{ \Illuminate\Support\Str::limit($content::text($guide->bio),160) }}</p><div class="tgCardDivider"></div>
+<p class="tgMetaRow"><span><strong>Areas:</strong> {{ $guide->places->map(fn($p)=>$content::text($p->name))->implode(' · ') }}</span></p><p class="tgMetaRow"><span><strong>Languages:</strong> {{ implode(' · ',array_filter($guide->languages ?? [],'is_string')) }}</span></p><div class="tgCardExperience"><span>GUIDING EXPERIENCE</span><span><strong>{{ $guide->years_of_experience }}</strong> years</span></div><p><strong>{{ $guide->price }} JOD / {{ $guide->price_unit }}</strong></p><a class="tgCardLink" href="{{ route('public.plan-tour-guides-details',['id'=>$guide->id]) }}">Discover profile →</a></div></article>
+@empty<div class="tgNoResults"><h3>No guides found</h3><p>No approved tour guides match your search.</p></div>@endforelse
+</div>@include('public.partials.pagination',['paginator'=>$guides])</div></form></div></section>
 <section class="travelInfoSection" id="travelInformation">
 
   <h2 class="travelInfoTitle">
