@@ -1,7 +1,7 @@
 @extends('public.layout')
 @section('title', 'Our Culture & Traditions | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="/visit-jordan/pages/about/aboutCss/culture.css">
+<link rel="stylesheet" href="{{ asset('visit-jordan/pages/about/aboutCss/culture.css') }}?v=2">
 @endsection
 @section('content')
 @php
@@ -33,7 +33,6 @@ $usedTraditionIds = [];
     <section class="cultureIntroduction cultureContainer" id="ourCulture" aria-labelledby="cultureIntroTitle">
         <div class="cultureIntroHeading"><span class="cultureEyebrow">ROOTED IN HISTORY · ALIVE TODAY</span><h2 id="cultureIntroTitle">The soul of Jordan lives <em>in its people.</em></h2></div>
         <div class="cultureIntroBody"><p>Jordanian culture is shaped by generations of hospitality, faith, family and creativity. From Bedouin traditions and village gatherings to the celebrations of modern cities, every custom tells a story of belonging.</p><p>Explore eight expressions of our living heritage — and the small details that turn a visit into a connection.</p></div>
-        <form class="vj-catalog-search" method="GET" action="{{ route('public.about-traditions') }}"><input type="search" name="q" value="{{ $q }}" maxlength="100" placeholder="Find a tradition" aria-label="Find a tradition"><button type="submit">Search</button><a href="{{ route('public.about-traditions') }}">Clear</a></form>
 <div class="cultureCategoryIndex" aria-label="Jump to a tradition">
             <a href="#faith">Faith & Celebrations <span>↗</span></a>
             <a href="#hospitality">Hospitality <span>↗</span></a>
@@ -92,7 +91,7 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
 <section class="cultureSection cultureHospitality" id="hospitality" aria-labelledby="hospitalityTitle">
         <div class="cultureContainer">
             <div class="cultureHospitalityGrid">
-                <div class="cultureHospitalityCopy"><span class="cultureEyebrow cultureEyebrowLight">02 / 08 — SOCIAL TRADITIONS</span><h2 id="hospitalityTitle">{{ $content::text($tradition->name) }}</h2><p>{{ $paragraphs[0] ?? '' }}</p>
+                <div class="cultureHospitalityCopy"><span class="cultureEyebrow">02 / 08 — SOCIAL TRADITIONS</span><h2 id="hospitalityTitle">{{ $content::text($tradition->name) }}</h2><p>{{ $paragraphs[0] ?? '' }}</p>
                     <div class="cultureCustom"><span class="cultureCustomIndex">01</span><div><h3>Arabic Coffee</h3><p>{{ $paragraphs[1] ?? '' }}</p></div></div>
                     <div class="cultureCustom"><span class="cultureCustomIndex">02</span><div><h3>Bedouin Tents</h3><p>{{ $paragraphs[2] ?? '' }}</p></div></div>
                     <div class="cultureCustom"><span class="cultureCustomIndex">03</span><div><h3>Family & Community</h3><p>{{ $paragraphs[3] ?? '' }}</p></div></div>

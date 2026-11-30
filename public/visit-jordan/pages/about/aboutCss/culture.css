@@ -326,3 +326,80 @@
 @media (prefers-reduced-motion: reduce) {
     .culturePage *, .culturePage *::before, .culturePage *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation: none !important; }
 }
+
+
+/* Hospitality: light editorial treatment, consistent with the public website.
+   Scoped to this section so the other seven tradition chapters stay unchanged. */
+.culturePage #hospitality {
+    background: #fff;
+    color: #171717;
+    padding-block: clamp(56px, 6vw, 88px);
+}
+#hospitality .cultureHospitalityGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(32px, 6vw, 84px);
+    align-items: center;
+}
+#hospitality .cultureEyebrow { color: #ce1126; }
+#hospitality h2 {
+    color: #171717;
+    font-size: clamp(38px, 4vw, 60px);
+    line-height: 1.12;
+}
+#hospitality h2 em { color: #ce1126; }
+#hospitality .cultureHospitalityCopy > p {
+    color: #525252;
+    margin: 20px 0 26px;
+    line-height: 1.8;
+}
+#hospitality .cultureCustom {
+    border-top: 1px solid #e5e1dd;
+    gap: 18px;
+    padding: 17px 0;
+}
+#hospitality .cultureCustomIndex { color: #ce1126; }
+#hospitality .cultureCustom h3 { color: #171717; font-weight: 600; }
+#hospitality .cultureCustom p { color: #525252; line-height: 1.75; }
+#hospitality .cultureHospitalityPhotos {
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1.04;
+    padding-bottom: 0;
+}
+#hospitality .cultureHospitalityMain {
+    inset: 0 10% 23% 0;
+    border-radius: 20px;
+    background: #eeeae5;
+    box-shadow: 0 14px 35px rgba(35,28,23,.10);
+}
+#hospitality .cultureHospitalityMain img {
+    object-position: center 55%;
+}
+#hospitality .cultureHospitalityInset {
+    right: 0;
+    bottom: 9%;
+    width: 54%;
+    height: 51%;
+    box-sizing: border-box;
+    border: 6px solid #fff;
+    border-radius: 20px;
+    background: #f5eee4;
+    box-shadow: 0 16px 38px rgba(35,28,23,.16);
+}
+#hospitality .cultureHospitalityInset img { object-position: center; }
+#hospitality .culturePhotoTag {
+    color: #78716c;
+    bottom: 1%;
+    font-size: 10px;
+    letter-spacing: .14em;
+}
+@media (max-width: 900px) {
+    #hospitality .cultureHospitalityGrid { grid-template-columns: 1fr; gap: 30px; }
+    #hospitality .cultureHospitalityPhotos { width: min(100%, 630px); margin-inline: auto; }
+}
+@media (max-width: 620px) {
+    #hospitality .cultureHospitalityPhotos { aspect-ratio: 1 / 1.05; }
+    #hospitality .cultureHospitalityMain, #hospitality .cultureHospitalityInset { border-radius: 14px; }
+    #hospitality .cultureHospitalityInset { border-width: 4px; }
+    #hospitality .cultureCustom h3 { font-size: 21px; }
+}

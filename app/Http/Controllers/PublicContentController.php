@@ -113,9 +113,8 @@ class PublicContentController extends Controller
 
     public function traditions(Request $request)
     {
-        $q = Content::searchTerm($request->query('q'));
-        $traditions = Content::searchName(Tradition::where('is_active',true),$q)->orderBy('id')->paginate(12)->withQueryString();
-        return view('public.pages.about-traditions', compact('traditions','q'));
+        $traditions = Tradition::where('is_active', true)->orderBy('id')->paginate(12);
+        return view('public.pages.about-traditions', compact('traditions'));
     }
 
     public function gettingHere()
