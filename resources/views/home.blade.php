@@ -91,14 +91,18 @@
 </div></a>
 @endforeach
 </div>
-<div class="glassCarouselControls"><button class="glassArrow" id="trendingPrevBtn" type="button" aria-label="Previous event">←</button><div class="glassCarouselCounter" id="trendingCounter"></div><button class="glassArrow" id="trendingNextBtn" type="button" aria-label="Next event">→</button></div></div>
+<div class="glassCarouselControls"><button class="glassArrow" id="trendingPrevBtn" type="button" aria-label="Previous event">←</button><div class="glassCarouselCounter" id="trendingCounter"></div><button class="glassArrow" id="trendingNextBtn" type="button" aria-label="Next event">→</button></div><p class="glassCarouselHint">Use the arrows or swipe to explore more events</p></div>
 @else<div class="vj-catalog vj-empty">No featured upcoming events at the moment. Check back soon.</div>@endif
 </section>
 <!-- ================= EXPLORE EVENTS ================= -->
 <section class="eventsSection" id="jordanEvents">
 <div class="eventsHeading"><span class="sectionEyebrow">WHAT'S ON IN JORDAN</span><h2>Explore Events <span>in Jordan</span></h2><p>Discover exciting experiences across Jordan.</p></div>
 @if($events->isEmpty())<div class="vj-catalog vj-empty">No upcoming events listed yet.</div>@else
-<div class="eventsGrid">@foreach($events as $event) @include('public.partials.event-card') @endforeach</div>@endif
+<div class="eventsGrid">@foreach($events as $event) <a class="eventCard" href="{{ route('public.events-details',['id'=>$event->id]) }}">
+<div class="eventImage"><img alt="{{ $content::text($event->name) }}" loading="lazy" decoding="async" src="{{ $content::image($event->images) }}">
+<div class="eventDateBadge"><span>{{ $event->start_date?->format('d') }}</span><small>{{ $event->start_date?->format('M') }}</small>
+@if($event->end_date && $event->end_date->ne($event->start_date))<em>to</em><span>{{ $event->end_date->format('d') }}</span><small>{{ $event->end_date->format('M') }}</small>@endif
+</div></div><div class="eventContent"><p class="eventLocation">⌖ {{ $content::text($event->location) ?: $content::text($event->governorate?->name) }}</p><h3>{{ $content::text($event->name) }}</h3><p class="eventDescription">{{ \Illuminate\Support\Str::limit($content::text($event->description),150) }}</p><div class="eventTags">@foreach($event->categories as $category)<span>{{ $content::text($category->name) }}</span>@endforeach</div></div></a> @endforeach</div>@endif
 <div class="vj-pages"><a href="{{ route('public.events') }}">View all events →</a></div>
 </section>
 <!-- ================= TRAVEL INFORMATION ================= -->

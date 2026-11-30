@@ -46,7 +46,8 @@ class PublicContentController extends Controller
         $events = $query->orderBy('id')->paginate(12)->withQueryString();
         $categories = EventCategory::where('is_active', true)->orderBy('id')->get();
         $governorates = Governorate::where('is_active', true)->orderBy('id')->get();
-        return view('public.pages.events', compact('events','categories','governorates','q','category','governorate','month','sort'));
+        $eventDirectory = Content::events()->orderBy('start_date')->orderBy('id')->get();
+        return view('public.pages.events', compact('events','categories','governorates','q','category','governorate','month','sort','eventDirectory'));
     }
 
     public function event(Request $request)
@@ -58,7 +59,8 @@ class PublicContentController extends Controller
             $event = Content::events()->findOrFail($id);
         }
         $related = $event ? Content::events()->where('id', '!=', $event->id)->orderBy('start_date')->limit(3)->get() : collect();
-        return view('public.pages.events-details', compact('event','related'));
+        $eventDirectory = $event ? collect([$event])->concat($related) : collect();
+        return view('public.pages.events-details', compact('event','related','eventDirectory'));
     }
 
     public function guides(Request $request)
@@ -102,7 +104,7 @@ class PublicContentController extends Controller
     public function cuisine(Request $request)
     {
         $q = Content::searchTerm($request->query('q'));
-        $foods = Content::searchName(Food::where('is_active',true),$q)->orderBy('id')->paginate(12)->withQueryString();
+        $foods = Content::searchName(Food::where('is_active',true),$q)->orderBy('id')->get();
         return view('public.pages.about-cuisine', compact('foods','q'));
     }
 
