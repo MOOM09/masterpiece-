@@ -73,6 +73,7 @@ class OriginalContentSeeder extends Seeder
                 }
             }
         });
+        $this->call(GovernorateCarouselSeeder::class);
     }
     private function validDate(mixed $value): bool
     {

@@ -146,6 +146,26 @@ class PublicWebsiteTest extends TestCase
         );
     }
 
+    public function test_governorate_carousel_uses_original_content_without_overwriting_edits(): void
+    {
+        $gov = Governorate::create([
+            'name'=>['en'=>'Irbid'], 'slug'=>'irbid', 'is_active'=>true,
+            'description'=>['en'=>'Existing province description'],
+        ]);
+        $this->seed(\Database\Seeders\GovernorateCarouselSeeder::class);
+        $gov->refresh();
+        $this->assertSame('Existing province description', $gov->description['en']);
+        $this->assertSame('Northern Jordan', $gov->carousel_region['en']);
+        $this->get('/about/governorates')->assertOk()
+            ->assertSee('Dar As-Saraya Museum')
+            ->assertSee('irbidMuseum.png');
+        $gov->update(['carousel_summary'=>['en'=>'Edited carousel summary']]);
+        $this->seed(\Database\Seeders\GovernorateCarouselSeeder::class);
+        $this->get('/about/governorates')->assertSee('Edited carousel summary');
+        $gov->update(['is_active'=>false]);
+        $this->get('/about/governorates')->assertDontSee('Edited carousel summary');
+    }
+
     public function test_inactive_governorates_and_places_are_not_public(): void
     {
         $gov = Governorate::create(['name'=>['en'=>'Integration district'],'slug'=>'integration','is_active'=>true]);

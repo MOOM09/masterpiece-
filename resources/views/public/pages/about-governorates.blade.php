@@ -71,7 +71,29 @@ $content = \App\Support\PublicContent::class;
     <div aria-label="Explore the twelve governorates of Jordan" class="cityCarousel">
      <div aria-label="Scroll horizontally through governorate cards" class="cityCarouselStage" tabindex="0">
 @foreach($governorates as $g)
-<a class="cityCarouselCard" href="#city-{{ $g->slug }}" aria-label="Explore {{ $content::text($g->name) }}"><img src="{{ $content::image($g->images) }}" alt="{{ $content::text($g->name) }}" loading="lazy" decoding="async"><div class="cityCarouselCardTint"></div><div class="cityCarouselCardText"><span class="cityCarouselCardNumber">{{ str_pad($loop->iteration,2,'0',STR_PAD_LEFT) }} / {{ $governorates->count() }}</span><h3>{{ $content::text($g->name) }}</h3><p class="cityCarouselDescription">{{ \Illuminate\Support\Str::limit($content::text($g->description),150) }}</p><div class="cityCarouselLandmark">@if($featured=$g->places->first())<span class="cityCarouselLandmarkLabel">{{ $content::text($featured->name) }}</span><p>{{ \Illuminate\Support\Str::limit($content::text($featured->description),200) }}</p>@endif</div><span class="cityCarouselExplore">Explore Governorate <span aria-hidden="true">↗</span></span></div></a>
+@php
+    $region = $content::text($g->carousel_region);
+    $summary = $content::text($g->carousel_summary);
+    $landmark = $content::text($g->carousel_landmark);
+    $landmarkDescription = $content::text($g->carousel_landmark_description);
+    $cardImage = $g->carousel_image ? $content::image([$g->carousel_image]) : $content::image($g->images);
+@endphp
+<a class="cityCarouselCard" href="#city-{{ $g->slug }}" aria-label="Explore {{ $content::text($g->name) }}">
+    <img src="{{ $cardImage }}" alt="{{ $landmark ?: $content::text($g->name) }}" loading="lazy" decoding="async">
+    <div class="cityCarouselCardTint"></div>
+    <div class="cityCarouselCardText">
+        <span class="cityCarouselCardNumber">{{ str_pad($loop->iteration,2,'0',STR_PAD_LEFT) }} / {{ $governorates->count() }}@if($region) · {{ $region }}@endif</span>
+        <h3>{{ $content::text($g->name) }}</h3>
+        <p class="cityCarouselDescription">{{ $summary ?: \Illuminate\Support\Str::limit($content::text($g->description),150) }}</p>
+        @if($landmark || $landmarkDescription)
+        <div class="cityCarouselLandmark">
+            @if($landmark)<span class="cityCarouselLandmarkLabel">IN THE PHOTO · {{ $landmark }}</span>@endif
+            @if($landmarkDescription)<p>{{ $landmarkDescription }}</p>@endif
+        </div>
+        @endif
+        <span class="cityCarouselExplore">Explore Governorate <span aria-hidden="true">↗</span></span>
+    </div>
+</a>
 @endforeach
 </div>
       <div class="cityCarouselControls" aria-label="Governorates carousel controls">

@@ -22,6 +22,15 @@ class GovernorateController extends BaseCrudController
   'description.*' => 'nullable|string|max:20000',
   'images' => 'nullable|array|max:20',
   'images.*' => 'string|max:2048',
+  'carousel_image' => 'nullable|string|max:2048',
+  'carousel_region' => 'nullable|array:en,ar,fr',
+  'carousel_region.*' => 'nullable|string|max:2000',
+  'carousel_summary' => 'nullable|array:en,ar,fr',
+  'carousel_summary.*' => 'nullable|string|max:2000',
+  'carousel_landmark' => 'nullable|array:en,ar,fr',
+  'carousel_landmark.*' => 'nullable|string|max:2000',
+  'carousel_landmark_description' => 'nullable|array:en,ar,fr',
+  'carousel_landmark_description.*' => 'nullable|string|max:2000',
   'is_active' => 'sometimes|boolean',
   'slug' => 
   array (

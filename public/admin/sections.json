@@ -25,6 +25,31 @@
         "required": false
       },
       {
+        "key": "carousel_image",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "carousel_region",
+        "type": "translation",
+        "required": false
+      },
+      {
+        "key": "carousel_summary",
+        "type": "translation-long",
+        "required": false
+      },
+      {
+        "key": "carousel_landmark",
+        "type": "translation",
+        "required": false
+      },
+      {
+        "key": "carousel_landmark_description",
+        "type": "translation-long",
+        "required": false
+      },
+      {
         "key": "is_active",
         "type": "boolean",
         "required": false,

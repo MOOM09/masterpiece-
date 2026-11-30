@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "irbid",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/irbidMuseum.png",
+    "carousel_region": {
+      "en": "Northern Jordan"
+    },
+    "carousel_summary": {
+      "en": "Irbid brings together ancient cities, fertile countryside, university culture and lively northern markets."
+    },
+    "carousel_landmark": {
+      "en": "Dar As-Saraya Museum · Irbid"
+    },
+    "carousel_landmark_description": {
+      "en": "Dar As-Saraya Museum occupies a historic Ottoman-era building in central Irbid. Its displays introduce the archaeological heritage of northern Jordan, making it a fitting starting point before exploring Umm Qais, local museums and the surrounding green valleys."
+    }
+  },
+  {
+    "slug": "ajloun",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/marElias.png",
+    "carousel_region": {
+      "en": "Northern Highlands"
+    },
+    "carousel_summary": {
+      "en": "Ajloun is known for its lush hills, medieval fortress, village traditions and woodland trails."
+    },
+    "carousel_landmark": {
+      "en": "Mar Elias · Ajloun Highlands"
+    },
+    "carousel_landmark_description": {
+      "en": "The hilltop archaeological site of Mar Elias is associated with the Prophet Elijah and contains remains of early Byzantine churches. Set among the highlands northwest of Ajloun, it combines religious heritage, old stonework and peaceful countryside views."
+    }
+  },
+  {
+    "slug": "jerash",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/kingTalalDam.png",
+    "carousel_region": {
+      "en": "Northern Jordan"
+    },
+    "carousel_summary": {
+      "en": "Jerash pairs remarkable Roman-era monuments with scenic reservoirs, wooded hills and local town life."
+    },
+    "carousel_landmark": {
+      "en": "King Talal Dam · Jerash"
+    },
+    "carousel_landmark_description": {
+      "en": "King Talal Dam lies across the Zarqa River in the hills of Jerash Governorate. Its broad reservoir curves between green ridges, offering striking viewpoints and an unexpected natural contrast to the ancient colonnades of nearby Jerash."
+    }
+  },
+  {
+    "slug": "mafraq",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/burquCastle.png",
+    "carousel_region": {
+      "en": "Northeastern Jordan"
+    },
+    "carousel_summary": {
+      "en": "Mafraq opens onto Jordan’s eastern Badia, with basalt archaeological towns and remote desert landscapes."
+    },
+    "carousel_landmark": {
+      "en": "Burqu Castle · Eastern Mafraq"
+    },
+    "carousel_landmark_description": {
+      "en": "Burqu Castle stands in a remote desert setting beside the seasonal waters of Burqu. Its weathered stone walls and the surrounding rocky terrain reveal a quieter side of Jordan, shaped by historic travel routes, desert wildlife and wide open horizons."
+    }
+  },
+  {
+    "slug": "zarqa",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/shaumariReserve.png",
+    "carousel_region": {
+      "en": "Central & Eastern Jordan"
+    },
+    "carousel_summary": {
+      "en": "Zarqa connects busy urban neighbourhoods with the oasis landscapes and wildlife of the eastern desert."
+    },
+    "carousel_landmark": {
+      "en": "Shaumari Wildlife Reserve · Azraq"
+    },
+    "carousel_landmark_description": {
+      "en": "Shaumari Wildlife Reserve near Azraq is an important conservation landscape for desert species, including the Arabian oryx pictured here. The reserve introduces visitors to wildlife protection and the fragile ecosystems of Jordan’s arid eastern plains."
+    }
+  },
+  {
+    "slug": "balqa",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/baptismSite.png",
+    "carousel_region": {
+      "en": "West-Central Jordan"
+    },
+    "carousel_summary": {
+      "en": "Balqa is home to historic As-Salt, green highlands, the Jordan Valley and Dead Sea landscapes."
+    },
+    "carousel_landmark": {
+      "en": "Baptism Site · Jordan River"
+    },
+    "carousel_landmark_description": {
+      "en": "Bethany Beyond the Jordan, also known as Al-Maghtas, is a major pilgrimage and archaeological site beside the Jordan River. Its churches and historic remains reflect a long Christian tradition associated with the baptism of Jesus."
+    }
+  },
+  {
+    "slug": "amman",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/kingAbdullahMosque.png",
+    "carousel_region": {
+      "en": "Central Jordan"
+    },
+    "carousel_summary": {
+      "en": "Amman blends ancient hilltop archaeology, vibrant neighbourhoods, modern culture and everyday city life."
+    },
+    "carousel_landmark": {
+      "en": "King Abdullah I Mosque · Amman"
+    },
+    "carousel_landmark_description": {
+      "en": "The blue-domed King Abdullah I Mosque is one of Amman’s most recognisable modern landmarks. Its impressive dome, twin minarets and Islamic design create a distinctive sight in the capital’s urban landscape."
+    }
+  },
+  {
+    "slug": "madaba",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/mukawir.png",
+    "carousel_region": {
+      "en": "Central Highlands"
+    },
+    "carousel_summary": {
+      "en": "Madaba is celebrated for Byzantine mosaics, religious heritage and striking landscapes above the Dead Sea."
+    },
+    "carousel_landmark": {
+      "en": "Mukawir / Machaerus · Madaba"
+    },
+    "carousel_landmark_description": {
+      "en": "Mukawir, or ancient Machaerus, is a dramatic hilltop fortress site southwest of Madaba. The rugged ruins overlook the Dead Sea and are traditionally connected with the imprisonment and death of John the Baptist, making the place both historic and atmospheric."
+    }
+  },
+  {
+    "slug": "karak",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/lotCave.png",
+    "carousel_region": {
+      "en": "Southern Highlands"
+    },
+    "carousel_summary": {
+      "en": "Karak offers imposing castles, traditional markets and deep valleys reaching toward the southern Dead Sea."
+    },
+    "carousel_landmark": {
+      "en": "Lot’s Cave · Ghor as-Safi"
+    },
+    "carousel_landmark_description": {
+      "en": "Lot’s Cave is located on a hillside near Ghor as-Safi, south of the Dead Sea. Long associated with the biblical story of Lot, the site also preserves remains of a Byzantine church, offering a glimpse into centuries of pilgrimage and regional history."
+    }
+  },
+  {
+    "slug": "tafilah",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/afraHotSprings.png",
+    "carousel_region": {
+      "en": "Southern Highlands"
+    },
+    "carousel_summary": {
+      "en": "Tafilah is a peaceful southern highland governorate with ancient sites, hot springs and Dana’s mountain trails."
+    },
+    "carousel_landmark": {
+      "en": "Afra Hot Springs · Tafilah"
+    },
+    "carousel_landmark_description": {
+      "en": "Afra Hot Springs lies in a rocky valley in Tafilah, where warm mineral water cascades over stone terraces. The springs bring a surprising oasis-like setting to the surrounding rugged highlands, combining distinctive geology with a long local tradition of bathing."
+    }
+  },
+  {
+    "slug": "maan",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/shobakCastle.png",
+    "carousel_region": {
+      "en": "Southern Jordan"
+    },
+    "carousel_summary": {
+      "en": "Ma’an is the gateway to Petra and a landscape of sandstone mountains, ancient trade routes and desert journeys."
+    },
+    "carousel_landmark": {
+      "en": "Shobak Castle · Ma’an"
+    },
+    "carousel_landmark_description": {
+      "en": "Shobak Castle rises above the southern Jordanian hills on a remote rocky summit. Built during the Crusader period, its surviving walls and chambers reveal the strategic importance of this mountainous landscape and reward visitors with sweeping views."
+    }
+  },
+  {
+    "slug": "aqaba",
+    "carousel_image": "/visit-jordan/pages/about/aboutImage/governoratesImage/aylaRuins.png",
+    "carousel_region": {
+      "en": "Southern Red Sea Coast"
+    },
+    "carousel_summary": {
+      "en": "Aqaba combines Red Sea beaches, colourful coral habitats, lively city streets and centuries of trade history."
+    },
+    "carousel_landmark": {
+      "en": "Ancient Ayla · Aqaba"
+    },
+    "carousel_landmark_description": {
+      "en": "Ancient Ayla preserves the excavated stone foundations of an early Islamic coastal town in modern Aqaba. The ruins recall the city’s role in trade and travel along the Red Sea, just a short distance from today’s busy streets and waterfront."
+    }
+  }
+]
