@@ -1,7 +1,7 @@
 @extends('public.layout')
 @section('title', 'Our Culture & Traditions | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('visit-jordan/pages/about/aboutCss/culture.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('visit-jordan/pages/about/aboutCss/culture.css') }}?v=3">
 @endsection
 @section('content')
 @php
@@ -91,14 +91,14 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
 <section class="cultureSection cultureHospitality" id="hospitality" aria-labelledby="hospitalityTitle">
         <div class="cultureContainer">
             <div class="cultureHospitalityGrid">
-                <div class="cultureHospitalityCopy"><span class="cultureEyebrow">02 / 08 — SOCIAL TRADITIONS</span><h2 id="hospitalityTitle">{{ $content::text($tradition->name) }}</h2><p>{{ $paragraphs[0] ?? '' }}</p>
+                <div class="cultureHospitalityCopy"><span class="cultureEyebrow cultureEyebrowLight">02 / 08 — SOCIAL TRADITIONS</span><h2 id="hospitalityTitle">{{ $content::text($tradition->name) }}</h2><p>{{ $paragraphs[0] ?? '' }}</p>
                     <div class="cultureCustom"><span class="cultureCustomIndex">01</span><div><h3>Arabic Coffee</h3><p>{{ $paragraphs[1] ?? '' }}</p></div></div>
                     <div class="cultureCustom"><span class="cultureCustomIndex">02</span><div><h3>Bedouin Tents</h3><p>{{ $paragraphs[2] ?? '' }}</p></div></div>
                     <div class="cultureCustom"><span class="cultureCustomIndex">03</span><div><h3>Family & Community</h3><p>{{ $paragraphs[3] ?? '' }}</p></div></div>
                 </div>
                 <div class="cultureHospitalityPhotos">
-                    <div class="cultureHospitalityMain"><img class="culturePhotoFill" src="{{ $content::image($tradition->images) }}" alt="A traditional Bedouin tent in the Jordanian desert" loading="lazy" decoding="async"></div>
-                    <div class="cultureHospitalityInset"><img class="culturePhotoFill" src="/visit-jordan/pages/about/aboutImage/cultureImage/arabicCoffee.png" alt="Arabic coffee dallah with finjan cups and dates" loading="lazy" decoding="async"></div>
+                    <div class="cultureHospitalityMain"><img class="culturePhotoFill" src="{{ $content::image(isset($tradition->images[0]) ? [$tradition->images[0]] : [], 'visit-jordan/pages/about/aboutImage/cultureImage/bedouinTent.png') }}" alt="A traditional Bedouin tent in the Jordanian desert" loading="lazy" decoding="async"></div>
+                    <div class="cultureHospitalityInset"><img class="culturePhotoFill" src="{{ $content::image(isset($tradition->images[1]) ? [$tradition->images[1]] : [], 'visit-jordan/pages/about/aboutImage/cultureImage/arabicCoffee.png') }}" alt="Arabic coffee dallah with finjan cups and dates" loading="lazy" decoding="async"></div>
                     <span class="culturePhotoTag">A CUP OF COFFEE, A STORY TO SHARE</span>
                 </div>
             </div>
