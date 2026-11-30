@@ -2,6 +2,7 @@
 @section('title', 'Governorates | Visit Jordan')
 @section('page_head')
 <link href="/visit-jordan/pages/about/aboutCss/governorates.css" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ asset('css/governorate-carousel.css') }}?v=1">
 @endsection
 @section('content')
 @php
@@ -98,8 +99,10 @@ $content = \App\Support\PublicContent::class;
 </div>
       <div class="cityCarouselControls" aria-label="Governorates carousel controls">
        <button type="button" id="cityPrevBtn" class="cityCarouselArrow" aria-label="Previous governorate">&larr;</button>
+       <span class="cityCarouselCounter" id="cityCarouselCounter" aria-live="polite">{{ $governorates->isEmpty() ? '00' : '01' }} / {{ str_pad($governorates->count(),2,'0',STR_PAD_LEFT) }}</span>
        <button type="button" id="cityNextBtn" class="cityCarouselArrow" aria-label="Next governorate">&rarr;</button>
       </div>
+      <p class="cityCarouselHint">Use the arrows or swipe to explore more governorates</p>
     </div>
    </section>
    <div class="cityChaptersIntro cityContainer">
@@ -276,5 +279,5 @@ $localPlaces = $g->places->skip(2);
    </div>
   </section>
   
-  <script src="/visit-jordan/pages/about/aboutJs/governorates.js"> </script>
+  <script src="/visit-jordan/pages/about/aboutJs/governorates.js?v=2"> </script>
 @endsection

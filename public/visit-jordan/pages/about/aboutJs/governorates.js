@@ -8,8 +8,8 @@ if (carouselStage && carouselCards.length > 0) {
 
     function updateCarousel() {
         const totalCards = carouselCards.length;
-        const isMobile = window.innerWidth <= 600;
-        const cardSpacing = isMobile ? 110 : 190;
+        const isMobile = window.innerWidth <= 620;
+        const cardSpacing = isMobile ? Math.min(carouselStage.clientWidth * 0.38, 145) : Math.min(carouselStage.clientWidth * 0.20, 248);
 
         carouselCards.forEach((card, index) => {
             let distance = (index - activeIndex + totalCards) % totalCards;
@@ -19,31 +19,35 @@ if (carouselStage && carouselCards.length > 0) {
             }
 
             const depth = Math.abs(distance);
-            const isVisible = depth <= 3;
+            const isVisible = depth <= (isMobile ? 2 : 3);
             const isActive = distance === 0;
 
             const translateX = distance * cardSpacing;
-            const scale = Math.max(0.55, 1 - depth * 0.13);
-            const rotateY = distance === 0 ? 0 : -Math.sign(distance) * 28;
-            const translateZ = -depth * 100;
+            const scale = Math.max(0.57, 1 - depth * 0.14);
+            const rotateY = distance * -11;
+            const translateY = depth * 12;
 
             card.style.transform = `
                 translate(-50%, -50%)
                 translateX(${translateX}px)
-                translateZ(${translateZ}px)
+                translateY(${translateY}px)
                 rotateY(${rotateY}deg)
                 scale(${scale})
             `;
 
             card.style.zIndex = totalCards - depth;
-            card.style.opacity = isVisible ? Math.max(0.3, 1 - depth * 0.25) : 0;
-            card.style.filter = isActive ? "brightness(1)" : "brightness(0.65)";
+            card.style.opacity = isVisible ? Math.max(0.35, 1 - depth * 0.22) : 0;
+            card.style.filter = isActive ? "none" : `brightness(${Math.max(0.42, 1 - depth * 0.17)})`;
             card.style.visibility = isVisible ? "visible" : "hidden";
             card.style.pointerEvents = isVisible ? "auto" : "none";
-            card.tabIndex = isVisible ? 0 : -1;
+            card.tabIndex = isActive ? 0 : -1;
+            if (isActive) card.setAttribute("aria-current", "true");
+            else card.removeAttribute("aria-current");
 
             card.classList.toggle("isActive", isActive);
         });
+        const counter = document.getElementById("cityCarouselCounter");
+        if (counter) counter.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(totalCards).padStart(2, "0")}`;
     }
 
    function moveCarousel(direction) {
