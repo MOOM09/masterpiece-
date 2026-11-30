@@ -4,7 +4,9 @@
 <link rel="stylesheet" href="/visit-jordan/pages/about/aboutCss/kitchen.css">
 @endsection
 @section('content')
-@php($content = \App\Support\PublicContent::class)
+@php
+$content = \App\Support\PublicContent::class;
+@endphp
 @php
 $sweetNames = ["Kunafa","Baklava","Awameh","Aish El Saraya","Maamoul","Hilbeh Cake","Harissa Semolina Cake","Muhallabia","Qatayef","Znoud El Sit"];
 $sweetImages = ["/visit-jordan/pages/about/aboutImage/kitchenImage/kunafa.png","/visit-jordan/pages/about/aboutImage/kitchenImage/baklava.png","/visit-jordan/pages/about/aboutImage/kitchenImage/awameh.png","/visit-jordan/pages/about/aboutImage/kitchenImage/aishElSaraya.png","/visit-jordan/pages/about/aboutImage/kitchenImage/maamoul.png","/visit-jordan/pages/about/aboutImage/kitchenImage/hilbeh.png","/visit-jordan/pages/about/aboutImage/kitchenImage/harissa.png","/visit-jordan/pages/about/aboutImage/kitchenImage/muhallabia.png","/visit-jordan/pages/about/aboutImage/kitchenImage/qatayef.png","/visit-jordan/pages/about/aboutImage/kitchenImage/znoudElSit.png"];

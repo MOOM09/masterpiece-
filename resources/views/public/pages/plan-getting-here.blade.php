@@ -5,7 +5,9 @@
 <script defer="" src="/visit-jordan/pages/plan/planJs/gettingHere.js"></script>
 @endsection
 @section('content')
-@php($content = \App\Support\PublicContent::class)
+@php
+$content = \App\Support\PublicContent::class;
+@endphp
 @php
 $airlineRows=$companies->map(fn($company)=>[
 'name'=>$content::text($company->name),'image'=>$content::image($company->images),

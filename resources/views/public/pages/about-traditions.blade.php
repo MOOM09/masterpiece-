@@ -4,7 +4,9 @@
 <link rel="stylesheet" href="/visit-jordan/pages/about/aboutCss/culture.css">
 @endsection
 @section('content')
-@php($content = \App\Support\PublicContent::class)
+@php
+$content = \App\Support\PublicContent::class;
+@endphp
 @php
 $layoutRows = [["Faith, family & festive moments.","/visit-jordan/pages/about/aboutImage/cultureImage/religiousTraditions.png"],["A welcome you can feel.","/visit-jordan/pages/about/aboutImage/cultureImage/bedouinTent.png"],["Where every wedding tells a story.","/visit-jordan/pages/about/aboutImage/cultureImage/weddingsCelebrations.png"],["Heritage, woven by hand.","/visit-jordan/pages/about/aboutImage/cultureImage/traditionalClothing.png"],["The rhythm of our roots.","/visit-jordan/pages/about/aboutImage/cultureImage/folkMusicDance.png"],["Made by hand. Remembered forever.","/visit-jordan/pages/about/aboutImage/cultureImage/mosaicCraft.png"],["One flag. Many shared moments.","/visit-jordan/pages/about/aboutImage/cultureImage/independenceDay.png"],["Pull up a seat. You're welcome here.","/visit-jordan/pages/about/aboutImage/cultureImage/diningEtiquette.png"]];
 $usedTraditionIds = [];
