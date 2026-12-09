@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Http\Controllers\Api\Admin;
+
+use App\Models\Company;
+use Illuminate\Http\Request;
+
+class CompanyController extends BaseCrudController
+{
+    protected string $model = Company::class;
+
+    protected array $rules = array (
+  'name' => 
+  array (
+    0 => 'required',
+    1 => 'array:en,ar,fr',
+  ),
+  'name.en' => 'required|string|max:255',
+  'name.ar' => 'nullable|string|max:255',
+  'name.fr' => 'nullable|string|max:255',
+  'description' => 'nullable|array:en,ar,fr',
+  'description.*' => 'nullable|string|max:20000',
+  'images' => 'nullable|array|max:20',
+  'images.*' => 'string|max:2048',
+  'is_active' => 'sometimes|boolean',
+  'email' => 'nullable|email|max:255',
+  'phone' => 'nullable|string|regex:/^\\+[1-9][0-9]{1,14}$/',
+  'website_url' => 'nullable|url|max:500',
+  'owner_id' => 'nullable|integer|exists:owners,id',
+  'type' => 'required|in:airline,tourism,transportation',
+);
+
+    protected array $searchable = array (
+  0 => 'name->en',
+  1 => 'name->ar',
+  2 => 'name->fr',
+  3 => 'email',
+);
+
+    protected array $filterable = array (
+  0 => 'type',
+  1 => 'owner_id',
+  2 => 'approval_status',
+  3 => 'is_active',
+);
+
+    protected array $relations = array (
+  0 => 'owner',
+);
+
+    protected array $uniqueFields = array (
+);
+
+    protected array $categoryFields = array (
+);
+
+
+    public function approval(Request $request, $id)
+    {
+        $data = $request->validate([
+            'approval_status' => 'required|in:pending,approved,rejected'
+        ]);
+
+        $record = ($this->model)::findOrFail($id);
+
+        if ($data['approval_status'] === 'approved') {
+            $owner = $record instanceof \App\Models\TourismProgram
+                ? $record->company?->owner
+                : $record->owner;
+
+            if ($owner && $owner->approval_status !== 'approved') {
+                return response()->json([
+                    'message' => 'The owner must be approved first.'
+                ], 422);
+            }
+
+            if ($record instanceof \App\Models\TourismProgram
+                && $record->company?->approval_status !== 'approved') {
+                return response()->json([
+                    'message' => 'The company must be approved first.'
+                ], 422);
+            }
+        }
+
+        $record->approval_status = $data['approval_status'];
+        $record->save();
+
+        return response()->json([
+            'message' => 'Approval status updated.',
+            'data' => $record
+        ]);
+    }
+}

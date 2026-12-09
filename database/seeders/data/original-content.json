@@ -1,0 +1,2836 @@
+{
+  "governorates": [
+    {
+      "slug": "irbid",
+      "name": {
+        "en": "Irbid"
+      },
+      "description": {
+        "en": "Irbid is one of Jordan’s most culturally rich northern governorates, where university life, busy neighbourhoods and centuries of history meet. Its fertile highlands have long supported agriculture, especially olives, while archaeological sites reveal stories from the classical world and much earlier periods.\n\nStart with the streets of Irbid, where cafés and local markets bring the city to life, then venture west to Umm Qais for impressive ancient ruins and views across the surrounding landscape. The green valleys of Wadi Rayyan and the countryside around Wadi Ziglab offer a quieter side of the governorate, with scenery that changes beautifully throughout the seasons."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ummQais.png"
+      ]
+    },
+    {
+      "slug": "ajloun",
+      "name": {
+        "en": "Ajloun"
+      },
+      "description": {
+        "en": "Ajloun is a wonderfully green part of northern Jordan, famous for its wooded mountains, historic villages and medieval castle. Its elevated landscapes offer a refreshing contrast to the country’s drier southern and eastern regions, especially during spring when hillsides turn bright green.\n\nAjloun Castle overlooks the surrounding countryside and recalls the strategic importance of these highlands in the Ayyubid period. Beyond the castle, visitors can wander through the town, enjoy woodland walks and ride the cable car for elevated views of the region. Ajloun rewards travellers who enjoy a mix of history, nature and local hospitality.\n\nAjloun’s landscape is shaped by forests, hillside villages and a long history of settlement. The area’s medieval castle is a famous landmark, but its quieter religious and archaeological sites, including Mar Elias, reveal more stories from the region’s past.\n\nA day here can combine a castle visit with a cable-car ride, woodland scenery and time in downtown Ajloun. Spring is especially picturesque in the green highlands, although each season offers a different view of the hills."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/two.png"
+      ]
+    },
+    {
+      "slug": "jerash",
+      "name": {
+        "en": "Jerash"
+      },
+      "description": {
+        "en": "Jerash is celebrated for its exceptionally well-preserved Roman-era city, with grand columns, temples, theatres and public spaces that let visitors imagine life in antiquity. The modern governorate also includes welcoming communities, neighbourhood markets and countryside beyond the famous archaeological park.\n\nSpend time among the monumental remains of ancient Gerasa, then explore the local market for a more contemporary perspective. For nature, head toward the forests of Dibeen, where wooded hills and walking routes offer fresh air and a beautiful contrast to the city’s golden stone. Jerash brings heritage and outdoor exploration close together."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/jerashRuins.png"
+      ]
+    },
+    {
+      "slug": "mafraq",
+      "name": {
+        "en": "Mafraq"
+      },
+      "description": {
+        "en": "Mafraq stretches across an important meeting point of northern settlements, trade routes and the open landscapes of eastern Jordan. The governorate combines working towns and markets with remarkably atmospheric archaeological remains, including the black-basalt architecture of Umm al-Jimal.\n\nBeyond its urban centres, wide desert scenery shapes much of the region’s character. Visitors can explore the story of historical settlements and travel routes, see the extraordinary stones of Umm al-Jimal and discover the remote surroundings of Burqu. Because some desert locations are isolated, careful journey planning and appropriate local guidance are important.\n\nThe governorate preserves impressive basalt-built archaeological sites such as Umm al-Jimal and stretches far into the eastern Badia. This is a region where stone settlements, desert fortifications and seasonal water sources reveal how people adapted to an often demanding environment.\n\nVisitors can explore the modern city of Mafraq before heading toward the distant landscapes of Burqu. Remote excursions are best planned with reliable transport, local knowledge and attention to changing weather and road conditions."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/four.png"
+      ]
+    },
+    {
+      "slug": "zarqa",
+      "name": {
+        "en": "Zarqa"
+      },
+      "description": {
+        "en": "Zarqa is a dynamic governorate that connects urban life in central Jordan with the oasis and desert environments farther east. Its busy city districts contrast with Azraq, where wetland habitats, historic forts and desert travel routes tell a different story of the region.\n\nThe Azraq area has long been significant as a source of water in an arid landscape, while its castle preserves layers of history. Visitors can combine cultural stops with birdwatching opportunities at the wetland reserve and broader views of the eastern desert. The governorate makes a compelling destination for travellers interested in both modern Jordan and its natural environment."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/azraqCastle.png"
+      ]
+    },
+    {
+      "slug": "balqa",
+      "name": {
+        "en": "Balqa"
+      },
+      "description": {
+        "en": "Balqa is known for the historic city of As-Salt and a remarkable change of elevation from fertile highlands toward the shores of the Dead Sea. Its old neighbourhoods, stone houses and hospitable communities invite visitors to slow down and appreciate Jordanian urban heritage.\n\nExplore the heritage streets and markets of Salt, then continue toward scenic valleys and the extraordinary mineral-rich waters of the Dead Sea. The landscape offers a rewarding combination of culture, mountains and lowland scenery. This collection also features nearby Iraq al-Amir, which is administratively in Amman Governorate and makes a convenient excursion in the wider west-central Jordan region.\n\nAs-Salt is a highlight of Balqa, famous for golden-stone architecture, lively streets and long traditions of community life. Beyond the city, the hills descend toward the Jordan Valley and the unusual mineral-rich environment of the Dead Sea.\n\nThe governorate also includes significant religious and natural attractions, including the Baptism Site near the Jordan River and the valley landscapes of Wadi Shuaib. Together they make Balqa an appealing journey through history, culture and changing terrain."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/six.png"
+      ]
+    },
+    {
+      "slug": "amman",
+      "name": {
+        "en": "Amman"
+      },
+      "description": {
+        "en": "Amman, Jordan’s capital governorate, is a city of remarkable contrasts. Its hillside neighbourhoods, archaeological landmarks, cafés, cultural spaces and modern commercial centres reveal how ancient and contemporary life coexist. The Citadel tells stories of earlier civilisations, while downtown streets remain full of activity.\n\nVisitors can explore historical viewpoints, contemporary shopping districts and greener places for a break from city life. Amman also serves as a useful base for wider trips across Jordan. Whether your interests are architecture, food, local markets or outdoor activities, the governorate offers many different ways to experience the country."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ammanCitadel.png"
+      ]
+    },
+    {
+      "slug": "madaba",
+      "name": {
+        "en": "Madaba"
+      },
+      "description": {
+        "en": "Madaba is internationally known for its exceptional mosaics, religious heritage and scenic highland setting. The town’s historic churches and craft traditions make it a rewarding destination for people interested in art, archaeology and the layered history of the region.\n\nBeyond the streets of Madaba, Mount Nebo offers wide views toward the Jordan Valley, while the landscapes around Ma’in and Wadi Hidan introduce water, steep valleys and rocky scenery. Together, these attractions create a distinctive mix of cultural discovery and outdoor adventure, often within an easy journey from Amman.\n\nMadaba is known as the City of Mosaics, but its attractions extend beyond its churches and famous historical map. Mount Nebo, hilltop ruins, warm mineral springs and dramatic wadis tell stories of faith, nature and ancient travel through the region.\n\nSpend time in the local markets, enjoy elevated views toward the Jordan Valley and visit the remains of Mukawir. The governorate offers a memorable balance of archaeology, religious heritage and outdoor scenery."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/eight.png"
+      ]
+    },
+    {
+      "slug": "karak",
+      "name": {
+        "en": "Karak"
+      },
+      "description": {
+        "en": "Karak is a governorate of steep highlands, strong historical identity and remarkable natural scenery. Its famous castle stands above the city as a reminder of medieval routes and military history, while the surrounding countryside descends toward striking valleys and canyons.\n\nA visit to Karak can begin with the castle’s stone corridors and viewpoints, continue through the city’s market streets and finish among the waters and cliffs of Wadi Bin Hammad or the dramatic landscapes of Wadi Mujib. These destinations show the remarkable variety within one governorate, from built heritage to adventure-filled nature."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/karakCastle.png"
+      ]
+    },
+    {
+      "slug": "tafilah",
+      "name": {
+        "en": "Tafilah"
+      },
+      "description": {
+        "en": "Tafilah is a peaceful highland governorate where dramatic rock formations, historic settlements and protected natural areas define the journey. Its rugged terrain and quieter roads offer a strong sense of the geography and rural traditions of southern Jordan.\n\nVisitors can discover the archaeological landscape around Sela, experience the town’s everyday markets and journey toward the diverse environments of Dana Biosphere Reserve. The trails toward Feynan take travellers through changing elevations and beautiful natural scenery. Because routes vary in difficulty, it is best to plan hikes using current local information and responsible guiding services.\n\nTafilah is a place of rugged mountains and surprising natural contrasts. The rocky plateau around Sela recalls ancient settlement, while nearby warm springs and the landscapes of Dana invite visitors to discover different sides of southern Jordan.\n\nHikers can enjoy broad views on routes toward Feynan, while quieter town markets offer a look at everyday life. The governorate is particularly rewarding for travellers who prefer nature, archaeology and a slower pace."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ten.png"
+      ]
+    },
+    {
+      "slug": "maan",
+      "name": {
+        "en": "Ma'an"
+      },
+      "description": {
+        "en": "Ma'an is home to Petra, one of the world’s most recognisable archaeological destinations, and to landscapes shaped by sandstone mountains, ancient trade routes and the communities of southern Jordan. For centuries, travellers and merchants moved through this region, leaving behind an extraordinary cultural legacy.\n\nExplore Petra’s famous carved monuments, visit the smaller archaeological setting of Little Petra and discover walking routes that reveal viewpoints away from the busiest paths. Wadi Musa provides the modern gateway to these attractions. For a wider southern Jordan itinerary, the gallery also points to Wadi Rum, which lies in Aqaba Governorate rather than Ma'an, and is a separate destination worth planning carefully."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/petra.png"
+      ]
+    },
+    {
+      "slug": "aqaba",
+      "name": {
+        "en": "Aqaba"
+      },
+      "description": {
+        "en": "Aqaba is Jordan’s gateway to the Red Sea, where warm weather, mountain views and a vibrant waterfront create a very different atmosphere from the country’s inland cities. The governorate combines maritime history, commercial activity and a coastline admired for its clear water and marine life.\n\nVisitors can explore the city’s historical sites and markets, relax beside the water and discover coral reefs through responsible snorkelling and diving. Aqaba also offers convenient access to nearby southern desert scenery, making it a natural final destination for a journey through Jordan’s varied landscapes.\n\nAqaba’s location on the Gulf of Aqaba gives it a distinctive character: desert mountains behind the city, marine life beneath the water and historic trade routes along the coast. Its archaeological sites include the remains of ancient Ayla and the stone walls of Aqaba Castle.\n\nVisitors can alternate between the city centre, seaside walks and responsibly guided diving or snorkelling. Colourful coral habitats and underwater attractions make the gulf especially appealing to travellers interested in marine nature."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/twelve.png"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "governorate": "irbid",
+      "name": {
+        "en": "Umm Qais"
+      },
+      "description": {
+        "en": "Walk through ancient Gadara, where a Roman theatre and historic stone streets sit high above the northern valleys. Umm Qais brings together archaeology and striking views toward the Yarmouk Valley and Lake Tiberias, making the experience as scenic as it is historical."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ummQais.png"
+      ],
+      "categories": [
+        "historical",
+        "cultural"
+      ]
+    },
+    {
+      "governorate": "irbid",
+      "name": {
+        "en": "Irbid City Centre"
+      },
+      "description": {
+        "en": "The modern Irbid City Centre complex shows a different side of northern Jordan: shopping, meeting friends and daily city life. It offers visitors a contemporary stop between museums, local cafés and the archaeological sites surrounding Irbid."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/irbidCityCenter.png"
+      ],
+      "categories": [
+        "shopping",
+        "entertainment"
+      ]
+    },
+    {
+      "governorate": "irbid",
+      "name": {
+        "en": "Wadi Rayyan"
+      },
+      "description": {
+        "en": "Wadi Rayyan, also called Wadi al-Yabis, is celebrated for green hills, natural scenery and seasonal watercourses. Its landscape invites nature photography and countryside walks, especially when the surrounding slopes turn green after winter rains."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/wadiRayyan.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "irbid",
+      "name": {
+        "en": "Wadi Ziglab"
+      },
+      "description": {
+        "en": "Winding roads cut through the hills around Wadi Ziglab, where olive groves and patchwork agricultural landscapes extend toward the Jordan Valley. The valley is a good illustration of the greener, quieter countryside beyond Irbid’s urban centre."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/wadiZiglab.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "ajloun",
+      "name": {
+        "en": "Ajloun Castle"
+      },
+      "description": {
+        "en": "Ajloun Castle, a medieval fortress built in the 12th century, occupies a commanding hilltop above forests and villages. Its thick walls, towers and stone chambers reflect a strategic defensive role, while the surrounding viewpoints reveal why this highland position mattered."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ajlounCastle.png"
+      ],
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "governorate": "ajloun",
+      "name": {
+        "en": "Ajloun Downtown"
+      },
+      "description": {
+        "en": "Downtown Ajloun is an inviting introduction to everyday life in the northern highlands. Market stalls, local shops and neighbourhood streets provide opportunities to discover regional food, meet residents and experience the area beyond its famous castle and forests."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ajlounDowntown.png"
+      ],
+      "categories": [
+        "cultural",
+        "shopping"
+      ]
+    },
+    {
+      "governorate": "ajloun",
+      "name": {
+        "en": "Ajloun Forests"
+      },
+      "description": {
+        "en": "Ajloun’s wooded slopes contain oak trees and other Mediterranean vegetation, creating some of northern Jordan’s most pleasant green scenery. The forests are particularly beautiful in spring, and their sheltered trails and viewpoints offer a welcome change from city streets."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ajlounForest.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "ajloun",
+      "name": {
+        "en": "Ajloun Cable Car"
+      },
+      "description": {
+        "en": "The Ajloun cable car carries visitors above forested hills, revealing broad views across the governorate’s ridges and valleys. The elevated ride offers a memorable perspective on the countryside and a different way to appreciate Ajloun’s distinctive green terrain."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ajlounCableCar.png"
+      ],
+      "categories": [
+        "adventure",
+        "entertainment"
+      ]
+    },
+    {
+      "governorate": "jerash",
+      "name": {
+        "en": "The Ruins of Jerash"
+      },
+      "description": {
+        "en": "At ancient Gerasa, visitors can walk around the monumental Oval Plaza, pass through long colonnaded streets and discover impressive theatres and temples. The remarkably preserved stone architecture makes Jerash one of Jordan’s most important windows into urban life during the Roman era."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/jerashRuins.png"
+      ],
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "governorate": "jerash",
+      "name": {
+        "en": "Jerash Market"
+      },
+      "description": {
+        "en": "Beyond the archaeological park, the streets of Jerash are filled with local shops and everyday activity. Visiting the market offers a chance to see the city as residents know it, from food stalls and small businesses to the social rhythm of the town."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/jerashMarket.png"
+      ],
+      "categories": [
+        "shopping",
+        "cultural"
+      ]
+    },
+    {
+      "governorate": "jerash",
+      "name": {
+        "en": "Dibeen Forest"
+      },
+      "description": {
+        "en": "Dibeen Forest is known for rolling hills and Mediterranean woodland landscapes. The blend of pines, oaks and other trees gives Jerash Governorate a wonderfully green character, offering natural views that complement the ancient ruins nearby."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/dibeenForest.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "jerash",
+      "name": {
+        "en": "Dibeen Trails"
+      },
+      "description": {
+        "en": "The wooded paths of Dibeen lead through green hills and rocky terrain, with peaceful forest views along the way. Visitors can enjoy the landscape on suitable walking routes while respecting protected natural areas and following local access guidance."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/dibeenTrails.png"
+      ],
+      "categories": [
+        "natural",
+        "adventure"
+      ]
+    },
+    {
+      "governorate": "mafraq",
+      "name": {
+        "en": "Umm al-Jimal"
+      },
+      "description": {
+        "en": "Umm al-Jimal is renowned for its distinctive black basalt buildings, arches and stone streets. The ruins reveal layers of life in a historic settlement on the edge of the eastern Badia, where architecture and volcanic stone give the site its unforgettable character."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ummAlJimal.png"
+      ],
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "governorate": "mafraq",
+      "name": {
+        "en": "The Eastern Badia"
+      },
+      "description": {
+        "en": "The eastern Badia surrounding Mafraq is known for open desert scenery, striking rock formations and historic travel routes."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/burquDesert.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "mafraq",
+      "name": {
+        "en": "Burqu Lake & Desert"
+      },
+      "description": {
+        "en": "The Burqu area brings together stony desert terrain, seasonal water and the remains of an old stone fortification. This remote landscape is especially memorable for the contrast between dry horizons and water after rain; visits require careful route planning."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/burquDesert.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "mafraq",
+      "name": {
+        "en": "Burqu Desert Camp"
+      },
+      "description": {
+        "en": "A traditional outdoor gathering beside the water at Burqu captures the quiet appeal of Jordan’s eastern desert. Rugs, cushions and open views invite a slower experience focused on the surrounding landscape, while responsible visitors take care to leave the fragile environment undisturbed."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/burquAdventure.png"
+      ],
+      "categories": [
+        "adventure"
+      ]
+    },
+    {
+      "governorate": "zarqa",
+      "name": {
+        "en": "Azraq Castle"
+      },
+      "description": {
+        "en": "Azraq Castle is built largely from dark basalt stone and stands near an oasis that once attracted travellers crossing eastern Jordan. Its heavy stone walls, courtyard and defensive features reflect centuries of history at a strategically important point on desert routes."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/azraqCastle.png"
+      ],
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "governorate": "zarqa",
+      "name": {
+        "en": "Azraq Oasis"
+      },
+      "description": {
+        "en": "Azraq Wetland Reserve protects an important oasis habitat in Zarqa Governorate, with walking trails and migratory birds."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/azraqWetland.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "zarqa",
+      "name": {
+        "en": "Azraq Wetland Reserve"
+      },
+      "description": {
+        "en": "A wooden boardwalk leads across pools and reeds at Azraq Wetland Reserve, an important refuge for migratory birds. Restoration work helps conserve part of a fragile oasis ecosystem; visitors can appreciate the contrast between open water and the surrounding dry eastern landscape."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/azraqWetland.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "zarqa",
+      "name": {
+        "en": "Eastern Desert Adventure"
+      },
+      "description": {
+        "en": "A guided journey through the eastern Badia reveals wide stony plains, remote roads and subtle desert colours. A suitable vehicle, experienced local guidance and respect for the landscape are important when exploring these exposed areas far from busy towns."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/easternDesertSafari.png"
+      ],
+      "categories": [
+        "adventure"
+      ]
+    },
+    {
+      "governorate": "balqa",
+      "name": {
+        "en": "Iraq al-Amir"
+      },
+      "description": {
+        "en": "Iraq al-Amir, west of Amman, is known for Qasr al-Abd, a striking ancient stone monument surrounded by a green valley. Although this nearby excursion is in Amman Governorate, it can complement a wider visit to the heritage towns and landscapes of Balqa."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/iraqAlAmir.png"
+      ],
+      "categories": [
+        "historical",
+        "cultural"
+      ]
+    },
+    {
+      "governorate": "balqa",
+      "name": {
+        "en": "Old Salt Markets"
+      },
+      "description": {
+        "en": "The historic streets of As-Salt are lined with distinctive golden-stone buildings and traditional shops. Wandering the market reveals the town’s layered urban heritage and a welcoming daily rhythm, with food stalls, small businesses and old neighbourhood lanes."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/saltMarket.png"
+      ],
+      "categories": [
+        "shopping",
+        "cultural"
+      ]
+    },
+    {
+      "governorate": "balqa",
+      "name": {
+        "en": "The Dead Sea"
+      },
+      "description": {
+        "en": "The Dead Sea is famous for its extraordinary salinity and the pale mineral formations along its shores. Against a dramatic backdrop of desert hills, the vivid colours of the water make this one of Jordan’s most recognisable natural landscapes."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/deadSea.png"
+      ],
+      "categories": [
+        "natural",
+        "wellness",
+        "beach"
+      ]
+    },
+    {
+      "governorate": "balqa",
+      "name": {
+        "en": "Wadi Shuaib"
+      },
+      "description": {
+        "en": "Wadi Shuaib stretches through the hills and valleys around As-Salt, linking green pockets of countryside with local settlements. Its changing scenery, vegetation and historic associations make the valley an interesting quieter excursion within Balqa."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/wadiShuaib.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "amman",
+      "name": {
+        "en": "Amman Citadel"
+      },
+      "description": {
+        "en": "Amman Citadel overlooks the capital from Jabal al-Qal’a and preserves evidence of different eras of settlement. Classical columns, archaeological remains and wide city views combine to tell the story of a place where ancient and modern Amman meet."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ammanCitadel.png"
+      ],
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "governorate": "amman",
+      "name": {
+        "en": "Modern Amman"
+      },
+      "description": {
+        "en": "The City Mall shopping complex represents contemporary urban life in Amman, with modern retail, cafés and indoor gathering spaces. It offers a familiar city experience alongside the capital’s older markets, museums and historic neighbourhoods."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/cityMall.png"
+      ],
+      "categories": [
+        "cultural"
+      ]
+    },
+    {
+      "governorate": "amman",
+      "name": {
+        "en": "Amman National Park"
+      },
+      "description": {
+        "en": "Amman National Park offers wooded scenery, rocky open spaces and a quieter atmosphere than the surrounding urban districts. Green areas provide opportunities for relaxed recreation and show that the capital’s wider landscapes are not only busy streets and buildings."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/ammanNationalPark.png"
+      ],
+      "categories": [
+        "natural",
+        "entertainment"
+      ]
+    },
+    {
+      "governorate": "madaba",
+      "name": {
+        "en": "Mount Nebo"
+      },
+      "description": {
+        "en": "Mount Nebo is an important religious heritage site with sweeping views toward the Jordan Valley and the Dead Sea. The sanctuary, associated biblical traditions and historic mosaics make it a meaningful stop for visitors interested in history and landscape together."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/mountNebo.png"
+      ],
+      "categories": [
+        "historical",
+        "religious"
+      ]
+    },
+    {
+      "governorate": "madaba",
+      "name": {
+        "en": "Madaba Town & Markets"
+      },
+      "description": {
+        "en": "Madaba’s markets and neighbourhood streets reveal the everyday life behind the city’s celebrated mosaics. Shops, local crafts and traditional foods invite travellers to explore slowly and experience the city’s warm community character between its historic sites."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/madabaMarket.png"
+      ],
+      "categories": [
+        "cultural",
+        "shopping"
+      ]
+    },
+    {
+      "governorate": "madaba",
+      "name": {
+        "en": "Ma’in Hot Springs"
+      },
+      "description": {
+        "en": "At Ma’in Hot Springs, mineral-rich warm water flows down cliffs into a dramatic valley landscape. The waterfalls and rocky surroundings create one of Madaba Governorate’s most recognisable natural attractions, known for relaxing bathing experiences in designated facilities."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/mainHotSprings.png"
+      ],
+      "categories": [
+        "wellness",
+        "natural"
+      ]
+    },
+    {
+      "governorate": "madaba",
+      "name": {
+        "en": "Wadi Hidan"
+      },
+      "description": {
+        "en": "Wadi Hidan is a scenic canyon carved through dark rock, where flowing water and rugged walls create opportunities for adventure. Conditions can change with the seasons; canyon excursions are best undertaken with experienced guides and appropriate safety planning."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/wadiHidan.png"
+      ],
+      "categories": [
+        "natural",
+        "adventure"
+      ]
+    },
+    {
+      "governorate": "karak",
+      "name": {
+        "en": "Karak Castle"
+      },
+      "description": {
+        "en": "Karak Castle dominates the city from a high ridge. The medieval fortress contains imposing walls, halls and passages that reflect centuries of conflict and strategic importance, while its elevated position offers excellent views over the rugged highlands."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/karakCastle.png"
+      ],
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "governorate": "karak",
+      "name": {
+        "en": "Karak Old Market"
+      },
+      "description": {
+        "en": "Karak’s traditional shopping streets bring local life into focus beneath the famous fortress. Market stalls and neighbourhood businesses give visitors a sense of the city’s everyday culture and provide a contrast to the monumental stone architecture above."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/karakMarket.png"
+      ],
+      "categories": [
+        "shopping"
+      ]
+    },
+    {
+      "governorate": "karak",
+      "name": {
+        "en": "Wadi Bin Hammad"
+      },
+      "description": {
+        "en": "Wadi Bin Hammad is a narrow canyon where water, ferns and hanging vegetation create an unexpected green oasis among rocky cliffs. The combination of flowing streams and dramatic canyon walls makes the valley memorable, although access depends on safe weather and water conditions."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/wadiBinHammad.png"
+      ],
+      "categories": [
+        "natural",
+        "adventure"
+      ]
+    },
+    {
+      "governorate": "karak",
+      "name": {
+        "en": "Wadi Mujib"
+      },
+      "description": {
+        "en": "Wadi Mujib is famous for deep canyon walls and adventurous water routes descending toward the Dead Sea. Its striking rock formations and flowing water create a dramatic natural setting; seasonal access and safety guidance are particularly important here."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/wadiMujib.png"
+      ],
+      "categories": [
+        "natural",
+        "adventure"
+      ]
+    },
+    {
+      "governorate": "tafilah",
+      "name": {
+        "en": "Sela Archaeological Site"
+      },
+      "description": {
+        "en": "The rock-top archaeological landscape of Sela rises above rugged terrain in Tafilah. Its isolated setting, old stone remains and commanding views illustrate how people used the region’s natural cliffs for settlement and defense throughout history."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/selaCastle.png"
+      ],
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "governorate": "tafilah",
+      "name": {
+        "en": "Dana Landscapes"
+      },
+      "description": {
+        "en": "Dana Biosphere Reserve is known for dramatic mountain landscapes and trails in Tafilah Governorate."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/danaReserve.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "tafilah",
+      "name": {
+        "en": "Dana Biosphere Reserve"
+      },
+      "description": {
+        "en": "Dana Biosphere Reserve protects a remarkable landscape of mountains, valleys and distinct ecological zones. Its scenic viewpoints and varied terrain make it an important destination for nature enthusiasts who want to appreciate Jordan’s environmental diversity."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/danaReserve.png"
+      ],
+      "categories": [
+        "natural"
+      ]
+    },
+    {
+      "governorate": "tafilah",
+      "name": {
+        "en": "Dana–Feynan Trails"
+      },
+      "description": {
+        "en": "The Dana–Feynan area offers rocky hills, deep valleys and extensive walking routes connecting highland and lower-elevation landscapes. These paths showcase dramatic geology and changing natural habitats; longer hikes require suitable preparation and guidance."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/danaFeynanTrail.png"
+      ],
+      "categories": [
+        "adventure",
+        "natural"
+      ]
+    },
+    {
+      "governorate": "maan",
+      "name": {
+        "en": "Petra"
+      },
+      "description": {
+        "en": "Petra’s Treasury appears through the towering sandstone cliffs of the Siq, creating one of the most striking entrances in the ancient world. Beyond this famous facade, visitors discover Nabataean tombs, carved temples, trails and a vast archaeological landscape."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/petra.png"
+      ],
+      "categories": [
+        "historical",
+        "cultural"
+      ]
+    },
+    {
+      "governorate": "maan",
+      "name": {
+        "en": "Wadi Musa"
+      },
+      "description": {
+        "en": "Colourful souvenir stalls near the Petra visitor routes offer handicrafts, textiles and mementos framed by dramatic sandstone. Wadi Musa is the modern gateway town to Petra, providing travellers with accommodation, shops and services before and after exploring the archaeological site."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/wadiMusaMarket.png"
+      ],
+      "categories": [
+        "cultural",
+        "shopping"
+      ]
+    },
+    {
+      "governorate": "maan",
+      "name": {
+        "en": "Little Petra"
+      },
+      "description": {
+        "en": "Little Petra, also called Siq al-Barid, contains narrow sandstone passages, carved niches and building facades. Its quieter scale offers additional insight into the Nabataean world and makes it a rewarding nearby visit alongside the larger archaeological city of Petra."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/littlePetra.png"
+      ],
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "governorate": "aqaba",
+      "name": {
+        "en": "Wadi Rum · Nearby Excursion"
+      },
+      "description": {
+        "en": "Camel riding against sandstone mountains evokes the traditional desert journeys of Wadi Rum. This famous landscape belongs to Aqaba Governorate; it is shown here as a nearby excursion that can complement a visit to Petra and Ma’an’s southern attractions."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/rum.png"
+      ],
+      "categories": [
+        "natural",
+        "adventure"
+      ]
+    },
+    {
+      "governorate": "aqaba",
+      "name": {
+        "en": "Aqaba Castle"
+      },
+      "description": {
+        "en": "Aqaba Castle, also called the Mamluk Fort, stands close to the waterfront and reflects the city’s long strategic and maritime history. Its sturdy stone facade and historic associations form a fascinating contrast with the nearby modern port and seaside districts."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/aqabaCastle.png"
+      ],
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "governorate": "aqaba",
+      "name": {
+        "en": "Aqaba City Center"
+      },
+      "description": {
+        "en": "The Aqaba City Center complex shows the modern shopping side of Jordan’s southern coastal city. Visitors can explore stores and everyday urban life before continuing to the beach, historic monuments and the Red Sea’s marine attractions."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/aqabaCityCenter.png"
+      ],
+      "categories": [
+        "shopping",
+        "entertainment"
+      ]
+    },
+    {
+      "governorate": "aqaba",
+      "name": {
+        "en": "Aqaba Underwater Attractions"
+      },
+      "description": {
+        "en": "A submerged military vehicle provides a striking sight at one of Aqaba’s underwater diving attractions. Artificial underwater exhibits and marine habitats add interest to guided dives, while responsible practices help protect the Red Sea’s delicate coral ecosystems."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/aqabaMarineReserve.png"
+      ],
+      "categories": [
+        "adventure",
+        "beach"
+      ]
+    },
+    {
+      "governorate": "aqaba",
+      "name": {
+        "en": "Red Sea Diving"
+      },
+      "description": {
+        "en": "A scuba diver swims among bright fish and coral gardens in the clear waters of the Gulf of Aqaba. The northern Red Sea offers remarkable underwater biodiversity, best enjoyed with qualified operators and care to avoid touching or damaging marine life."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/governoratesImage/redSeaDiving.png"
+      ],
+      "categories": [
+        "adventure",
+        "beach"
+      ]
+    }
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Mansaf"
+      },
+      "description": {
+        "en": "Jordan’s signature celebration dish brings lamb, rice and a rich jameed yogurt sauce together over thin shrak bread. It is closely connected with hospitality and large family gatherings.\n\nKey ingredients: Lamb, jameed (dried yogurt), rice, shrak bread, ghee, almonds."
+      },
+      "youtube_url": "https://www.youtube.com/watch?v=KPVhd5S8AXA",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/mansaf.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Makmoura"
+      },
+      "description": {
+        "en": "A slow-baked dish of layered whole-wheat dough, chicken, onions and olive oil. Families often prepare it for gatherings and special occasions.\n\nKey ingredients: Chicken, wheat flour, onions, olive oil, sumac and spices."
+      },
+      "youtube_url": "https://www.youtube.com/watch?v=PTCEKrUPGLI",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/makmoura.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Rashouf"
+      },
+      "description": {
+        "en": "This comforting countryside soup combines lentils and cracked wheat with tangy fermented yogurt. It is especially welcome during colder months.\n\nKey ingredients: Lentils, cracked wheat, yogurt or jameed, onions, ghee."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D8%B1%D8%B4%D9%88%D9%81+%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/rashouf.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Zarb"
+      },
+      "description": {
+        "en": "Meat and vegetables are slowly cooked in a traditional underground pit, taking on a distinctive smoky flavour. The meal is a highlight of desert hospitality.\n\nKey ingredients: Lamb or chicken, potatoes, carrots, onions and mixed spices."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D8%B2%D8%B1%D8%A8+%D8%A7%D9%84%D8%A8%D8%AF%D9%88%D9%8A+%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86%D9%8A&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/zarb.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Mujallala"
+      },
+      "description": {
+        "en": "A rustic bread-and-yogurt dish with regional household variations. It reflects the way families transformed simple ingredients into a filling shared meal.\n\nKey ingredients: Flatbread, yogurt or jameed, onions, ghee, regional seasonings."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D9%85%D8%AC%D9%84%D9%84%D8%A9+%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86%D9%8A%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/mujallala.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Galayet Bandora"
+      },
+      "description": {
+        "en": "A beloved skillet of juicy tomatoes cooked with olive oil, garlic and peppers. Served warm with bread, it is a simple everyday favourite.\n\nKey ingredients: Tomatoes, olive oil, garlic, green peppers, salt."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D9%82%D9%84%D8%A7%D9%8A%D8%A9+%D8%A8%D9%86%D8%AF%D9%88%D8%B1%D8%A9+%D8%A7%D8%B1%D8%AF%D9%86%D9%8A%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/galayetBandora.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Foul Medames"
+      },
+      "description": {
+        "en": "Slow-cooked fava beans dressed with olive oil, lemon and cumin are a staple of Jordanian breakfasts and shared morning tables.\n\nKey ingredients: Fava beans, lemon juice, olive oil, garlic, cumin."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D9%81%D9%88%D9%84+%D8%A7%D9%84%D9%85%D8%AF%D9%85%D8%B3+%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/foul.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Falafel"
+      },
+      "description": {
+        "en": "Crisp herb-scented fritters are a street-food classic, especially alongside hummus, fresh vegetables and warm pita.\n\nKey ingredients: Chickpeas, parsley, coriander, garlic, spices."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D9%81%D9%84%D8%A7%D9%81%D9%84+%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86%D9%8A%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/falafel.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Arayes"
+      },
+      "description": {
+        "en": "Pita bread filled with seasoned minced meat is grilled or baked until crisp outside and tender inside.\n\nKey ingredients: Pita bread, minced meat, onion, parsley and spices."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%B9%D8%B1%D8%A7%D9%8A%D8%B3+%D8%A7%D9%84%D9%84%D8%AD%D9%85+%D8%A8%D8%A7%D9%84%D9%81%D8%B1%D9%86&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/arayes.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Kofta in Tomato Sauce"
+      },
+      "description": {
+        "en": "Seasoned minced-meat kofta is baked with tomato sauce and vegetables for a rich, comforting family meal.\n\nKey ingredients: Minced meat, tomatoes, onions, parsley, spices."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D9%83%D9%81%D8%AA%D8%A9+%D8%A8%D8%A7%D9%84%D8%A8%D9%86%D8%AF%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/koftaTomato.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Kofta with Tahini"
+      },
+      "description": {
+        "en": "Tender kofta bakes in a lemony tahini sauce, often alongside potatoes. The result is creamy, savoury and satisfying.\n\nKey ingredients: Minced meat, tahini, lemon, potatoes, onions."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D9%83%D9%81%D8%AA%D8%A9+%D8%A8%D8%A7%D9%84%D8%B7%D8%AD%D9%8A%D9%86%D9%8A%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/koftaTahini.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Grilled Chicken"
+      },
+      "description": {
+        "en": "Marinated chicken charred over hot coals is a staple of family gatherings, weekend outings and local grill restaurants.\n\nKey ingredients: Chicken, olive oil, lemon, garlic, spices."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC+%D8%A7%D9%84%D9%85%D8%B4%D9%88%D9%8A+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%81%D8%AD%D9%85&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/grilledChicken.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Mixed Grills"
+      },
+      "description": {
+        "en": "A generous platter of kebabs, kofta and grilled meats, typically paired with flatbread, fresh vegetables and dips.\n\nKey ingredients: Lamb or beef, parsley, onions, sumac, spices."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%88%D9%8A+%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/meatGrills.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Shish Tawook"
+      },
+      "description": {
+        "en": "Chicken skewers are marinated in yogurt, lemon and garlic, then grilled until golden and aromatic.\n\nKey ingredients: Chicken, yogurt, lemon, garlic, paprika."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%B4%D9%8A%D8%B4+%D8%B7%D8%A7%D9%88%D9%88%D9%82+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%81%D8%AD%D9%85&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/shishTawook.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Sayadieh"
+      },
+      "description": {
+        "en": "Fragrant fish and spiced rice meet caramelised onions in a coastal favourite, often served with tahini sauce.\n\nKey ingredients: Fish, rice, onions, cumin, coriander, nuts."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%B5%D9%8A%D8%A7%D8%AF%D9%8A%D8%A9+%D8%A7%D9%84%D8%B3%D9%85%D9%83+%D8%A8%D8%A7%D9%84%D8%B1%D8%B2&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/sayadieh.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Mujaddara"
+      },
+      "description": {
+        "en": "A comforting combination of lentils and rice or bulgur, crowned with sweet caramelised onions. It is enjoyed across the Levant.\n\nKey ingredients: Brown lentils, rice or bulgur, onions, olive oil."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D9%85%D8%AC%D8%AF%D8%B1%D8%A9+%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86%D9%8A%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/mujaddara.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Hummus Fatteh"
+      },
+      "description": {
+        "en": "Warm chickpeas and crisp bread are layered with a creamy yogurt and tahini dressing, then finished with nuts or ghee.\n\nKey ingredients: Chickpeas, toasted pita, yogurt, tahini, garlic."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D9%81%D8%AA%D8%A9+%D8%AD%D9%85%D8%B5&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/hummusFatteh.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Hummus"
+      },
+      "description": {
+        "en": "Silky chickpea and tahini dip is one of the most familiar foods on the Jordanian breakfast and mezze table.\n\nKey ingredients: Chickpeas, tahini, lemon, garlic, olive oil."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D8%AD%D9%85%D8%B5+%D8%A8%D8%A7%D9%84%D8%B7%D8%AD%D9%8A%D9%86%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/hummus.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Labneh"
+      },
+      "description": {
+        "en": "Thick strained yogurt is commonly served with olive oil, herbs and bread for a fresh, simple breakfast.\n\nKey ingredients: Strained yogurt, salt, olive oil, zaatar."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D9%84%D8%A8%D9%86%D8%A9+%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9+%D9%81%D9%8A+%D8%A7%D9%84%D8%A8%D9%8A%D8%AA&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/labneh.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Arabic Salad"
+      },
+      "description": {
+        "en": "Chopped vegetables tossed with lemon and olive oil add freshness beside rice dishes, grills and hearty stews.\n\nKey ingredients: Tomatoes, cucumber, parsley, lemon, olive oil."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/arabicSalad.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Tabbouleh"
+      },
+      "description": {
+        "en": "A parsley-forward salad with bulgur, tomato, mint and lemon that brings brightness to the table.\n\nKey ingredients: Parsley, bulgur, tomatoes, mint, lemon."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D8%AA%D8%A8%D9%88%D9%84%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/tabbouleh.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Parsley & Tahini Salad"
+      },
+      "description": {
+        "en": "A bright, creamy side dish with chopped parsley and citrusy tahini sauce, especially good with grilled fish and meat.\n\nKey ingredients: Parsley, tahini, lemon, garlic, water."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%B3%D9%84%D8%B7%D8%A9+%D8%A7%D9%84%D8%B7%D8%AD%D9%8A%D9%86%D9%8A%D8%A9+%D8%A8%D8%A7%D9%84%D8%A8%D9%82%D8%AF%D9%88%D9%86%D8%B3&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/parsleyTahiniSalad.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Manakeesh"
+      },
+      "description": {
+        "en": "Fresh flatbreads baked with zaatar, olive oil or cheese are beloved breakfast and bakery favourites.\n\nKey ingredients: Bread dough, zaatar, olive oil or cheese."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D9%85%D9%86%D8%A7%D9%82%D9%8A%D8%B4+%D8%A7%D9%84%D8%B2%D8%B9%D8%AA%D8%B1&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/manakeesh.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Tannour Bread"
+      },
+      "description": {
+        "en": "Soft rounds of dough baked against the hot wall of a traditional tannour oven accompany many rural meals.\n\nKey ingredients: Wheat flour, water, salt, yeast or starter."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%AE%D8%A8%D8%B2+%D8%A7%D9%84%D8%AA%D9%86%D9%88%D8%B1+%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/tannourBread.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Mixed Pickles"
+      },
+      "description": {
+        "en": "Colourful pickled vegetables are a tangy companion to sandwiches, falafel and grilled dishes.\n\nKey ingredients: Cucumber, turnip, carrot, cauliflower, brine."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D9%85%D8%AE%D9%84%D9%84+%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/mixedPickles.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Pickled Turnips"
+      },
+      "description": {
+        "en": "Bright pink pickled turnip adds crunch and acidity, often served with falafel and shawarma sandwiches.\n\nKey ingredients: Turnips, beetroot, vinegar, salt, water."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D9%85%D8%AE%D9%84%D9%84+%D8%A7%D9%84%D9%84%D9%81%D8%AA+%D8%A7%D9%84%D9%88%D8%B1%D8%AF%D9%8A&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/pickledTurnips.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Pickled Cucumbers"
+      },
+      "description": {
+        "en": "Small cucumbers preserved in a seasoned brine make a crisp, salty addition to everyday meals.\n\nKey ingredients: Cucumbers, salt, water, vinegar, garlic."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D9%85%D8%AE%D9%84%D9%84+%D8%A7%D9%84%D8%AE%D9%8A%D8%A7%D8%B1&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/pickledCucumbers.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Mortadella Sandwich"
+      },
+      "description": {
+        "en": "A simple modern sandwich made with cold cuts and fresh bread. Unlike heritage dishes, it is part of contemporary everyday food choices.\n\nKey ingredients: Mortadella, bread, cheese or vegetables."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%B3%D9%86%D8%AF%D9%88%D9%8A%D8%B4+%D9%85%D8%B1%D8%AA%D8%AF%D9%8A%D9%84%D8%A7&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/mortadella.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Kunafa"
+      },
+      "description": {
+        "en": "Warm melted cheese or cream is tucked beneath crisp golden pastry and finished with fragrant syrup. Its Nabulsi roots are widely celebrated, including in Jordanian sweet shops.\n\nKey ingredients: Kunafa pastry, Nabulsi cheese or cream, butter, sugar syrup."
+      },
+      "youtube_url": "https://www.youtube.com/watch?v=v0pNY8Yq4Po",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/kunafa.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Baklava"
+      },
+      "description": {
+        "en": "Flaky pastry layers hold spiced nuts and a touch of syrup, making each bite crisp and rich.\n\nKey ingredients: Phyllo pastry, pistachios or walnuts, butter, syrup."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9+%D8%A8%D8%A7%D9%84%D9%81%D8%B3%D8%AA%D9%82&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/baklava.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Awameh"
+      },
+      "description": {
+        "en": "Little golden dough balls are fried until crisp and coated in sugar syrup; a favourite for sharing, especially in festive seasons.\n\nKey ingredients: Flour, yeast, sugar, water, syrup."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D9%85%D8%A9+%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/awameh.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Aish El Saraya"
+      },
+      "description": {
+        "en": "A chilled layered dessert combining syrup-soaked bread or rusks with a delicate cream topping and nuts.\n\nKey ingredients: Bread or rusks, milk cream, sugar syrup, pistachios."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%B9%D9%8A%D8%B4+%D8%A7%D9%84%D8%B3%D8%B1%D8%A7%D9%8A%D8%A7&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/aishElSaraya.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Maamoul"
+      },
+      "description": {
+        "en": "Beautifully shaped shortbread pastries filled with dates, walnuts or pistachios are closely linked to Eid and holiday visits.\n\nKey ingredients: Semolina or flour, ghee, dates or nuts, rosewater."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D9%85%D8%B9%D9%85%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D9%8A%D8%AF+%D8%A8%D8%A7%D9%84%D8%AA%D9%85%D8%B1&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/maamoul.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Hilbeh Cake"
+      },
+      "description": {
+        "en": "Fenugreek-scented semolina cake is baked until golden and soaked with syrup; its distinctive aroma makes it memorable.\n\nKey ingredients: Semolina, fenugreek seeds, olive oil, sugar syrup."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%AD%D9%84%D9%88%D9%89+%D8%A7%D9%84%D8%AD%D9%84%D8%A8%D8%A9+%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9+%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86%D9%8A%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/hilbeh.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Harissa Semolina Cake"
+      },
+      "description": {
+        "en": "Golden semolina cake soaked in syrup is a much-loved dessert in Jordanian bakeries, often decorated with almonds.\n\nKey ingredients: Semolina, yogurt, sugar, ghee, syrup."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D9%87%D8%B1%D9%8A%D8%B3%D8%A9+%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86%D9%8A%D8%A9+%D8%A7%D9%84%D8%AD%D9%84%D9%88%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/harissa.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Muhallabia"
+      },
+      "description": {
+        "en": "Delicate milk pudding scented with rosewater or orange blossom is served cool and garnished with nuts.\n\nKey ingredients: Milk, cornstarch, sugar, rosewater, pistachios."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D9%85%D9%87%D9%84%D8%A8%D9%8A%D8%A9+%D8%A8%D8%A7%D9%84%D9%86%D8%B4%D8%A7&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/muhallabia.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Qatayef"
+      },
+      "description": {
+        "en": "Soft folded pancakes filled with nuts or sweet cream are an unmistakable part of Ramadan tables.\n\nKey ingredients: Qatayef pancakes, walnuts or cream, syrup."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%8A%D9%81+%D8%A8%D8%A7%D9%84%D8%AC%D9%88%D8%B2+%D9%88%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/qatayef.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Znoud El Sit"
+      },
+      "description": {
+        "en": "Crisp pastry rolls filled with thick cream and dipped in syrup are a favourite in Levantine sweet shops.\n\nKey ingredients: Phyllo pastry, ashta cream, butter, syrup."
+      },
+      "youtube_url": "https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%B9%D9%85%D9%84+%D8%B2%D9%86%D9%88%D8%AF+%D8%A7%D9%84%D8%B3%D8%AA+%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9&sp=EgIQAQ%3D%3D",
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/kitchenImage/znoudElSit.png"
+      ]
+    }
+  ],
+  "traditions": [
+    {
+      "name": {
+        "en": "Faith, family & festive moments."
+      },
+      "description": {
+        "en": "Across Jordan, religious occasions are a time for reflection, generosity, togetherness and traditions shared between generations.\n\nThe call to prayer, Friday gatherings and community worship are familiar parts of daily life for many Jordanians.\n\nAs the sun sets, families and neighbours gather to break their fast and share meals, visits and acts of kindness.\n\nEid al-Fitr and Eid al-Adha bring family visits, festive food, gifts and joyful gatherings.\n\nA country of many traditions. Jordan's Christian communities also celebrate Christmas, Easter and other religious occasions, adding to the country's rich cultural tapestry."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/cultureImage/religiousTraditions.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "A welcome you can feel."
+      },
+      "description": {
+        "en": "Hospitality is more than a custom in Jordan — it is a way of honouring others. Whether in a bustling home or a quiet desert camp, guests are often greeted with warmth, conversation and something to share.\n\nServed in small cups, often with dates. Traditionally, gently shaking the cup signals that you have had enough.\n\nThe beit al-sha'ar , or house of hair, reflects traditions of shelter, storytelling and welcoming travellers.\n\nVisiting relatives, gathering with neighbours and supporting one another remain important parts of social life."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/cultureImage/bedouinTent.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Where every wedding tells a story."
+      },
+      "description": {
+        "en": "Jordanian weddings blend music, family and regional customs in celebrations full of energy and meaning.\n\nA traditional family gathering in which representatives formally ask for a couple's engagement or marriage.\n\nIn some families and communities, a pre-wedding celebration with music, henna and loved ones.\n\nCelebratory processions, lively songs and group dancing fill the occasion with joy."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/cultureImage/weddingsCelebrations.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Heritage, woven by hand."
+      },
+      "description": {
+        "en": "Traditional clothing carries memories of place, family and craftsmanship. Across Jordan, embroidery patterns, fabrics and styles vary from one community to another.\n\nDetailed stitching, colours and motifs reflect regional styles and generations of skilled work.\n\nHeadwear that remains a recognisable expression of Jordanian and broader Arab heritage.\n\nGarments often associated with formal occasions, celebrations and expressions of respect."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/cultureImage/traditionalClothing.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "The rhythm of our roots."
+      },
+      "description": {
+        "en": "Music and dance bring people together, carrying stories across the desert, the villages and the cities of Jordan.\n\nA spirited group dance often performed at weddings and celebrations.\n\nTraditional communal performance combining poetry, singing and movement.\n\nMelodies and verse associated with storytelling and Bedouin musical traditions."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/cultureImage/folkMusicDance.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Made by hand. Remembered forever."
+      },
+      "description": {
+        "en": "Behind each mosaic, woven textile and handmade object is a craftsperson preserving traditions through patience and imagination.\n\nStone by stone, artisans keep a centuries-old visual tradition alive.\n\nPottery, painting and other crafts reflect the creativity of local makers.\n\nPatterns and symbols connect today's visitors with Jordan's layered history."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/cultureImage/mosaicCraft.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "One flag. Many shared moments."
+      },
+      "description": {
+        "en": "On national occasions, streets and public squares come alive with flags, music and a shared sense of pride.\n\nNational occasions include Independence Day, Jordanian Flag Day and other community celebrations across the Kingdom."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/cultureImage/independenceDay.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Pull up a seat. You're welcome here."
+      },
+      "description": {
+        "en": "Food is a language of welcome in Jordan. Sharing a meal is often as much about conversation, connection and generosity as it is about what is on the plate.\n\nJordan's iconic dish is associated with hospitality and important gatherings, often served for people to share.\n\nA visit often begins with an invitation to sit, relax and enjoy a warm drink.\n\nFrom Eid sweets to family feasts, food brings people together through the seasons."
+      },
+      "images": [
+        "/visit-jordan/pages/about/aboutImage/cultureImage/diningEtiquette.png"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": {
+        "en": "MDS 120 Jordan"
+      },
+      "description": {
+        "en": "Walkers and runners experience an extraordinary multi-stage endurance challenge among Wadi Rum’s sandstone formations, with different course distances and time to experience Jordan’s desert landscapes.\n\nOriginal schedule: 31 Oct – 7 Nov 2026"
+      },
+      "governorate": "Aqaba",
+      "category": "Sports",
+      "start_date": "2026-10-31",
+      "end_date": "2026-11-07",
+      "location": {
+        "en": "Wadi Rum"
+      },
+      "event_url": "https://calendar.jo/Events/View/1378",
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/mds120Jordan.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "AI: From Adoption to Impact"
+      },
+      "description": {
+        "en": "A technology-focused event examining how businesses, institutions and professionals can transform AI adoption into measurable practical results.\n\nOriginal schedule: 1 Nov 2026"
+      },
+      "governorate": "Amman",
+      "category": "Technology",
+      "start_date": "2026-11-01",
+      "end_date": "2026-11-01",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/aiFromAdoptionToImpact.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Arab Beekeepers Union Conference"
+      },
+      "description": {
+        "en": "A gathering for beekeepers and specialists to exchange expertise on bee health, honey production, scientific research and the future of apiculture.\n\nOriginal schedule: 1–4 Nov 2026"
+      },
+      "governorate": "Amman",
+      "category": "Science",
+      "start_date": "2026-11-01",
+      "end_date": "2026-11-04",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/arabBeekeepersUnionConference.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Jordan Orthopaedic Association Conference"
+      },
+      "description": {
+        "en": "An orthopaedic medicine conference bringing medical professionals together for scientific sessions, knowledge exchange and professional networking.\n\nOriginal schedule: 4–7 Nov 2026"
+      },
+      "governorate": "Amman",
+      "category": "Science",
+      "start_date": "2026-11-04",
+      "end_date": "2026-11-07",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/jordanOrthopaedicAssociationConference.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "W Amman X Twins"
+      },
+      "description": {
+        "en": "A nightlife and entertainment event at W Amman, bringing a contemporary music atmosphere and an evening of live entertainment.\n\nOriginal schedule: 5 Nov 2026"
+      },
+      "governorate": "Amman",
+      "category": "Music",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/wAmmanTwins.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Amwaj Al Aqaba Festival"
+      },
+      "description": {
+        "en": "A recurring celebration of music, culture and entertainment on Aqaba’s Red Sea coast. The supplied calendar lists four November weekends. Confirm the individual performances and exact programme with the organiser.\n\nAdditional festival dates may appear on the official calendar.\n\nOriginal schedule: 5–6, 12–13, 19–20 & 26–27 Nov 2026"
+      },
+      "governorate": "Aqaba",
+      "category": "Festivals",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-27",
+      "location": {
+        "en": "Aqaba"
+      },
+      "event_url": "https://calendar.jo/Events/View/1422",
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/amwajAlAqabaFestival.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Ramy Ayach & Maya Diab Concert"
+      },
+      "description": {
+        "en": "An evening featuring popular Lebanese performers Ramy Ayach and Maya Diab, bringing their songs and live stage energy to Jordan.\n\nOfficial Jordan calendar also lists 6–7 November; confirm ticket date.\n\nOriginal schedule: 6 Nov 2026"
+      },
+      "governorate": "Amman",
+      "category": "Music",
+      "start_date": "2026-11-06",
+      "end_date": "2026-11-06",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/ramyAyachMayaDiabConcert.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Rum International Marathon"
+      },
+      "description": {
+        "en": "A desert running event set amid the sweeping landscapes and dramatic terrain of Wadi Rum, appealing to outdoor and endurance enthusiasts.\n\nOriginal schedule: 6–7 Nov 2026"
+      },
+      "governorate": "Aqaba",
+      "category": "Sports",
+      "start_date": "2026-11-06",
+      "end_date": "2026-11-07",
+      "location": {
+        "en": "Wadi Rum"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/rumInternationalMarathon.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Pocket Gamer Connects Jordan"
+      },
+      "description": {
+        "en": "An event focused on game development, mobile gaming and the business of interactive entertainment, with opportunities for professional learning and networking.\n\nOriginal schedule: 7–8 Nov 2026"
+      },
+      "governorate": "Amman",
+      "category": "Technology",
+      "start_date": "2026-11-07",
+      "end_date": "2026-11-08",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/pocketGamerConnectsJordan.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Kadim Al Sahir – Aqaba"
+      },
+      "description": {
+        "en": "An anticipated concert by celebrated Iraqi singer Kadim Al Sahir, bringing his iconic repertoire to the Red Sea destination of Aqaba.\n\nDate requires reconfirmation: Jordan’s official events calendar currently lists 11 November 2026.\n\nOriginal schedule: 13 Nov 2026 · supplied schedule"
+      },
+      "governorate": "Aqaba",
+      "category": "Music",
+      "start_date": "2026-11-13",
+      "end_date": "2026-11-13",
+      "location": {
+        "en": "Aqaba"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/kadimAlSahirAqaba.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "ASH in Petra"
+      },
+      "description": {
+        "en": "An electronic music experience featuring artist ASH, set against the distinctive heritage landscapes of Petra.\n\nOriginal schedule: 13 Nov 2026"
+      },
+      "governorate": "Maan",
+      "category": "Music",
+      "start_date": "2026-11-13",
+      "end_date": "2026-11-13",
+      "location": {
+        "en": "Petra"
+      },
+      "event_url": "https://calendar.jo/Page/5/petra",
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/ashInPetra.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "The GOATS Comedy Show"
+      },
+      "description": {
+        "en": "A live comedy event for audiences looking for entertainment, humour and an energetic evening out in the capital.\n\nOriginal schedule: 19 Nov 2026"
+      },
+      "governorate": "Amman",
+      "category": "Comedy",
+      "start_date": "2026-11-19",
+      "end_date": "2026-11-19",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/theGoatsComedyShow.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Hussain Al Jassmi in Petra"
+      },
+      "description": {
+        "en": "Singer Hussain Al Jassmi performs in the historic Petra area, blending an acclaimed Arab music experience with one of Jordan’s signature destinations.\n\nOriginal schedule: 21 Nov 2026"
+      },
+      "governorate": "Maan",
+      "category": "Music",
+      "start_date": "2026-11-21",
+      "end_date": "2026-11-21",
+      "location": {
+        "en": "Petra"
+      },
+      "event_url": "https://calendar.jo/Page/5/petra",
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/hussainAlJassmiPetra.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Jordan Impact Marathon"
+      },
+      "description": {
+        "en": "A multi-day experience combining running, travel and community impact in the desert surroundings of Wadi Rum.\n\nOriginal schedule: 23–29 Nov 2026"
+      },
+      "governorate": "Aqaba",
+      "category": "Sports",
+      "start_date": "2026-11-23",
+      "end_date": "2026-11-29",
+      "location": {
+        "en": "Wadi Rum"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/jordanImpactMarathon.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "National Olive Festival"
+      },
+      "description": {
+        "en": "A celebration of Jordan’s olive-growing heritage and local producers, presenting olive oil, agricultural products and traditional food culture.\n\nOriginal schedule: 26 Nov – 5 Dec 2026"
+      },
+      "governorate": "Amman",
+      "category": "Festivals",
+      "start_date": "2026-11-26",
+      "end_date": "2026-12-05",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/nationalOliveFestival.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Asia Triathlon Aqaba"
+      },
+      "description": {
+        "en": "A multi-discipline sports event bringing triathlon competition to Aqaba, with swimming, cycling and running against a coastal backdrop.\n\nOriginal schedule: 26–28 Nov 2026"
+      },
+      "governorate": "Aqaba",
+      "category": "Sports",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-28",
+      "location": {
+        "en": "Aqaba"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/asiaTriathlonAqaba.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Andrea Bocelli in Petra"
+      },
+      "description": {
+        "en": "World-renowned tenor Andrea Bocelli is scheduled to perform at Little Petra on 27 November 2026, creating a concert experience shaped by Jordan’s cultural landscape.\n\nPerformance time differs between published sources; check the organiser before travelling.\n\nOriginal schedule: 27 Nov 2026"
+      },
+      "governorate": "Maan",
+      "category": "Music",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-27",
+      "location": {
+        "en": "Little Petra"
+      },
+      "event_url": "https://www.andreabocelli.com/tickets/2026-11-27/petra-jordan/outdoor-show/",
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/andreaBocelliInPetra.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Nasser Al Rayess Comedy"
+      },
+      "description": {
+        "en": "Enjoy a live comedy performance by Nasser Al Rayess in Amman, with humour and stories designed for a fun evening out.\n\nOriginal schedule: 27 Nov 2026"
+      },
+      "governorate": "Amman",
+      "category": "Comedy",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-27",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/nasserAlRayessComedy.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Harry Potter Cinematic Concert"
+      },
+      "description": {
+        "en": "A cinematic music experience inspired by the Harry Potter films, created for fans of orchestral soundtracks and fantasy storytelling.\n\nOriginal schedule: 27 Nov 2026"
+      },
+      "governorate": "Amman",
+      "category": "Music",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-27",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/harryPotterCinematicConcert.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Ayla Red Sea Half Marathon"
+      },
+      "description": {
+        "en": "A destination running event at Ayla in Aqaba, pairing an active outdoor challenge with coastal views and a lively sporting atmosphere.\n\nOriginal schedule: 4 Dec 2026"
+      },
+      "governorate": "Aqaba",
+      "category": "Sports",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "location": {
+        "en": "Ayla, Aqaba"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/aylaRedSeaHalfMarathon.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "ARIJ Annual Forum"
+      },
+      "description": {
+        "en": "The 19th ARIJ Annual Forum, “Stories with Impact,” brings together journalists, researchers, media leaders and fact-checkers to exchange ideas and strengthen independent journalism.\n\nIn-person attendance uses paid registration; virtual participation is listed as free by the organiser.\n\nOriginal schedule: 4–6 Dec 2026"
+      },
+      "governorate": "Amman",
+      "category": "Media",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-06",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": "https://arij26.arij.net/register?lang=en",
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/conferenceAudiencePhoto.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "YOMS Ophthalmology Conference"
+      },
+      "description": {
+        "en": "A professional medical event focused on ophthalmology, allowing specialists to discuss clinical developments and share expertise.\n\nOriginal schedule: 11 Dec 2026"
+      },
+      "governorate": "Amman",
+      "category": "Science",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/yomsOphthalmologyConference.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "JIFEX Logistics Expo"
+      },
+      "description": {
+        "en": "The international JIFEX conference and exhibition brings logistics, freight, customs and supply-chain professionals to Aqaba to discuss innovation and regional connectivity.\n\nOriginal schedule: 14–16 Dec 2026"
+      },
+      "governorate": "Aqaba",
+      "category": "Business",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-16",
+      "location": {
+        "en": "Aqaba"
+      },
+      "event_url": "https://www.jifexjordan.com/",
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/jifexLogisticsExpo.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Najwa Karam New Year Concert"
+      },
+      "description": {
+        "en": "A New Year’s Eve concert featuring celebrated Arab music star Najwa Karam, for an evening of music and celebration in Amman.\n\nOriginal schedule: 31 Dec 2026"
+      },
+      "governorate": "Amman",
+      "category": "Music",
+      "start_date": "2026-12-31",
+      "end_date": "2026-12-31",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/najwaKaramNewYear.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "George Wassouf New Year Concert"
+      },
+      "description": {
+        "en": "A festive New Year’s Eve concert featuring the much-loved singer George Wassouf and his renowned musical repertoire.\n\nOriginal schedule: 31 Dec 2026"
+      },
+      "governorate": "Amman",
+      "category": "Music",
+      "start_date": "2026-12-31",
+      "end_date": "2026-12-31",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/georgeWassoufNewYear.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Hussain Al Deek New Year Concert"
+      },
+      "description": {
+        "en": "An Amman New Year’s Eve music event featuring artist Hussain Al Deek and a programme of live entertainment.\n\nOriginal schedule: 31 Dec 2026"
+      },
+      "governorate": "Amman",
+      "category": "Music",
+      "start_date": "2026-12-31",
+      "end_date": "2026-12-31",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/hussainAlDeekNewYear.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "17th Arab Theatre Festival"
+      },
+      "description": {
+        "en": "The Arab Theatre Festival brings theatre makers, performers and audiences together for stage productions and artistic exchange.\n\nOriginal schedule: 10–16 Jan 2027"
+      },
+      "governorate": "Amman",
+      "category": "Culture",
+      "start_date": "2027-01-10",
+      "end_date": "2027-01-16",
+      "location": {
+        "en": "Amman"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/arabTheatreFestival.png"
+      ],
+      "is_active": false
+    },
+    {
+      "name": {
+        "en": "Wadi Rum Desert Runners"
+      },
+      "description": {
+        "en": "A desert running experience associated with the unique natural landscape of Wadi Rum. The supplied materials do not specify a confirmed event date.\n\nDate has not been announced in the supplied schedule.\n\nOriginal schedule: Date to be announced"
+      },
+      "governorate": "Aqaba",
+      "category": "Sports",
+      "start_date": "",
+      "end_date": "",
+      "location": {
+        "en": "Wadi Rum"
+      },
+      "event_url": null,
+      "images": [
+        "/visit-jordan/pages/jordanEvents/jordanEventsImage/wadiRumDesertRunners.png"
+      ],
+      "is_active": false
+    }
+  ],
+  "companies": [
+    {
+      "name": {
+        "en": "Royal Jordanian"
+      },
+      "description": {
+        "en": "jordanian airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.rj.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/royalJordanian.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Jordan Aviation"
+      },
+      "description": {
+        "en": "jordanian airline · scheduled, charter"
+      },
+      "type": "airline",
+      "website_url": "https://jordanaviation.jo/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/jordanAviation.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Arab Wings"
+      },
+      "description": {
+        "en": "jordanian airline · private, charter"
+      },
+      "type": "airline",
+      "website_url": "https://www.arabwings.com.jo/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/arabWings.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Fly Jordan"
+      },
+      "description": {
+        "en": "jordanian airline · charter"
+      },
+      "type": "airline",
+      "website_url": null,
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/flyJordan.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Emirates"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.emirates.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/emirates.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Qatar Airways"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.qatarairways.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/qatarAirways.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Saudia"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.saudia.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/saudia.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "flyadeal"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.flyadeal.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/flyadeal.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "flynas"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.flynas.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/flynas.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Etihad Airways"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.etihad.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/etihadAirways.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Gulf Air"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.gulfair.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/gulfAir.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "flydubai"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.flydubai.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/flydubai.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Air Arabia"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.airarabia.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/airArabia.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "EgyptAir"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.egyptair.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/egyptAir.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Air Cairo"
+      },
+      "description": {
+        "en": "arab airline · scheduled, charter"
+      },
+      "type": "airline",
+      "website_url": "https://aircairo.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/airCairo.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Jazeera Airways"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.jazeeraairways.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/jazeeraAirways.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Kuwait Airways"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.kuwaitairways.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/kuwaitAirways.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Oman Air"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.omanair.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/omanAir.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "SalamAir"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.salamair.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/salamAir.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Middle East Airlines"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.mea.com.lb/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/middleEastAirlines.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Royal Air Maroc"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.royalairmaroc.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/royalAirMaroc.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Air Algérie"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://airalgerie.dz/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/airAlgerie.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Yemenia"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.yemenia.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/yemenia.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Lufthansa"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.lufthansa.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/lufthansa.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "British Airways"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.britishairways.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/britishAirways.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Turkish Airlines"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.turkishairlines.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/turkishAirlines.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Pegasus Airlines"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.flypgs.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/pegasusAirlines.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "AJet"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://ajet.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/aJet.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Wizz Air"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://wizzair.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/wizzAir.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Ryanair"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.ryanair.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/ryanair.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Austrian Airlines"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.austrian.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/austrianAirlines.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Aegean Airlines"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://en.aegeanair.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/aegeanAirlines.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Eurowings"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.eurowings.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/eurowings.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "TAROM"
+      },
+      "description": {
+        "en": "european airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.tarom.ro/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/tarom.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "DAN AIR"
+      },
+      "description": {
+        "en": "european airline · scheduled, charter"
+      },
+      "type": "airline",
+      "website_url": null,
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/danAir.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Enter Air"
+      },
+      "description": {
+        "en": "european airline · charter"
+      },
+      "type": "airline",
+      "website_url": "https://www.enterair.pl/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/enterAir.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "American Airlines"
+      },
+      "description": {
+        "en": "other airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.aa.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/americanAirlines.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Ethiopian Airlines"
+      },
+      "description": {
+        "en": "other airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": "https://www.ethiopianairlines.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/ethiopianAirlines.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "FlyAden"
+      },
+      "description": {
+        "en": "arab airline · scheduled"
+      },
+      "type": "airline",
+      "website_url": null,
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/flyAden.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Petroleum Air Services"
+      },
+      "description": {
+        "en": "arab airline · charter, private"
+      },
+      "type": "airline",
+      "website_url": null,
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingHere/petroleumAirServices.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "SIXT"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://www.sixt.com/car-rental/jordan/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/sixt.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Europcar"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://www.europcar.jo/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/europcar.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Avis"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://www.avis.com.jo/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/avis.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Hertz"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://www.hertz.jo/rentacar/reservation/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/hertz.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Budget"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://www.budgetjordan.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/budget.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Enterprise"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://www.enterprise.com/en/car-rental-locations/jo.html",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/enterprise.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Dollar"
+      },
+      "description": {
+        "en": "amman"
+      },
+      "type": "transportation",
+      "website_url": "https://www.dollar.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/dollar.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Green Motion"
+      },
+      "description": {
+        "en": "amman"
+      },
+      "type": "transportation",
+      "website_url": "https://greenmotion.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/greenMotion.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Thrifty"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://www.thrifty.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/thrifty.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Alamo"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://www.alamo.com/en/car-rental-locations/jo.html",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/alamo.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "National"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://www.nationalcar.com/en/car-rental-locations/jo.html",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/national.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Auto Nation"
+      },
+      "description": {
+        "en": "amman"
+      },
+      "type": "transportation",
+      "website_url": "https://autonationrentacar.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/autoNation.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Monte Carlo"
+      },
+      "description": {
+        "en": "amman"
+      },
+      "type": "transportation",
+      "website_url": "https://montecar.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/monteCarlo.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Arena"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://arena-jo.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/arena.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Al Thuraya"
+      },
+      "description": {
+        "en": "amman · aqaba · irbid"
+      },
+      "type": "transportation",
+      "website_url": "https://althurayarentacar.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/alThuraya.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Discount AlSharakah"
+      },
+      "description": {
+        "en": "amman · aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://discountcarjo.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/discountAlSharakeh.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "EL Dorado"
+      },
+      "description": {
+        "en": "amman"
+      },
+      "type": "transportation",
+      "website_url": "https://www.eldoradojo.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/elDorado.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Trivo"
+      },
+      "description": {
+        "en": "amman"
+      },
+      "type": "transportation",
+      "website_url": "https://trivocar.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/trivo.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Direct"
+      },
+      "description": {
+        "en": "amman"
+      },
+      "type": "transportation",
+      "website_url": "https://direct-jo.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/direct.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Arabesque"
+      },
+      "description": {
+        "en": "amman"
+      },
+      "type": "transportation",
+      "website_url": "https://arabesquejo.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/arabesque.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Layth"
+      },
+      "description": {
+        "en": "amman"
+      },
+      "type": "transportation",
+      "website_url": "https://www.laythcars.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/layth.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Vision"
+      },
+      "description": {
+        "en": "amman"
+      },
+      "type": "transportation",
+      "website_url": "https://visionrentcars.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/vision.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "RentGo Aqaba"
+      },
+      "description": {
+        "en": "aqaba"
+      },
+      "type": "transportation",
+      "website_url": "https://rentgoaqaba.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/rentGoAqaba.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "WePetra"
+      },
+      "description": {
+        "en": "Private-driver transfers & tours · maan"
+      },
+      "type": "transportation",
+      "website_url": "https://wepetra.com/",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/wePetra.png"
+      ]
+    },
+    {
+      "name": {
+        "en": "Al Qimma"
+      },
+      "description": {
+        "en": "Official website unavailable · amman"
+      },
+      "type": "transportation",
+      "website_url": "https://visitamman.jo/destinations/971",
+      "images": [
+        "/visit-jordan/pages/plan/planImage/gettingAround/rentCar/alQimma.png"
+      ]
+    }
+  ]
+}
