@@ -37,7 +37,11 @@
     syncReturn();
 
     async function request(url, options = {}) {
-        const response = await fetch(url, { ...options, headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...options.headers } });
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+        const headers = { Accept: 'application/json', 'Content-Type': 'application/json', ...options.headers };
+        if (csrfToken) headers['X-CSRF-TOKEN'] = csrfToken;
+        const response = await fetch(url, { ...options, credentials: 'same-origin', headers });
+        if (response.status === 419) throw new Error('Your session has expired. Refresh this page and search again.');
         const body = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(Object.values(body.errors || {}).flat()[0] || body.message || 'Unable to load flights. Try again.');
         return body.data;

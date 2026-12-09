@@ -2,7 +2,7 @@
 @section('title', 'Getting Here | Visit Jordan')
 @section('page_head')
 <link href="{{ asset('visit-jordan/pages/plan/planCss/gettingHere.css') }}?v=2" rel="stylesheet"/>
-<script defer src="{{ asset('visit-jordan/pages/plan/planJs/gettingHere.js') }}?v=2"></script>
+<script defer src="{{ asset('visit-jordan/pages/plan/planJs/gettingHere.js') }}?v=3"></script>
 @endsection
 @section('content')
 <div class="flightHero"><div aria-label="Queen Alia International Airport" class="flightHeroBackdrop" role="img"></div><div class="flightHeroShade"></div></div>
@@ -14,7 +14,7 @@
 <section aria-labelledby="searchTitle" class="bookingSection" id="flightSearch">
     <div class="pageContainer">
         <div class="flightHeading"><div><h2 id="searchTitle">Find your flight to Jordan</h2><p>Compare flight offers, airlines and fares.</p></div><span class="flightTestLabel">TEST MODE</span></div>
-        <form class="flightSearchForm" id="flightSearchForm" data-search-url="{{ url('/api/flights/search') }}" data-offer-url="{{ url('/api/flights/offers') }}">
+        <form class="flightSearchForm" id="flightSearchForm" data-search-url="/api/flights/search" data-offer-url="/api/flights/offers">
             <div class="flightTabs">
                 <label class="flightTab"><input type="radio" name="trip_type" value="one_way" checked><span>One way</span></label>
                 <label class="flightTab"><input type="radio" name="trip_type" value="round_trip"><span>Round trip</span></label>
