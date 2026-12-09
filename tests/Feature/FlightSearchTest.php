@@ -63,6 +63,14 @@ class FlightSearchTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_outbound_marka_flights_are_supported(): void
+    {
+        config(['services.duffel.token' => 'duffel_test_example']);
+        Http::fake(['https://api.duffel.com/*' => Http::response(['data' => ['offers' => []]],201)]);
+        $this->postJson('/api/flights/search',$this->input(['direction'=>'outbound','origin'=>'ADJ','destination'=>'LHR']))->assertOk();
+        Http::assertSent(fn (Request $r) => $r['data']['slices'][0]['origin'] === 'ADJ' && $r['data']['slices'][0]['destination'] === 'LHR');
+    }
+
     public function test_live_tokens_are_not_allowed(): void
     {
         config(['services.duffel.token' => 'duffel_live_example']);

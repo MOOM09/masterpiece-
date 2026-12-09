@@ -11,10 +11,14 @@ class FlightController extends Controller
 {
     public function search(Request $request, DuffelService $duffel): JsonResponse
     {
+        $direction = $request->input('direction', 'inbound');
+        $jordan = 'in:AMM,ADJ,AQJ';
+        $iata = 'regex:/^[A-Z]{3}$/';
         $input = $request->validate([
+            'direction' => ['sometimes', 'in:inbound,outbound'],
             'trip_type' => ['required', 'in:one_way,round_trip'],
-            'origin' => ['required', 'string', 'regex:/^[A-Z]{3}$/', 'different:destination'],
-            'destination' => ['required', 'in:AMM,AQJ'],
+            'origin' => ['required', 'string', $iata, 'different:destination', ...($direction === 'outbound' ? [$jordan] : [])],
+            'destination' => ['required', 'string', $iata, ...($direction === 'outbound' ? [] : [$jordan])],
             'departure_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'return_date' => ['exclude_unless:trip_type,round_trip', 'required', 'date_format:Y-m-d', 'after_or_equal:departure_date'],
             'adults' => ['required', 'integer', 'min:1', 'max:9'],

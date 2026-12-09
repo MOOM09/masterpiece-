@@ -33,8 +33,16 @@
     }
     form.querySelectorAll('[name="trip_type"]').forEach(el => el.addEventListener('change', syncReturn));
     get('flightDeparture').addEventListener('change', syncReturn);
-    get('flightOrigin').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase(); });
+    get('flightWorld').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase(); });
     syncReturn();
+    const swap = get('flightSwap');
+    swap.addEventListener('click', () => {
+        const outbound = form.elements.direction.value === 'inbound';
+        form.elements.direction.value = outbound ? 'outbound' : 'inbound';
+        get('flightWorldLabel').textContent = outbound ? 'TO' : 'FROM';
+        get('flightJordanLabel').textContent = outbound ? 'FROM' : 'TO';
+        get('flightRouteFields').replaceChildren(outbound ? get('flightJordanField') : get('flightWorldField'), swap, outbound ? get('flightWorldField') : get('flightJordanField'));
+    });
 
     async function request(url, options = {}) {
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
@@ -94,25 +102,91 @@
         article.append(header, ...offer.slices.map((s, i) => sliceRow(s, i)));
         const button = node('button', 'View flight details', 'darkButton');
         button.type = 'button';
-        const detail = node('div', null, 'flightDetails');
-        detail.hidden = true;
-        button.setAttribute('aria-expanded', 'false');
-        button.addEventListener('click', async () => {
-            if (!detail.hidden) { detail.hidden = true; button.setAttribute('aria-expanded', 'false'); button.textContent = 'View flight details'; return; }
-            button.disabled = true; button.textContent = 'Checking offer…';
-            try {
-                const fresh = await request(form.dataset.offerUrl + '/' + encodeURIComponent(offer.id));
-                detail.replaceChildren(node('strong', 'Updated offer · ' + price(fresh)), ...fresh.slices.map((s, i) => sliceRow(s, i, true)),
-                    node('p', 'Changes: ' + condition(fresh.conditions.change_allowed) + ' · Refunds: ' + condition(fresh.conditions.refund_allowed)),
-                    node('p', 'Booking and payment are not yet enabled. This is a test offer.'));
-                if (fresh.expires_at) detail.append(node('p', 'Offer expires: ' + new Date(fresh.expires_at).toLocaleString()));
-                detail.hidden = false; button.setAttribute('aria-expanded', 'true'); button.textContent = 'Hide details';
-            } catch (error) { detail.replaceChildren(node('p', error.message)); detail.hidden = false; button.setAttribute('aria-expanded', 'true'); button.textContent = 'Hide details'; }
-            finally { button.disabled = false; }
-        });
-        article.append(button, detail);
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.addEventListener('click', () => openOffer(offer));
+        article.append(button);
         return article;
     }
+    const dialog = get('flightDialog');
+    const dialogDetails = get('flightDialogDetails');
+    const dialogStatus = get('flightDialogStatus');
+    const checkout = get('flightCheckoutForm');
+    const loginNotice = get('flightLoginNotice');
+    let selected = null;
+    let revision = 0;
+    let checkoutKey = '';
+    function modalFeedback(message) {
+        dialogStatus.textContent = message;
+        dialogStatus.hidden = !message;
+    }
+    get('flightClose').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => {
+        revision++; selected = null;
+        if (checkout) { checkout.hidden = true; get('flightPay').disabled = false; }
+        if (loginNotice) loginNotice.hidden = true;
+        document.body.classList.remove('flightModalOpen');
+    });
+    function passengerFields(count) {
+        const fields = get('flightPassengers');
+        fields.replaceChildren();
+        for (let i = 0; i < count; i++) {
+            const fieldset = node('fieldset', null, 'flightPassenger');
+            fieldset.append(node('legend', 'Adult ' + (i + 1)));
+            for (const [key, label] of [['given_name','First name'],['family_name','Last name']]) {
+                const wrapper = node('label', label);
+                const input = node('input');
+                input.name = 'passenger_' + i + '_' + key;
+                input.required = true; input.maxLength = 100;
+                wrapper.append(input); fieldset.append(wrapper);
+            }
+            fields.append(fieldset);
+        }
+    }
+    async function openOffer(offer) {
+        const version = ++revision;
+        selected = null;
+        if (checkout) checkout.hidden = true;
+        if (loginNotice) loginNotice.hidden = true;
+        dialogDetails.replaceChildren(node('p', 'Checking latest offer…'));
+        modalFeedback('');
+        if (!dialog.open) dialog.showModal();
+        document.body.classList.add('flightModalOpen');
+        try {
+            const fresh = await request(form.dataset.offerUrl + '/' + encodeURIComponent(offer.id));
+            if (version !== revision || !dialog.open) return;
+            dialogDetails.replaceChildren(node('h3', fresh.airline + ' · ' + price(fresh)), ...fresh.slices.map((s,i) => sliceRow(s,i,true)),
+                node('p', 'Changes: ' + condition(fresh.conditions.change_allowed) + ' · Refunds: ' + condition(fresh.conditions.refund_allowed)));
+            if (fresh.expires_at) dialogDetails.append(node('p','Offer expires: ' + new Date(fresh.expires_at).toLocaleString(),'flightSmallLabel'));
+            if (fresh.expires_at && Date.parse(fresh.expires_at) <= Date.now()) { modalFeedback('This offer expired. Search again.'); return; }
+            selected = fresh;
+            checkoutKey = crypto.randomUUID();
+            if (checkout) { passengerFields(fresh.passenger_count); checkout.hidden = false; get('flightPay').disabled = false; }
+            if (loginNotice) loginNotice.hidden = false;
+        } catch (error) {
+            if (version !== revision) return;
+            dialogDetails.replaceChildren(); modalFeedback(error.message);
+        }
+    }
+    checkout?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const pay = get('flightPay');
+        if (!selected || pay.disabled) return;
+        const offer = selected;
+        const version = revision;
+        const passengers = Array.from({length: offer.passenger_count}, (_,i) => ({
+            given_name: checkout.elements['passenger_' + i + '_given_name'].value.trim(),
+            family_name: checkout.elements['passenger_' + i + '_family_name'].value.trim(),
+        }));
+        pay.disabled = true; modalFeedback('Opening secure Stripe test checkout…');
+        try {
+            const data = await request(form.dataset.checkoutUrl, {method:'POST',body:JSON.stringify({
+                offer_id:offer.id, amount:offer.total_amount, currency:offer.total_currency, passengers, checkout_key:checkoutKey
+            })});
+            if (version === revision && dialog.open) window.location.assign(data.checkout_url);
+        } catch (error) { if (version === revision) modalFeedback(error.message); }
+        finally { if (version === revision) pay.disabled = false; }
+    });
     function render() {
         const filtered = offers.filter(o => (!airline.value || o.airline === airline.value) && (stops.value !== 'direct' || o.slices.every(s => stopCount(s) === 0)));
         filtered.sort((a,b) => sort.value === 'duration' ? totalDuration(a) - totalDuration(b) : a.total_currency.localeCompare(b.total_currency) || Number(a.total_amount) - Number(b.total_amount));
@@ -125,7 +199,10 @@
         e.preventDefault();
         if (submit.disabled) return;
         const data = Object.fromEntries(new FormData(form));
-        data.origin = data.origin.toUpperCase();
+        const outbound = data.direction === 'outbound';
+        data.origin = (outbound ? data.jordan : data.world).toUpperCase();
+        data.destination = (outbound ? data.world : data.jordan).toUpperCase();
+        delete data.world; delete data.jordan;
         data.adults = Number(data.adults);
         submit.disabled = true; submit.textContent = 'Searching…'; results.hidden = true; offers = []; cards.replaceChildren();
         feedback('Searching for flight offers. This may take a moment.');

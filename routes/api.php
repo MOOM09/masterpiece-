@@ -37,3 +37,4 @@ Route::middleware(['auth:sanctum', 'admin'])
     });
 
     require __DIR__.'/admin-api.php';
+Route::post('/stripe/flight-webhook', [\App\Http\Controllers\FlightCheckoutController::class,'webhook']);
