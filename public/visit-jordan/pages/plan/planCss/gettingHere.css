@@ -197,3 +197,26 @@ body{background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif}
 .flightPageButton:disabled{opacity:.45;cursor:default}
 .flightPageButton:focus-visible{outline:2px solid #9b1b30;outline-offset:3px}
 .flightPageEllipsis{color:#756d68;padding:0 4px}
+
+/* Flight results filter panel */
+#flightResults .flightFilterPanel{background:#fff;border:1px solid #e8e2dc;border-radius:9px;padding:22px 25px;margin-bottom:22px}
+#flightResults .flightFilterHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:19px}
+#flightResults .flightFilterHeader h3{font-size:19px;color:#171717;margin:0 0 5px;font-weight:600}
+#flightResults .flightFilterHeader p{font-size:13px;color:#756d68;margin:0;line-height:1.5}
+#flightResults .flightResetFilters{border:1px solid #e3ddd5;border-radius:5px;background:#fff;color:#9b1b30;font:600 12px Arial,sans-serif;padding:10px 14px;cursor:pointer;white-space:nowrap}
+#flightResults .flightResetFilters:hover{border-color:#9b1b30;background:#fff4f0}
+#flightResults .flightFilterGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:17px 14px}
+#flightResults .flightFilterField{min-width:0;display:grid;align-content:start;gap:8px}
+#flightResults .flightFilterField>label{font-size:12px;color:#514b47;font-weight:600;line-height:1.35}
+#flightResults .flightFilterField select,#flightResults .flightFilterField input,#flightResults .sortBox select{box-sizing:border-box;width:100%;min-width:0;min-height:43px;padding:10px 12px;border:1px solid #dfd8d1;border-radius:5px;background:#fff;color:#222;font:13px Arial,sans-serif}
+#flightResults .flightFilterField select:focus,#flightResults .flightFilterField input:focus,#flightResults .sortBox select:focus{outline:2px solid #9b1b30;outline-offset:1px}
+#flightResults .flightBudgetField{grid-column:span 2}
+#flightResults .flightBudgetInputs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;color:#817972}
+#flightResults .flightBudgetField small{font-size:11px;color:#756d68;line-height:1.4}
+#flightResults .flightBudgetInputs input:disabled{background:#f3f0eb;cursor:not-allowed}
+#flightResults .flightBudgetInputs input[aria-invalid=true]{border-color:#ce1126}
+#flightResults .resultsToolbar{align-items:center}
+#flightResults .sortBox select{width:auto;min-width:155px}
+#flightResults .flightEmpty p{margin-bottom:12px}
+@media(max-width:600px){#flightResults .flightFilterPanel{padding:16px}#flightResults .flightFilterGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}#flightResults .flightFilterHeader{flex-wrap:wrap}#flightResults .flightFilterField select{padding:8px 6px}#flightResults .flightBudgetField{grid-column:1/-1}}
+@media(max-width:380px){#flightResults .flightFilterGrid{grid-template-columns:1fr}}

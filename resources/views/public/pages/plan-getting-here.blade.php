@@ -1,8 +1,8 @@
 @extends('public.layout')
 @section('title', 'Getting Here | Visit Jordan')
 @section('page_head')
-<link href="{{ asset('visit-jordan/pages/plan/planCss/gettingHere.css') }}?v=5" rel="stylesheet"/>
-<script defer src="{{ asset('visit-jordan/pages/plan/planJs/gettingHere.js') }}?v=5"></script>
+<link href="{{ asset('visit-jordan/pages/plan/planCss/gettingHere.css') }}?v=6" rel="stylesheet"/>
+<script defer src="{{ asset('visit-jordan/pages/plan/planJs/gettingHere.js') }}?v=6"></script>
 @endsection
 @section('content')
 <div class="flightHero"><div aria-label="Queen Alia International Airport" class="flightHeroBackdrop" role="img"></div><div class="flightHeroShade"></div></div>
@@ -45,7 +45,26 @@
         </form>
         <p class="formFeedback" id="flightStatus" role="status" aria-live="polite" hidden></p>
         <section id="flightResults" aria-label="Flight results" hidden>
-            <div class="resultsToolbar"><p><strong id="flightCount">0</strong> offers found</p><div class="flightResultFilters"><div class="sortBox"><label for="flightAirline">Airline</label><select id="flightAirline"><option value="">All airlines</option></select></div><div class="sortBox"><label for="flightStops">Stops</label><select id="flightStops"><option value="">All</option><option value="direct">Nonstop only</option></select></div><div class="sortBox"><label for="flightSort">Sort</label><select id="flightSort"><option value="price">Price</option><option value="duration">Duration</option></select></div></div></div>
+            <div class="flightFilterPanel" aria-labelledby="flightFilterTitle">
+                <div class="flightFilterHeader">
+                    <div><h3 id="flightFilterTitle">Filter your flights</h3><p>Find the right flight for your budget and schedule.</p></div>
+                    <button type="button" id="flightResetFilters" class="flightResetFilters">Reset filters ↺</button>
+                </div>
+                <div class="flightFilterGrid">
+                    <div class="flightFilterField"><label for="flightAirline">Airline</label><select id="flightAirline"><option value="">All airlines</option></select></div>
+                    <div class="flightFilterField"><label for="flightStops">Maximum stops per direction</label><select id="flightStops"><option value="">Any number</option><option value="0">Nonstop only</option><option value="1">Up to 1 stop</option><option value="2">Up to 2 stops</option></select></div>
+                    <div class="flightFilterField"><label for="flightMaxDuration">Maximum total flight duration</label><select id="flightMaxDuration"><option value="">Any duration</option><option value="3">3 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="18">18 hours</option><option value="24">24 hours</option><option value="36">36 hours</option><option value="48">48 hours</option></select></div>
+                    <div class="flightFilterField"><label for="flightDepartureTime">First departure (local time)</label><select id="flightDepartureTime"><option value="">Any time</option><option value="early">00:00 – 05:59</option><option value="morning">06:00 – 11:59</option><option value="afternoon">12:00 – 17:59</option><option value="evening">18:00 – 23:59</option></select></div>
+                    <div class="flightFilterField"><label for="flightRefund">Refund eligibility</label><select id="flightRefund"><option value="">All fares</option><option value="yes">Refunds allowed</option><option value="no">Non-refundable</option></select></div>
+                    <div class="flightFilterField" id="flightCurrencyField" hidden><label for="flightCurrency">Price currency</label><select id="flightCurrency"><option value="">All currencies</option></select></div>
+                    <div class="flightFilterField flightBudgetField">
+                        <label for="flightMinPrice">Total price range <span id="flightPriceCurrency"></span></label>
+                        <div class="flightBudgetInputs"><input type="number" id="flightMinPrice" min="0" step="any" placeholder="Min" aria-label="Minimum total price"><span>–</span><input type="number" id="flightMaxPrice" min="0" step="any" placeholder="Max" aria-label="Maximum total price"></div>
+                        <small id="flightBudgetHint">Total fare for all travelers.</small>
+                    </div>
+                </div>
+            </div>
+            <div class="resultsToolbar"><p><strong id="flightCount">0</strong> of <strong id="flightTotalCount">0</strong> offers</p><div class="sortBox"><label for="flightSort">Sort by</label><select id="flightSort"><option value="price">Lowest price</option><option value="price_desc">Highest price</option><option value="duration">Shortest duration</option><option value="departure">Earliest departure</option><option value="departure_desc">Latest departure</option></select></div></div>
             <div id="flightCards" class="flightCards"></div>
             <nav id="flightPagination" class="flightPagination" aria-label="Flight results pagination" hidden>
                 <p id="flightPageSummary" role="status" aria-live="polite"></p>

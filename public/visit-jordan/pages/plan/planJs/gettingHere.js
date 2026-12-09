@@ -10,6 +10,13 @@
     const airline = get('flightAirline');
     const stops = get('flightStops');
     const sort = get('flightSort');
+    const minPrice = get('flightMinPrice');
+    const maxPrice = get('flightMaxPrice');
+    const currency = get('flightCurrency');
+    const maxDuration = get('flightMaxDuration');
+    const departureTime = get('flightDepartureTime');
+    const refund = get('flightRefund');
+    let currencies = [];
     const submit = get('flightSubmit');
     let offers = [];
     const pageSize = 5;
@@ -192,16 +199,85 @@
         } catch (error) { if (version === revision) modalFeedback(error.message); }
         finally { if (version === revision) pay.disabled = false; }
     });
+    function departureHour(offer) {
+        const value = offer.slices[0]?.segments[0]?.departing_at || '';
+        const match = /T(\d{2}):/.exec(value);
+        return match ? Number(match[1]) : null;
+    }
+    function matchesDeparture(offer, period) {
+        if (!period) return true;
+        const hour = departureHour(offer);
+        const ranges = {early:[0,6],morning:[6,12],afternoon:[12,18],evening:[18,24]};
+        const range = ranges[period];
+        return hour !== null && range && hour >= range[0] && hour < range[1];
+    }
+    function priceCurrency() {
+        return currencies.length === 1 ? currencies[0] : currency.value;
+    }
+    function updatePriceControls() {
+        const code = priceCurrency();
+        minPrice.disabled = maxPrice.disabled = !code;
+        get('flightPriceCurrency').textContent = code ? '(' + code + ')' : '';
+        get('flightBudgetHint').textContent = code
+            ? 'Total fare for all travelers.'
+            : currencies.length > 1 ? 'Select one currency to filter by price.' : 'No prices available.';
+    }
+    function resetFilters() {
+        airline.value = stops.value = maxDuration.value = departureTime.value = refund.value = '';
+        currency.value = '';
+        minPrice.value = maxPrice.value = '';
+        sort.value = 'price';
+        updatePriceControls();
+        currentPage = 1;
+    }
+    function matchesFilters(offer, filters) {
+        if (filters.airline && offer.airline !== filters.airline) return false;
+        if (filters.currency && offer.total_currency !== filters.currency) return false;
+        if (filters.stops !== '' && !offer.slices.every(s => stopCount(s) <= Number(filters.stops))) return false;
+        if (filters.maxDuration && totalDuration(offer) > Number(filters.maxDuration) * 60) return false;
+        if (!matchesDeparture(offer, filters.departure)) return false;
+        if (filters.refund && offer.conditions.refund_allowed !== (filters.refund === 'yes')) return false;
+        const amount = Number(offer.total_amount);
+        if (filters.min !== '' && amount < Number(filters.min)) return false;
+        if (filters.max !== '' && amount > Number(filters.max)) return false;
+        return true;
+    }
+    function compareOffers(a, b, order) {
+        if (order === 'duration') return totalDuration(a) - totalDuration(b);
+        if (order === 'departure' || order === 'departure_desc') {
+            const first = a.slices[0]?.segments[0]?.departing_at || '';
+            const second = b.slices[0]?.segments[0]?.departing_at || '';
+            return (order === 'departure_desc' ? -1 : 1) * first.localeCompare(second);
+        }
+        return a.total_currency.localeCompare(b.total_currency)
+            || (order === 'price_desc' ? -1 : 1) * (Number(a.total_amount) - Number(b.total_amount));
+    }
     function render() {
-        const filtered = offers.filter(o => (!airline.value || o.airline === airline.value) && (stops.value !== 'direct' || o.slices.every(s => stopCount(s) === 0)));
-        filtered.sort((a,b) => sort.value === 'duration' ? totalDuration(a) - totalDuration(b) : a.total_currency.localeCompare(b.total_currency) || Number(a.total_amount) - Number(b.total_amount));
+        const code = priceCurrency();
+        const filters = {airline:airline.value, currency:currency.value, stops:stops.value,
+            maxDuration:maxDuration.value, departure:departureTime.value, refund:refund.value,
+            min:code ? minPrice.value : '', max:code ? maxPrice.value : ''};
+        const invalidBudget = (filters.min !== '' && Number(filters.min) < 0) || (filters.max !== '' && Number(filters.max) < 0)
+            || (filters.min !== '' && filters.max !== '' && Number(filters.min) > Number(filters.max));
+        minPrice.setAttribute('aria-invalid', String(invalidBudget));
+        maxPrice.setAttribute('aria-invalid', String(invalidBudget));
+        const filtered = invalidBudget ? [] : offers.filter(o => matchesFilters(o, filters));
+        filtered.sort((a,b) => compareOffers(a,b,sort.value));
         get('flightCount').textContent = String(filtered.length);
+        get('flightTotalCount').textContent = String(offers.length);
         const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
         currentPage = Math.max(1, Math.min(currentPage, totalPages));
         const start = (currentPage - 1) * pageSize;
         const end = Math.min(start + pageSize, filtered.length);
         cards.replaceChildren(...filtered.slice(start, end).map(card));
-        if (!filtered.length) cards.append(node('p', 'No matching flight offers. Try changing your search or filters.', 'flightEmpty'));
+        if (!filtered.length) {
+            const empty = node('div', null, 'flightEmpty');
+            empty.append(node('p', invalidBudget ? 'Enter a valid price range: minimum must not exceed maximum.' : 'No matching flight offers. Try adjusting your filters.'));
+            const reset = node('button','Reset filters','flightResetFilters');
+            reset.type = 'button'; reset.addEventListener('click', () => {resetFilters(); render();});
+            if (offers.length) empty.append(reset);
+            cards.append(empty);
+        }
         pagination.hidden = filtered.length === 0;
         pageSummary.textContent = filtered.length ? 'Showing ' + (start + 1) + '–' + end + ' of ' + filtered.length + ' offers' : '';
         pageButtons.replaceChildren();
@@ -233,10 +309,14 @@
             addButton('Next ›', currentPage + 1, currentPage === totalPages);
         }
     }
-    [airline, stops, sort].forEach(el => el.addEventListener('change', () => {
-        currentPage = 1;
-        render();
-    }));
+    function filtersChanged() { currentPage = 1; render(); }
+    [airline, stops, sort, maxDuration, departureTime, refund].forEach(el => el.addEventListener('change', filtersChanged));
+    [minPrice, maxPrice].forEach(el => el.addEventListener('input', filtersChanged));
+    currency.addEventListener('change', () => {
+        minPrice.value = maxPrice.value = '';
+        updatePriceControls(); filtersChanged();
+    });
+    get('flightResetFilters').addEventListener('click', () => {resetFilters(); render();});
     form.addEventListener('submit', async e => {
         e.preventDefault();
         if (submit.disabled) return;
@@ -251,7 +331,10 @@
         try {
             offers = await request(form.dataset.searchUrl, { method: 'POST', body: JSON.stringify(data) });
             airline.replaceChildren(new Option('All airlines', ''), ...[...new Set(offers.map(o => o.airline))].sort().map(name => new Option(name, name)));
-            stops.value = ''; sort.value = 'price'; currentPage = 1;
+            currencies = [...new Set(offers.map(o => o.total_currency))].sort();
+            currency.replaceChildren(new Option('All currencies', ''), ...currencies.map(code => new Option(code,code)));
+            get('flightCurrencyField').hidden = currencies.length < 2;
+            resetFilters();
             render(); results.hidden = false; feedback('');
         } catch (error) { feedback(error.message); }
         finally { submit.disabled = false; submit.textContent = 'Search flights'; }
