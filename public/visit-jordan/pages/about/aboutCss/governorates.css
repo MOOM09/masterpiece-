@@ -1112,3 +1112,97 @@
     border-color: #CE1126;
     transform: scale(1.08);
 }
+/* خلي قسم السلايدر أبيض مثل تبع الـ events */
+.cityDirectory {
+    background: #f7f7f4;
+    color: #111;
+    padding: 80px 0 100px;
+}
+
+.citySectionIntro,
+.cityChaptersIntro {
+    color: #111;
+}
+
+.citySectionIntro p,
+.cityChaptersIntro p {
+    color: #666;
+}
+
+/* شيل الإحساس الأسود العام */
+.cityCarousel {
+    background: transparent;
+    overflow: hidden;
+    padding: 20px 0 10px;
+}
+
+.cityCarouselStage {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+}
+
+/* الكروت نفسها */
+.cityCarouselCard {
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    background: #000;
+}
+
+/* خلي النص واضح مع بقاء الصورة */
+.cityCarouselCardTint {
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.10) 0%,
+        rgba(0, 0, 0, 0.35) 45%,
+        rgba(0, 0, 0, 0.82) 100%
+    );
+}
+
+.cityCarouselCardText {
+    color: #fff;
+}
+
+.cityCarouselCardNumber,
+.cityCarouselLandmarkLabel {
+    color: #f3c7cf;
+}
+
+.cityCarouselDescription,
+.cityCarouselLandmark p {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.cityCarouselExplore {
+    color: #fff;
+}
+
+/* الأزرار خليها مثل الأبيض */
+.cityCarouselControls {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+.cityCarouselArrow {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 1px solid #d9d9d9;
+    background: #fff;
+    color: #111;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+    transition: 0.25s ease;
+}
+
+.cityCarouselArrow:hover {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+}
+.cityPage {
+    background: #f7f7f4;
+    color: #111;
+}
