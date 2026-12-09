@@ -119,8 +119,7 @@ class PublicContentController extends Controller
 
     public function gettingHere()
     {
-        $companies = Content::approved(Company::query())->where('type','airline')->orderBy('id')->get();
-        return view('public.pages.plan-getting-here', compact('companies'));
+        return view('public.pages.plan-getting-here');
     }
 
     public function gettingAround()

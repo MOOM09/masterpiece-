@@ -133,3 +133,31 @@ body{background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif}
 @media(max-width:600px){.flightHero{height:355px}.flightHero .mainNavbar{min-height:70px}.pageIntro{padding:56px 20px 62px}.pageIntro p{font-size:14px}.royalSection{padding:60px 0}.royalLayout{grid-template-columns:1fr;gap:29px}.royalCopy>p{font-size:14px}.royalVisual{height:285px}.bookingSection{padding:50px 0}.flightSearchForm{padding:0 16px 22px}.flightTabs{gap:14px}.flightTab span{font-size:12px;padding:19px 2px 15px}.flightFields{grid-template-columns:1fr;gap:15px;padding:24px 0}.directorySection{padding:65px 0}.directoryTotal{display:none}.airlineGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.airlineCardHead{padding:11px 10px 0;flex-wrap:wrap}.airlineLogoFrame{height:90px}.airlineCardName{font-size:13px;margin:0 9px 8px}.airlineSubtype{font-size:10px}.resultsToolbar{flex-wrap:wrap}.airportsSection{padding:60px 0 40px}.airportRow{grid-template-columns:1fr;gap:20px;padding:30px 0 42px}.reverseAirport .airportCopy,.reverseAirport .airportImageBox{order:initial}.airportImageBox{height:240px}.airportCopy h3{font-size:28px}.airportCopy>p{font-size:14px}}
 @media(max-width:380px){.airlineGrid{grid-template-columns:1fr}.pageContainer{width:calc(100% - 36px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Flight search and offer cards — scoped to Getting Here. */
+#flightSearch .flightHeading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:26px}
+#flightSearch .flightHeading h2{font-size:clamp(26px,3vw,40px);font-weight:500;color:#171717;margin:0 0 10px}
+#flightSearch .flightHeading p{color:#756d68;margin:0}
+#flightSearch .flightTestLabel{font-size:11px;letter-spacing:1px;border:1px solid #d9c9bb;padding:8px 12px;border-radius:4px;color:#785b42;white-space:nowrap}
+#flightSearch .flightFields{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+#flightSearch .cleanBookingBottom{align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#flightSearch .cleanBookingBottom p{font-size:12px;color:#756d68;margin:0}
+#flightSearch .darkButton{cursor:pointer}
+#flightSearch .darkButton:disabled{opacity:.6;cursor:wait}
+#flightResults{margin-top:34px}
+#flightSearch .flightResultFilters{display:flex;flex-wrap:wrap;gap:12px}
+#flightSearch .flightCards{display:grid;gap:16px}
+#flightSearch .flightOffer{border:1px solid #e8e2dc;border-radius:9px;background:#fff;padding:22px;display:grid;gap:17px}
+#flightSearch .flightOfferHeader{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#flightSearch .flightCarrier{display:flex;align-items:center;gap:12px;font-size:17px}
+#flightSearch .flightCarrier img{width:42px;height:42px;object-fit:contain}
+#flightSearch .flightCost{display:grid;text-align:right;gap:5px}
+#flightSearch .flightCost strong{font-size:23px;color:#9b1b30}
+#flightSearch .flightCost span,.flightSmallLabel{color:#756d68;font-size:12px}
+#flightSearch .flightSlice{display:grid;gap:7px;padding:13px 0;border-top:1px solid #eee8e2;font-size:14px}
+#flightSearch .flightSlice strong{font-size:18px}
+#flightSearch .flightOffer>.darkButton{justify-self:end}
+#flightSearch .flightDetails{background:#faf7f2;border-radius:5px;padding:16px;display:grid;gap:10px;font-size:13px}
+#flightSearch .flightSegment{display:grid;gap:5px;padding:10px;border-left:2px solid #9b1b30}
+#flightSearch .flightEmpty{padding:24px;text-align:center;background:#fff;color:#756d68}
+@media(max-width:600px){#flightSearch .flightFields{grid-template-columns:1fr}#flightSearch .flightHeading{align-items:flex-start;flex-wrap:wrap}#flightSearch .flightOfferHeader{flex-wrap:wrap}#flightSearch .flightCost{text-align:left}#flightSearch .flightOffer{padding:15px}#flightSearch .flightOffer>.darkButton{justify-self:stretch}}

@@ -3,10 +3,14 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\FlightController;
 
 // Public Routes
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+
+Route::post('/flights/search', [FlightController::class, 'search'])->middleware('throttle:10,1');
+Route::get('/flights/offers/{id}', [FlightController::class, 'show'])->where('id', 'off_[A-Za-z0-9]+')->middleware('throttle:30,1');
 
 // Protected Routes
 Route::middleware('auth:sanctum')->group(function () {

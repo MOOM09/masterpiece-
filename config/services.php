@@ -14,6 +14,10 @@ return [
     |
     */
 
+    'duffel' => [
+        'token' => env('DUFFEL_API_TOKEN'),
+    ],
+
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],
