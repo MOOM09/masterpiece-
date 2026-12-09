@@ -70,7 +70,7 @@ class FlightCheckoutController extends Controller
             ]],
             'success_url'=>route('flights.success').'?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url'=>route('flights.cancel'),
-        ], 'visit-jordan-flight-'.$booking->id);
+        ], 'visit-jordan-flight-'.$booking->id.'-'.$input['checkout_key']);
         abort_unless(is_string($session['id'] ?? null) && str_starts_with($session['id'],'cs_test_')
             && is_string($session['url'] ?? null) && str_starts_with($session['url'],'https://checkout.stripe.com/'),502,'Invalid Stripe checkout response.');
         DB::transaction(function () use ($booking,$session) {
