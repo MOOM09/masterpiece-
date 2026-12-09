@@ -12,6 +12,11 @@
     const sort = get('flightSort');
     const submit = get('flightSubmit');
     let offers = [];
+    const pageSize = 5;
+    let currentPage = 1;
+    const pagination = get('flightPagination');
+    const pageButtons = get('flightPageButtons');
+    const pageSummary = get('flightPageSummary');
 
     function node(tag, text, className) {
         const el = document.createElement(tag);
@@ -191,10 +196,47 @@
         const filtered = offers.filter(o => (!airline.value || o.airline === airline.value) && (stops.value !== 'direct' || o.slices.every(s => stopCount(s) === 0)));
         filtered.sort((a,b) => sort.value === 'duration' ? totalDuration(a) - totalDuration(b) : a.total_currency.localeCompare(b.total_currency) || Number(a.total_amount) - Number(b.total_amount));
         get('flightCount').textContent = String(filtered.length);
-        cards.replaceChildren(...filtered.map(card));
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        currentPage = Math.max(1, Math.min(currentPage, totalPages));
+        const start = (currentPage - 1) * pageSize;
+        const end = Math.min(start + pageSize, filtered.length);
+        cards.replaceChildren(...filtered.slice(start, end).map(card));
         if (!filtered.length) cards.append(node('p', 'No matching flight offers. Try changing your search or filters.', 'flightEmpty'));
+        pagination.hidden = filtered.length === 0;
+        pageSummary.textContent = filtered.length ? 'Showing ' + (start + 1) + '–' + end + ' of ' + filtered.length + ' offers' : '';
+        pageButtons.replaceChildren();
+        if (totalPages > 1) {
+            const addButton = (label, page, disabled = false, active = false) => {
+                const button = node('button', label, 'flightPageButton');
+                button.type = 'button';
+                button.disabled = disabled;
+                if (active) button.setAttribute('aria-current', 'page');
+                button.addEventListener('click', () => {
+                    currentPage = page;
+                    render();
+                    const activeButton = pageButtons.querySelector('[aria-current="page"]');
+                    activeButton?.focus({preventScroll:true});
+                    results.scrollIntoView({block:'start'});
+                });
+                pageButtons.append(button);
+            };
+            addButton('‹ Previous', currentPage - 1, currentPage === 1);
+            for (let p = 1; p <= totalPages; p++) {
+                if (p === 1 || p === totalPages || Math.abs(p-currentPage) <= 2) {
+                    addButton(String(p), p, false, p === currentPage);
+                } else if (p === currentPage-3 || p === currentPage+3) {
+                    const ellipsis = node('span', '…', 'flightPageEllipsis');
+                    ellipsis.setAttribute('aria-hidden','true');
+                    pageButtons.append(ellipsis);
+                }
+            }
+            addButton('Next ›', currentPage + 1, currentPage === totalPages);
+        }
     }
-    [airline, stops, sort].forEach(el => el.addEventListener('change', render));
+    [airline, stops, sort].forEach(el => el.addEventListener('change', () => {
+        currentPage = 1;
+        render();
+    }));
     form.addEventListener('submit', async e => {
         e.preventDefault();
         if (submit.disabled) return;
@@ -209,7 +251,7 @@
         try {
             offers = await request(form.dataset.searchUrl, { method: 'POST', body: JSON.stringify(data) });
             airline.replaceChildren(new Option('All airlines', ''), ...[...new Set(offers.map(o => o.airline))].sort().map(name => new Option(name, name)));
-            stops.value = ''; sort.value = 'price';
+            stops.value = ''; sort.value = 'price'; currentPage = 1;
             render(); results.hidden = false; feedback('');
         } catch (error) { feedback(error.message); }
         finally { submit.disabled = false; submit.textContent = 'Search flights'; }

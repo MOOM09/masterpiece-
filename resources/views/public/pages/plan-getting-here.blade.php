@@ -1,8 +1,8 @@
 @extends('public.layout')
 @section('title', 'Getting Here | Visit Jordan')
 @section('page_head')
-<link href="{{ asset('visit-jordan/pages/plan/planCss/gettingHere.css') }}?v=4" rel="stylesheet"/>
-<script defer src="{{ asset('visit-jordan/pages/plan/planJs/gettingHere.js') }}?v=4"></script>
+<link href="{{ asset('visit-jordan/pages/plan/planCss/gettingHere.css') }}?v=5" rel="stylesheet"/>
+<script defer src="{{ asset('visit-jordan/pages/plan/planJs/gettingHere.js') }}?v=5"></script>
 @endsection
 @section('content')
 <div class="flightHero"><div aria-label="Queen Alia International Airport" class="flightHeroBackdrop" role="img"></div><div class="flightHeroShade"></div></div>
@@ -47,6 +47,10 @@
         <section id="flightResults" aria-label="Flight results" hidden>
             <div class="resultsToolbar"><p><strong id="flightCount">0</strong> offers found</p><div class="flightResultFilters"><div class="sortBox"><label for="flightAirline">Airline</label><select id="flightAirline"><option value="">All airlines</option></select></div><div class="sortBox"><label for="flightStops">Stops</label><select id="flightStops"><option value="">All</option><option value="direct">Nonstop only</option></select></div><div class="sortBox"><label for="flightSort">Sort</label><select id="flightSort"><option value="price">Price</option><option value="duration">Duration</option></select></div></div></div>
             <div id="flightCards" class="flightCards"></div>
+            <nav id="flightPagination" class="flightPagination" aria-label="Flight results pagination" hidden>
+                <p id="flightPageSummary" role="status" aria-live="polite"></p>
+                <div id="flightPageButtons" class="flightPageButtons"></div>
+            </nav>
         </section>
     </div>
 </section>

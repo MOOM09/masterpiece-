@@ -184,3 +184,16 @@ body{background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif}
 #flightPay{width:100%;margin:10px 0;cursor:pointer}
 #flightPay:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){#flightSearch .flightRouteFields{grid-template-columns:1fr;gap:9px}#flightSearch .flightSwap{justify-self:center;transform:rotate(90deg)}.flightDialogHead,.flightDialogBody{padding:16px}.flightPassenger{grid-template-columns:1fr}}
+
+/* Flight result pagination */
+#flightResults{scroll-margin-top:110px}
+.flightPagination{display:flex;flex-direction:column;align-items:center;gap:14px;margin:28px 0 0}
+#flightPageSummary{font-size:13px;color:#756d68;margin:0}
+.flightPageButtons{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.flightPageButton{min-width:40px;min-height:40px;padding:9px 13px;border:1px solid #e3ddd5;background:#fff;color:#68182e;border-radius:6px;font:inherit;font-size:13px;cursor:pointer}
+.flightPageButton:hover:not(:disabled){border-color:#9b1b30;background:#fff4f0}
+.flightPageButton[aria-current="page"]{background:#9b1b30;border-color:#9b1b30;color:#fff;font-weight:600}
+.flightPageButton[aria-current="page"]:hover{background:#68182e;color:#fff}
+.flightPageButton:disabled{opacity:.45;cursor:default}
+.flightPageButton:focus-visible{outline:2px solid #9b1b30;outline-offset:3px}
+.flightPageEllipsis{color:#756d68;padding:0 4px}
