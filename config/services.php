@@ -23,6 +23,7 @@ return [
     'stripe' => [
         'secret' => env('STRIPE_SECRET_KEY', env('STRIPE_SECRET')),
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+        'hotel_webhook_secret' => env('STRIPE_HOTEL_WEBHOOK_SECRET', env('STRIPE_WEBHOOK_SECRET')),
     ],
 
     'duffel' => [

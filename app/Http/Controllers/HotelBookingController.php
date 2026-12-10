@@ -11,10 +11,8 @@ use App\Services\HotelbedsService;
 use App\Services\StripeTestCheckout;
 use App\Support\PublicContent;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
-use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class HotelBookingController extends Controller
 {
@@ -59,7 +57,7 @@ class HotelBookingController extends Controller
                 $room=HotelRoom::where('hotel_id',$local->id)->lockForUpdate()->findOrFail((int)$rate['key']);
                 $actual=number_format((float)$room->nightly_price*$offer['nights'],3,'.','');
                 abort_unless($room->is_active && $room->max_adults>=(int)$stay['adults']
-                    && $room->available($stay['check_in'],$stay['check_out'])>0,409,'This local room is no longer available.');
+                    && $room->available($stay['check_in'],$stay['check_out'],true)>0,409,'This local room is no longer available.');
                 abort_unless($actual===$rate['amount'] && $room->currency===$rate['currency'] && $room->board===$rate['board'],409,'The local room price or meal plan changed. Search again.');
             }
             $b=new Booking();
@@ -168,7 +166,7 @@ class HotelBookingController extends Controller
 
     public function webhook(Request $request,StripeTestCheckout $stripe,HotelbedsService $hotelbeds)
     {
-        abort_unless($stripe->validWebhook($request->getContent(),(string)$request->header('Stripe-Signature')),400);
+        abort_unless($stripe->validWebhook($request->getContent(),(string)$request->header('Stripe-Signature'),true),400);
         $event=$request->json()->all();
         if (($event['livemode']??null)===false && in_array($event['type']??'',['checkout.session.completed','checkout.session.expired'],true)
             && data_get($event,'data.object.metadata.visit_jordan_hotel_test')==='1') {

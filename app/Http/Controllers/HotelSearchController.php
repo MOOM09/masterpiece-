@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Hotel;
-use App\Models\HotelRoom;
 use App\Services\HotelbedsService;
 use App\Support\PublicContent as Content;
 use Illuminate\Http\Request;
@@ -66,9 +65,14 @@ class HotelSearchController extends Controller
                 && (!$input['stars'] || $h['stars']==(int)$input['stars'])
                 && (!$input['currency'] || $h['currency']===$input['currency']);
         })->map(function ($h) use ($input) {
-            if ($input['board']) {
-                $h['rates'] = array_values(array_filter($h['rates'],fn ($r)=>$input['board']==='room_only'
-                    ? strtoupper($r['board'])==='ROOM ONLY' : str_contains(strtoupper($r['board']),'BREAKFAST')));
+            if ($input['board'] || ($input['currency'] && ($input['min_price']!=='' || $input['max_price']!==''))) {
+                $h['rates'] = array_values(array_filter($h['rates'],function ($r) use ($input) {
+                    if ($input['board']==='room_only' && strtoupper($r['board'])!=='ROOM ONLY') return false;
+                    if ($input['board']==='breakfast' && !str_contains(strtoupper($r['board']),'BREAKFAST')) return false;
+                    if ($input['currency'] && $input['min_price']!=='' && (float)$r['amount']<(float)$input['min_price']) return false;
+                    if ($input['currency'] && $input['max_price']!=='' && (float)$r['amount']>(float)$input['max_price']) return false;
+                    return true;
+                }));
                 $h['amount'] = $h['rates'][0]['amount'] ?? null;
             }
             return $h;

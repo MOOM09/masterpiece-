@@ -69,9 +69,9 @@ class StripeTestCheckout
         return $result;
     }
 
-    public function validWebhook(string $body, string $signature): bool
+    public function validWebhook(string $body, string $signature, bool $hotel = false): bool
     {
-        $secret = config('services.stripe.webhook_secret');
+        $secret = $hotel ? (config('services.stripe.hotel_webhook_secret') ?: config('services.stripe.webhook_secret')) : config('services.stripe.webhook_secret');
         if (!is_string($secret) || !str_starts_with($secret,'whsec_')) return false;
         $timestamp = null;
         $signatures = [];

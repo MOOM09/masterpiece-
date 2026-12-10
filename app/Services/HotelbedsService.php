@@ -140,7 +140,7 @@ class HotelbedsService
         foreach ($hotel['rooms'] ?? [] as $room) {
             foreach ($room['rates'] ?? [] as $fresh) {
                 if (($room['code'] ?? null)===$rate['room_code'] && ($fresh['boardCode'] ?? null)===$rate['board_code']
-                    && ($fresh['rateType'] ?? '')==='BOOKABLE' && filled($fresh['rateKey'] ?? null) && is_numeric($fresh['net'] ?? null)) {
+                    && ($fresh['rateClass'] ?? '')===$rate['class'] && ($fresh['rateType'] ?? '')==='BOOKABLE' && filled($fresh['rateKey'] ?? null) && is_numeric($fresh['net'] ?? null)) {
                     return array_replace($rate,['key'=>$fresh['rateKey'],'type'=>'BOOKABLE','amount'=>(string)$fresh['net'],
                         'currency'=>strtoupper($hotel['currency'] ?? $rate['currency']),
                         'policies'=>$fresh['cancellationPolicies'] ?? $rate['policies']]);
