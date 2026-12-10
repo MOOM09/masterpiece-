@@ -63,6 +63,35 @@ class HotelbedsService
             $this->request('GET','/hotel-content-api/1.0/hotels/'.$code.'/details',['language'=>'ENG','useSecondaryLanguage'=>'false'])['hotel'] ?? []);
     }
 
+    public function facilities(array $content): array
+    {
+        $facilities=$content['facilities']??[];
+        if (!$facilities) return [];
+        $labels=collect($facilities)->map(fn ($f)=>data_get($f,'description.content') ?? (is_string($f['description']??null)?$f['description']:null))->filter()->values()->all();
+        if (count($labels)>0) return array_slice(array_values(array_unique($labels)),0,30);
+        try {
+            $dictionary=Cache::remember('hb-test-facility-dictionary',now()->addDay(),function () {
+                $data=$this->request('GET','/hotel-content-api/1.0/types/facilities',[
+                    'language'=>'ENG','from'=>1,'to'=>1000,'useSecondaryLanguage'=>'false',
+                ]);
+                $map=[];
+                foreach ($data['facilities']??[] as $f) {
+                    $label=data_get($f,'description.content');
+                    if (is_string($label) && $label!=='') $map[($f['facilityGroupCode']??'').':'.($f['code']??$f['facilityCode']??'')]=$label;
+                }
+                return $map;
+            });
+            foreach ($facilities as $f) {
+                if (array_key_exists('indYesOrNo',$f) && $f['indYesOrNo']===false) continue;
+                $label=$dictionary[($f['facilityGroupCode']??'').':'.($f['facilityCode']??'')]??null;
+                if ($label) $labels[]=$label;
+            }
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e) {
+            // Facility descriptions are optional; availability and reservations still work.
+        }
+        return array_slice(array_values(array_unique($labels)),0,30);
+    }
+
     public function images(array $content): array
     {
         return collect($content['images'] ?? [])->sortBy('order')->pluck('path')

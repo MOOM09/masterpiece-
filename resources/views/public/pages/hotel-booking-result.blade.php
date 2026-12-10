@@ -21,6 +21,8 @@ $p=$booking->payments->first();
 @if(in_array($d['provider_state']??'',['submitting','review_required','cancelling','cancellation_review'],true))<p class="vj-hotel-alert">Provider operation is being processed or requires manual review. Do not pay or submit another reservation for this booking.</p>@endif
 @if($booking->status==='pending' && !in_array($d['provider_state']??'',['submitting','review_required'],true))
 <form method="POST" action="{{ route('hotels.refresh',$booking->id) }}">@csrf<button class="vj-hotel-btn">Refresh payment status</button></form>
+<form method="POST" action="{{ route('hotels.resume',$booking->id) }}" style="margin-top:10px">@csrf<button class="vj-hotel-btn">Resume test checkout</button></form>
+@if($p)<form method="POST" action="{{ route('hotels.abandon',$booking->id) }}" style="margin-top:10px">@csrf<button class="vj-hotel-link" type="submit">Abandon unpaid checkout</button></form>@endif
 @endif
 @if($booking->status==='confirmed' && ($d['provider_state']??'')==='confirmed' && $booking->starts_at?->isFuture())
 @if($quote)

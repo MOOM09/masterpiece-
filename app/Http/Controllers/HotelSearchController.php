@@ -25,11 +25,14 @@ class HotelSearchController extends Controller
             'adults'=>'nullable|integer|min:1|max:4',
             'q'=>'nullable|string|max:100','source'=>'nullable|in:local,external',
             'stars'=>'nullable|integer|min:1|max:5','currency'=>'nullable|in:EUR,JOD,USD,GBP',
-            'min_price'=>'nullable|numeric|min:0','max_price'=>'nullable|numeric|min:0|gte:min_price',
+            'min_price'=>'nullable|numeric|min:0','max_price'=>'nullable|numeric|min:0'.($request->filled('min_price')?'|gte:min_price':''),
             'board'=>'nullable|in:breakfast,room_only','sort'=>'nullable|in:price,price_desc,stars,name',
             'page'=>'nullable|integer|min:1',
         ]);
         $searched = filled($input['check_in'] ?? null) && filled($input['check_out'] ?? null);
+        if (($request->filled('min_price') || $request->filled('max_price')) && !$request->filled('currency')) {
+            return redirect()->route('public.catalog.hotels',$request->except(['min_price','max_price','page']))->withErrors(['currency'=>'Select a currency before filtering by price.']);
+        }
         $input = array_replace(['city'=>'amman','check_in'=>today()->addDay()->toDateString(),
             'check_out'=>today()->addDays(3)->toDateString(),'adults'=>2,'q'=>'','source'=>'','stars'=>'',
             'currency'=>'','min_price'=>'','max_price'=>'','board'=>'','sort'=>'price'],array_filter($input,fn ($v)=>$v!==null));
@@ -124,8 +127,7 @@ class HotelSearchController extends Controller
         $h['address']=trim((string)data_get($c,'address.content','').' '.(string)data_get($c,'city.content',''));
         $h['images']=$hotelbeds->images($c);
         // Facility codes are not human-readable; show labels only if provided.
-        $h['facilities']=collect($c['facilities'] ?? [])->map(fn ($f)=>data_get($f,'description.content') ?? (is_string($f['description']??null)?$f['description']:null))
-            ->filter(fn ($v)=>is_string($v) && $v!=='')->unique()->take(30)->values()->all();
+        $h['facilities']=$hotelbeds->facilities($c);
         return $h;
     }
 

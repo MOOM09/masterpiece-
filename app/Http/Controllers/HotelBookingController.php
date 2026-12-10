@@ -76,19 +76,33 @@ class HotelBookingController extends Controller
             ])->save();
             return $b;
         });
+        return $this->openCheckout($booking,$stripe);
+    }
+
+    public function resume(Request $request,Booking $booking,StripeTestCheckout $stripe)
+    {
+        $this->own($request,$booking);
+        abort_unless($booking->status==='pending' && ($booking->booking_details['provider_state']??'')==='not_started',409,'This checkout cannot be resumed.');
+        abort_if($booking->starts_at?->isPast(),409,'The stay has already started.');
+        return $this->openCheckout($booking,$stripe);
+    }
+
+    private function openCheckout(Booking $booking,StripeTestCheckout $stripe)
+    {
         $payment=Payment::where('booking_id',$booking->id)->where('provider','stripe')->first();
         if ($payment) {
             $session=$stripe->retrieve($payment->provider_payment_id);
         } else {
+            abort_if($booking->created_at->lt(now()->subHours(23)),409,'This checkout needs manual review before a new session can be created.');
             $session=$stripe->create([
                 'mode'=>'payment','payment_method_types'=>['card'],'client_reference_id'=>(string)$booking->id,
-                'customer_email'=>$user->email,'metadata'=>['booking_id'=>(string)$booking->id,'visit_jordan_hotel_test'=>'1'],
+                'customer_email'=>$booking->user->email,'metadata'=>['booking_id'=>(string)$booking->id,'visit_jordan_hotel_test'=>'1'],
                 'line_items'=>[['price_data'=>['currency'=>strtolower($booking->currency),
                     'unit_amount'=>$stripe->minorUnits((string)$booking->total_amount,$booking->currency),
                     'product_data'=>['name'=>'Visit Jordan — test hotel booking']], 'quantity'=>1]],
                 'success_url'=>route('hotels.success').'?session_id={CHECKOUT_SESSION_ID}',
                 'cancel_url'=>route('hotels.payment.cancel',$booking->id),
-            ],'visit-jordan-hotel-'.$booking->id.'-'.$key);
+            ],'visit-jordan-hotel-'.$booking->id.'-'.$booking->booking_details['checkout_key']);
             abort_unless(is_string($session['id']??null) && str_starts_with($session['id'],'cs_test_'),502,'Invalid Stripe session.');
             DB::transaction(function () use ($booking,$session) {
                 $b=Booking::lockForUpdate()->findOrFail($booking->id);
@@ -137,6 +151,18 @@ class HotelBookingController extends Controller
         $this->own($request,$booking);
         $payment=$booking->payments()->where('provider','stripe')->first();
         if ($payment) $this->reconcile($booking->id,$stripe->retrieve($payment->provider_payment_id),$stripe,$hotelbeds);
+        return redirect()->route('hotels.booking',$booking->id);
+    }
+
+    public function abandon(Request $request,Booking $booking,StripeTestCheckout $stripe,HotelbedsService $hotelbeds)
+    {
+        $this->own($request,$booking);
+        abort_unless($booking->status==='pending' && ($booking->booking_details['provider_state']??'')==='not_started',409,'This booking cannot be abandoned.');
+        $payment=$booking->payments()->where('provider','stripe')->first();
+        abort_unless($payment,409,'Resume checkout first so the Stripe session can be safely resolved.');
+        $session=$stripe->retrieve($payment->provider_payment_id);
+        if (($session['status']??'')==='open') $session=$stripe->expire($payment->provider_payment_id);
+        $this->reconcile($booking->id,$session,$stripe,$hotelbeds);
         return redirect()->route('hotels.booking',$booking->id);
     }
 
@@ -238,10 +264,7 @@ class HotelBookingController extends Controller
     public function cancel(Request $request,Booking $booking,HotelbedsService $hotelbeds,StripeTestCheckout $stripe)
     {
         $b=$this->own($request,$booking);
-        if ($b->status==='cancelled') {
-            $this->refund($b->id,$stripe);
-            return redirect()->route('hotels.booking',$b->id);
-        }
+        if ($b->status==='cancelled') return redirect()->route('hotels.booking',$b->id);
         $request->validate(['token'=>'required|string','accept'=>'accepted']);
         $quote=$request->session()->pull('hotel_cancel_'.$b->id);
         abort_unless($quote && $quote['expires']>=time() && hash_equals($quote['token'],$request->input('token')),409,'Cancellation quote expired. Preview again.');

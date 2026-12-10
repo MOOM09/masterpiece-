@@ -74,6 +74,8 @@ Route::middleware(['auth','traveler.verified'])->group(function () {
     Route::get('/hotels/payment/success',[\App\Http\Controllers\HotelBookingController::class,'success'])->name('hotels.success');
     Route::get('/hotels/payment/cancel/{booking}',[\App\Http\Controllers\HotelBookingController::class,'show'])->name('hotels.payment.cancel');
     Route::get('/my/hotels/{booking}',[\App\Http\Controllers\HotelBookingController::class,'show'])->name('hotels.booking');
+    Route::post('/my/hotels/{booking}/resume',[\App\Http\Controllers\HotelBookingController::class,'resume'])->middleware('throttle:5,1')->name('hotels.resume');
+    Route::post('/my/hotels/{booking}/abandon',[\App\Http\Controllers\HotelBookingController::class,'abandon'])->middleware('throttle:5,1')->name('hotels.abandon');
     Route::post('/my/hotels/{booking}/refresh',[\App\Http\Controllers\HotelBookingController::class,'refresh'])->middleware('throttle:10,1')->name('hotels.refresh');
     Route::post('/my/hotels/{booking}/cancel-preview',[\App\Http\Controllers\HotelBookingController::class,'preview'])->middleware('throttle:10,1')->name('hotels.cancel.preview');
     Route::post('/my/hotels/{booking}/cancel',[\App\Http\Controllers\HotelBookingController::class,'cancel'])->middleware('throttle:5,1')->name('hotels.cancel');

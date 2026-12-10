@@ -32,6 +32,10 @@ class BookingController extends ReadOnlyController
         return DB::transaction(function () use ($id, $data) {
             $booking = Booking::lockForUpdate()->findOrFail($id);
 
+            if ($booking->booking_type === 'hotel' && ($booking->booking_details['test_mode'] ?? false) === true) {
+                return response()->json(['message' => 'Use the hotel booking payment and cancellation workflow.'], 409);
+            }
+
             if ($booking->booking_source === 'external') {
                 return response()->json([
                     'message' => 'External bookings require provider integration.'

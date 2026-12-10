@@ -14,8 +14,13 @@ class HotelRoom extends Model
     public function hotel() { return $this->belongsTo(Hotel::class); }
     public function available(string $from, string $to): int
     {
-        $count = Booking::where('hotel_room_id',$this->id)->whereIn('status',['pending','confirmed'])
-            ->where('starts_at','<',$to)->where('ends_at','>',$from)->count();
-        return max(0,$this->stock-$count);
+        $bookings = Booking::where('hotel_room_id',$this->id)->whereIn('status',['pending','confirmed'])
+            ->whereDate('starts_at','<',$to)->whereDate('ends_at','>',$from)->get(['starts_at','ends_at']);
+        $peak=0;
+        for ($day=\Illuminate\Support\Carbon::parse($from);$day->toDateString()<$to;$day->addDay()) {
+            $date=$day->toDateString();
+            $peak=max($peak,$bookings->filter(fn ($b)=>$b->starts_at->toDateString()<=$date && $b->ends_at->toDateString()>$date)->count());
+        }
+        return max(0,$this->stock-$peak);
     }
 }
