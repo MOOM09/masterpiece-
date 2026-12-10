@@ -14,6 +14,12 @@ return [
     |
     */
 
+    'hotelbeds' => [
+        'key' => env('HOTELBEDS_API_KEY'),
+        'secret' => env('HOTELBEDS_API_SECRET'),
+        'base_url' => env('HOTELBEDS_BASE_URL', 'https://api.test.hotelbeds.com'),
+    ],
+
     'stripe' => [
         'secret' => env('STRIPE_SECRET_KEY', env('STRIPE_SECRET')),
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),

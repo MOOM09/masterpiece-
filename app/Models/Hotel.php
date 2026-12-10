@@ -55,6 +55,11 @@ class Hotel extends Model
         return $this->belongsTo(Governorate::class);
     }
 
+    public function rooms()
+    {
+        return $this->hasMany(HotelRoom::class);
+    }
+
     public function bookings()
     {
         return $this->hasMany(Booking::class);

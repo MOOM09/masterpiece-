@@ -36,6 +36,12 @@ class StripeTestCheckout
         return $this->request('POST', '/v1/checkout/sessions', $parameters, $key);
     }
 
+    public function refund(string $intent,int $units,string $key): array
+    {
+        abort_unless(preg_match('/^pi_[A-Za-z0-9_]+$/D',$intent) && $units>0,422);
+        return $this->request('POST','/v1/refunds',['payment_intent'=>$intent,'amount'=>$units],$key);
+    }
+
     public function retrieve(string $session): array
     {
         abort_unless(preg_match('/^cs_test_[A-Za-z0-9_]+$/D', $session), 404);
