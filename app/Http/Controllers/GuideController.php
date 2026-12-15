@@ -20,10 +20,10 @@ class GuideController extends Controller
 {
     public function index(Request $r)
     {
-        $d=$r->validate(['q'=>'nullable|string|max:100','language'=>'nullable|'.Rule::in(Catalog::LANGUAGES),
+        $d=$r->validate(['q'=>'nullable|string|max:100','language'=>['nullable',Rule::in(Catalog::LANGUAGES)],
             'governorate'=>'nullable|integer|exists:governorates,id','max_price'=>'nullable|numeric|min:0',
             'unit'=>'nullable|in:hour,day','guests'=>'nullable|integer|min:1|max:30',
-            'specialty'=>'nullable|'.Rule::in(Catalog::SPECIALTIES),'sort'=>'nullable|in:price,experience']);
+            'specialty'=>['nullable',Rule::in(Catalog::SPECIALTIES)],'sort'=>'nullable|in:price,experience']);
         $q=Catalog::published();
         $column=($d['unit']??'hour')==='day'?'daily_price':'hourly_price';
         if(!empty($d['q'])) $q->where(fn($s)=>$s->where('first_name','like','%'.$d['q'].'%')->orWhere('last_name','like','%'.$d['q'].'%'));
@@ -56,7 +56,10 @@ class GuideController extends Controller
         $governorates=Governorate::where('is_active',true)->orderBy('id')->get();
         $places=Place::where('is_active',true)->whereHas('governorate',fn($q)=>$q->where('is_active',true))->get();
         $bookings=Booking::whereIn('tour_guide_id',$guides->pluck('id'))->whereNotNull('guide_request_status')->latest()->paginate(15);
-        return view('public.pages.guide-dashboard',compact('guide','governorates','places','bookings'));
+        $schedule=Booking::whereIn('tour_guide_id',$guides->pluck('id'))->where('guide_request_status','approved')
+            ->whereIn('status',['pending','confirmed'])->where('ends_at','>',now())->orderBy('starts_at')->limit(100)->get()
+            ->groupBy(fn($b)=>$b->starts_at->copy()->timezone('Asia/Amman')->format('D, d M Y'));
+        return view('public.pages.guide-dashboard',compact('guide','governorates','places','bookings','schedule'));
     }
     public function apply(Request $r)
     {
@@ -84,6 +87,7 @@ class GuideController extends Controller
                     $owner->save();
                 }
                 $g=TourGuide::where('owner_id',$owner->id)->lockForUpdate()->first()??new TourGuide();
+                abort_if($g->demo_key,403,'Demo profiles cannot be edited by travelers.');
                 abort_if($g->exists && $g->bookings()->whereIn('status',['pending','confirmed'])->where('ends_at','>',now())->exists(),409,'Resolve active requests before editing.');
                 abort_unless($path||$g->license_path,422,'Upload your professional license.');
                 $old=$path?$g->license_path:null;
@@ -120,7 +124,7 @@ class GuideController extends Controller
             abort_unless($g->hourly_price!==null && !$g->demo_key && $g->license_path && Storage::disk('guide_licenses')->exists($g->license_path),422);
             if($d['decision']==='approved'){
                 abort_unless($g->owner?->user?->is_active && $g->owner->user->isFullyVerified() && $g->owner->user->isOwner(),409);
-                $g->owner->forceFill(['approval_status'=>'approved'])->save();
+                $g->owner->forceFill(['approval_status'=>'approved','reviewed_by'=>auth()->id(),'reviewed_at'=>now(),'rejection_reason'=>null])->save();
             }
             $g->forceFill(['approval_status'=>$d['decision'],'license_reviewed_at'=>$d['decision']==='approved'?now():null])->save();
         });

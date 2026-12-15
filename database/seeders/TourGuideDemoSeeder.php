@@ -27,10 +27,11 @@ class TourGuideDemoSeeder extends Seeder
                 if(TourGuide::where('demo_key',$key)->exists())return;
                 $email=$key.'@example.invalid';
                 // Never reuse a real account or overwrite an existing account's permissions.
-                if(User::where('email',$email)->exists())return;
+                $phone='+120255501'.str_pad((string)($i+1),2,'0',STR_PAD_LEFT);
+                if(User::where('email',$email)->orWhere('phone',$phone)->exists())return;
                 $u=new User();
                 $u->forceFill(['first_name'=>$name,'last_name'=>'Demo '.($i+1),'email'=>$email,
-                    'phone'=>'+96270009'.str_pad((string)($i+1),4,'0',STR_PAD_LEFT),'country'=>'JO',
+                    'phone'=>$phone,'country'=>'JO',
                     'password'=>Str::random(64),'role'=>'owner','is_active'=>true,'preferred_language'=>'en',
                     'email_verified_at'=>now(),'phone_verified_at'=>now()])->save();
                 $owner=new Owner(['user_id'=>$u->id,'business_name'=>'Demo guide '.($i+1)]);
