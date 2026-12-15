@@ -19,7 +19,7 @@
 <form method="POST" action="{{ route('favorites.toggle',[$kind,$item->id]) }}">@csrf @if($saved)<input type="hidden" name="remove" value="1">@endif<button class="vj-hotel-btn">{{ $saved?__('Remove from favorites'):__('Save to favorites') }}</button></form>
 @endif @endauth
 
-@if($reviews)<section class="vj-catalog"><h2>Traveler reviews</h2>@forelse($reviews as $review)<article class="vj-review"><strong>{{ $review->rating }}/5</strong><p>{{ $review->comment }}</p>@if($review->owner_reply!==null)<p><strong>Partner reply:</strong> {{ $review->owner_reply }}</p>@endif</article>@empty<p>No published reviews yet.</p>@endforelse
+@if($reviews)<section class="vj-catalog"><h2>Traveler reviews</h2>@forelse($reviews as $review)<article class="vj-review"><strong>{{ $review->rating }}/5</strong><p dir="auto">{{ \App\Support\TranslationFields::localized($review,'comment') }}</p>@if($review->comment && \App\Support\TranslationFields::localized($review,'comment')!==$review->comment)<details><summary>{{ __('Original text') }}</summary><p dir="auto">{{ $review->comment }}</p></details>@endif@if($review->owner_reply!==null)<p><strong>Partner reply:</strong> {{ \App\Support\TranslationFields::localized($review,'owner_reply') }}@if(\App\Support\TranslationFields::localized($review,'owner_reply')!==$review->owner_reply)<details><summary>{{ __('Original text') }}</summary><p dir="auto">{{ $review->owner_reply }}</p></details>@endif</p>@endif</article>@empty<p>No published reviews yet.</p>@endforelse
 @include('public.partials.pagination',['paginator'=>$reviews])</section>@endif
 </main>
 @endsection

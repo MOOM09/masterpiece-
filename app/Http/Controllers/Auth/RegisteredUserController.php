@@ -24,6 +24,7 @@ class RegisteredUserController extends Controller
             'password' => 'required|string|min:8|confirmed',
             'preferred_language' => 'sometimes|in:en,ar,fr',
         ]);
+        $data['preferred_language'] ??= app()->getLocale();
         $user = User::create($data);
         $request->session()->regenerate();
         $request->session()->put('pending_verification', $user->id);

@@ -28,6 +28,12 @@ $duffel=$b->booking_type==='flight'&&$b->external_provider==='duffel_test_simula
 @endif
 <p>{{ __('Test mode only. No real payment or ticket.') }}</p></section>
 <section class="vj-hotel-panel"><h2>{{ __('Payments and refunds') }}</h2><div class="vj-hotel-table-wrap"><table class="vj-hotel-table"><thead><tr><th>{{ __('Provider') }}</th><th>{{ __('Status') }}</th><th>{{ __('Amount') }}</th><th>{{ __('Refunded') }}</th><th>{{ __('Paid at') }}</th></tr></thead><tbody>@forelse($b->payments as $p)<tr><td>{{ $p->provider }}</td><td>{{ __(ucfirst(str_replace('_',' ',$p->status))) }}</td><td dir="ltr">{{ $p->currency }} {{ $p->amount }}</td><td dir="ltr">{{ $p->currency }} {{ $p->refunded_amount }}</td><td>{{ $p->paid_at?->timezone('Asia/Amman')->format('Y-m-d H:i') }}</td></tr>@empty<tr><td colspan="5">{{ __('No payments yet.') }}</td></tr>@endforelse</tbody></table></div></section>
+<section class="vj-hotel-panel"><h2>{{ __('Reviews') }}</h2>
+@if($b->review)<p>{{ $b->review->rating }}/5 · {{ \App\Support\TranslationFields::localized($b->review,'comment') }}</p>@if($b->review->comment)<details><summary>{{ __('Original text') }}</summary><p dir="auto">{{ $b->review->comment }}</p></details>@endif
+@if($b->review->owner_reply)<p>{{ __('Partner reply:') }} {{ \App\Support\TranslationFields::localized($b->review,'owner_reply') }}</p>@endif
+@elseif($b->status==='completed'&&\App\Services\BookingInvoice::eligible($b))
+<form method="POST" action="{{ route('bookings.review',$b->id) }}">@csrf<label>{{ __('Rating') }}<select name="rating">@for($i=5;$i>=1;$i--)<option value="{{ $i }}">{{ $i }}/5</option>@endfor</select></label><label>{{ __('Comment') }}<textarea dir="auto" name="comment" maxlength="2000"></textarea></label><button class="vj-hotel-btn">{{ __('Submit review') }}</button></form>
+@endif</section>
 <p><a href="{{ route('bookings.index') }}">{{ __('Back to bookings') }}</a></p>
 </div></main>
 @endsection
