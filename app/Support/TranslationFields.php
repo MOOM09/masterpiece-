@@ -61,12 +61,11 @@ class TranslationFields
                 // Existing explicitly translated records are preserved as manual entries.
                 if(!isset($meta[$f])&&count($new)===3&&($backfill||!$m->exists)){$manual=$new;}
             }
-            if(!$scalar && isset($prev['manual'][$sourceSlot]) && isset($changed[$sourceSlot]))unset($manual[$sourceSlot]);
             if(!$scalar&&!isset($meta[$f])&&count($new)===3&&(!$changed||$backfill))$manual=$new;
             $hash=self::hash($source);
             $translations=$manual;
             if($hash===($prev['hash']??null))$translations=array_replace($prev['translations']??[],$manual);
-            elseif(!$scalar)$translations[$sourceSlot]=$source;
+            elseif(!$scalar&&!isset($translations[$sourceSlot]))$translations[$sourceSlot]=$source;
             $pending=count($manual)<3 && ($hash!==($prev['hash']??null)||!empty($prev['pending']));
             $meta[$f]=['source'=>$source,'hash'=>$hash,'source_slot'=>$sourceSlot,'manual'=>$manual,'translations'=>$translations,'pending'=>$pending,'attempts'=>0,'retry_at'=>null];
             if(!$scalar)$m->setAttribute($f,$translations);

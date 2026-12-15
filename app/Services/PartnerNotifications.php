@@ -38,7 +38,7 @@ class PartnerNotifications
                 foreach(array_unique(array_filter([$b->user_id,$owner && $owner->approval_status==='approved'?$owner->user_id:null])) as $uid){
                     $u=User::find($uid);if(!$u)continue;
                     $loc=in_array($u->preferred_language,['en','ar','fr'],true)?$u->preferred_language:'en';
-                    $message=__('Booking #:id (:type): :status.',['id'=>$b->id,'type'=>__($label,[],$loc),'status'=>__(ucfirst($b->guide_request_status??$b->status),[],$loc)],$loc);
+                    $message=__('Booking #:id (:type): :status.',['id'=>$b->id,'type'=>__($label,[],$loc),'status'=>__(ucfirst($b->status==='pending'?($b->guide_request_status??$b->status):$b->status),[],$loc)],$loc);
                     $invoice=$uid==$b->user_id && in_array($b->status,['confirmed','cancelled'],true)&&BookingInvoice::eligible($b)?$b->id:null;
                     self::add($uid,$key,$message,$invoice);
                 }
