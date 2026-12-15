@@ -65,13 +65,13 @@ class StripeTestCheckout
             throw new HttpException(503, 'Stripe is temporarily unavailable. Please try again.');
         }
         $result = $response->json();
-        abort_unless($response->successful() && is_array($result) && ($result['livemode'] ?? null) === false, 503, 'Stripe test checkout could not be completed.');
+        abort_unless($response->successful() && is_array($result) && (($result['livemode'] ?? null) === false || ($path === '/v1/refunds' && !array_key_exists('livemode',$result) && ($result['object']??'')==='refund')), 503, 'Stripe test checkout could not be completed.');
         return $result;
     }
 
-    public function validWebhook(string $body, string $signature, bool $hotel = false): bool
+    public function validWebhook(string $body, string $signature, bool $hotel = false, bool $program = false): bool
     {
-        $secret = $hotel ? (config('services.stripe.hotel_webhook_secret') ?: config('services.stripe.webhook_secret')) : config('services.stripe.webhook_secret');
+        $secret = $program ? (config('services.stripe.program_webhook_secret') ?: config('services.stripe.webhook_secret')) : ($hotel ? (config('services.stripe.hotel_webhook_secret') ?: config('services.stripe.webhook_secret')) : config('services.stripe.webhook_secret'));
         if (!is_string($secret) || !str_starts_with($secret,'whsec_')) return false;
         $timestamp = null;
         $signatures = [];

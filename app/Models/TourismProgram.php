@@ -26,6 +26,8 @@ class TourismProgram extends Model
     {
         return array (
   'name' => 'array',
+  'destinations' => 'array',
+  'inclusions' => 'array',
   'description' => 'array',
   'duration_days' => 'integer',
   'price_per_person' => 'decimal:3',
@@ -45,6 +47,8 @@ class TourismProgram extends Model
     {
         return $this->hasMany(ProgramActivity::class);
     }
+
+    public function departures() { return $this->hasMany(ProgramDeparture::class); }
 
     public function bookings()
     {

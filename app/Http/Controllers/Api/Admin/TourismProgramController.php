@@ -53,6 +53,20 @@ class TourismProgramController extends BaseCrudController
 );
 
 
+    public function update(Request $request,$id)
+    {
+        $p=TourismProgram::findOrFail($id);
+        if ($p->destinations !== null) return response()->json(['message'=>'Use Manage program itineraries and fixed departures.'],409);
+        return parent::update($request,$id);
+    }
+
+    public function destroy($id)
+    {
+        $p=TourismProgram::findOrFail($id);
+        if ($p->departures()->exists()) return response()->json(['message'=>'Close departures instead of deleting a scheduled program.'],409);
+        return parent::destroy($id);
+    }
+
     public function approval(Request $request, $id)
     {
         $data = $request->validate([

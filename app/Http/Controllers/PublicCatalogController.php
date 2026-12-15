@@ -63,6 +63,7 @@ class PublicCatalogController extends Controller
 
     public function show(string $kind, string $id): View
     {
+        if ($kind === 'program') return app(ProgramPublicController::class)->show(request(), (int)$id);
         $query = match ($kind) {
             'hotel' => Content::approved(Hotel::query())->with('governorate')->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true)),
             'restaurant' => Content::approved(Restaurant::query())->with('governorate')->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true)),

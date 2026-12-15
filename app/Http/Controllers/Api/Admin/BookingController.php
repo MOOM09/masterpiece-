@@ -36,6 +36,10 @@ class BookingController extends ReadOnlyController
                 return response()->json(['message' => 'Use the hotel booking payment and cancellation workflow.'], 409);
             }
 
+            if ($booking->booking_type === 'tourism_program' && $booking->program_departure_id && ($data['status'] !== 'completed' || !empty($booking->booking_details['refund_state']))) {
+                return response()->json(['message'=>'Use the program payment and refund workflow.'],409);
+            }
+
             if ($booking->booking_source === 'external') {
                 return response()->json([
                     'message' => 'External bookings require provider integration.'

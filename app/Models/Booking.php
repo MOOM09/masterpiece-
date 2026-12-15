@@ -67,6 +67,8 @@ class Booking extends Model
         return $this->belongsTo(TourismProgram::class);
     }
 
+    public function programDeparture() { return $this->belongsTo(ProgramDeparture::class); }
+
     public function payments()
     {
         return $this->hasMany(Payment::class);

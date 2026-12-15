@@ -18,6 +18,7 @@ class ProgramActivity extends Model
   3 => 'activity_order',
   4 => 'name',
   5 => 'description',
+  6 => 'destination',
 );
 
     protected function casts(): array
