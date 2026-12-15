@@ -4,28 +4,7 @@
 <a class="siteName" href="{{ url('/') }}">
      Visit Jordan
     </a>
-<div class="languageSelector">
-<button class="languageBtn" type="button">
-      EN | English
-     </button>
-<ul class="languageMenu">
-<li>
-<button type="button">
-        English
-       </button>
-</li>
-<li>
-<button type="button">
-        العربية
-       </button>
-</li>
-<li>
-<button type="button">
-        Français
-       </button>
-</li>
-</ul>
-</div>
+<div class="languageSelector">@include('public.partials.language-switcher')</div>
 </div>
 <!-- Main Navbar -->
 <nav aria-label="Main navigation" class="mainNavbar">
@@ -188,7 +167,7 @@
 <a class="vj-auth-name" href="{{ route('dashboard') }}">Admin panel</a>
 <form action="{{ route('admin.logout') }}" class="vj-logout" method="POST">@csrf <button type="submit">Log out</button></form>
 @else
-<a class="vj-auth-name" href="{{ route('traveler.profile') }}">{{ auth()->user()->first_name }}</a>
+<a class="vj-auth-name" href="{{ route('bookings.index') }}">{{ __('My bookings') }}</a><a class="vj-auth-name" href="{{ route('traveler.profile') }}">{{ auth()->user()->first_name }}</a>
 <form action="{{ route('logout') }}" class="vj-logout" method="POST">@csrf <button type="submit">Log out</button></form>
 @endif
 @endguest

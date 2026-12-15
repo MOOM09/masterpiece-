@@ -26,9 +26,9 @@ $s=$offer['stay'];
 <label class="vj-hotel-rate">
 <input type="radio" name="rate" value="{{ $i }}" @checked((string)old('rate','0')===(string)$i) required>
 <div><h4>{{ $rate['room'] }}</h4><p>{{ $rate['board'] }} @if($rate['available']!==null) · {{ $rate['available'] }} available @endif</p>
-@if($rate['class']==='NRF')<p>Non-refundable rate</p>@endif
-@if($rate['type']==='LOCAL')<p>Free cancellation before check-in.</p>@endif
-@foreach($rate['policies'] as $policy)<p>Cancellation fee: {{ $rate['currency'] }} {{ $policy['amount']??'Not specified' }} from {{ $policy['from']??'Not specified' }}</p>@endforeach
+@if($rate['class']==='NRF')<p>Supplier rate has cancellation restrictions (test platform policy applies).</p>@endif
+@if($rate['type']==='LOCAL')<p>Full test refund at least 48 hours before check-in.</p>@endif
+@foreach($rate['policies'] as $policy)<p>Supplier cancellation fee: {{ $rate['currency'] }} {{ $policy['amount']??'Not specified' }} from {{ $policy['from']??'Not specified' }}</p>@endforeach
 @foreach($rate['offers'] as $promotion)<p>{{ $promotion['name']??'' }} {{ $promotion['amount']??'' }}</p>@endforeach
 @if($rate['type']==='RECHECK')<p>Requires price confirmation before payment.</p>@endif
 </div><strong>{{ $rate['currency'] }} {{ $rate['amount'] }}</strong>
@@ -41,7 +41,7 @@ $s=$offer['stay'];
 @for($i=0;$i<(int)$s['adults'];$i++)
 <div class="vj-hotel-guest"><label>Guest {{ $i+1 }} first name<input name="guests[{{ $i }}][name]" value="{{ old('guests.'.$i.'.name') }}" maxlength="100" required></label><label>Last name<input name="guests[{{ $i }}][surname]" value="{{ old('guests.'.$i.'.surname') }}" maxlength="100" required></label></div>
 @endfor
-<label style="display:block;margin:15px 0"><input type="checkbox" name="accept" value="1" required> I accept the selected rate and cancellation policy. Test booking only.</label>
+<label style="display:block;margin:15px 0"><input type="checkbox" name="accept" value="1" required> I accept the full test refund policy: cancel at least 48 hours before check-in.</label>
 <button type="submit" class="vj-hotel-btn">Confirm &amp; pay with Stripe (test)</button>
 @else<p>A verified traveler account is required.</p>@endif
 @else<p><a class="vj-hotel-btn" href="{{ route('login') }}">Sign in to book</a> <span class="vj-hotel-meta">Search again after signing in.</span></p>@endauth

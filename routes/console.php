@@ -102,4 +102,15 @@ Artisan::command('translations:backfill',function(){
 Artisan::command('translations:work {--limit=15}',function(){
     $this->info('Processed '.app(\App\Services\DynamicTranslation::class)->work(max(1,min(50,(int)$this->option('limit')))).' translation entries.');
 })->purpose('Process cached or new translations with backoff');
-\Illuminate\Support\Facades\Schedule::command('translations:work --limit=10')->everyFiveMinutes()->withoutOverlapping();
+\Illuminate\Support\Facades\Schedule::command('translations:work --limit=10')->everyMinute()->withoutOverlapping();
+
+
+Artisan::command('bookings:backfill-flight-dates',function(){
+    \App\Models\Booking::where('external_provider','duffel_test_simulation')->whereNull('starts_at')->chunkById(100,function($rows){
+        foreach($rows as $b){
+            [$start,$end]=\App\Support\BookingPolicy::flightDates($b->booking_details['offer']??[]);
+            if($start)$b->forceFill(['starts_at'=>$start,'ends_at'=>$end])->save();
+        }
+    });
+    $this->info('Known flight dates backfilled; uncertain timezones were not guessed.');
+});
