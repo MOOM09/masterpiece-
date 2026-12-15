@@ -158,3 +158,21 @@ Route::middleware(['auth','traveler.verified'])->group(function(){
     Route::post('/my/local-flights/{booking}/review',[\App\Http\Controllers\LocalFlightController::class,'review'])->middleware('throttle:5,1')->name('local-flights.review');
     Route::post('/my/local-flights/{booking}/abandon',[\App\Http\Controllers\LocalFlightController::class,'abandon'])->middleware('throttle:5,1')->name('local-flights.abandon');
 });
+
+
+Route::post('/language',[\App\Http\Controllers\LocalizationController::class,'language'])->name('visit.language');
+Route::middleware('auth')->group(function(){
+    Route::get('/translations',[\App\Http\Controllers\LocalizationController::class,'index'])->name('translations.index');
+    Route::put('/translations/{kind}/{id}',[\App\Http\Controllers\LocalizationController::class,'update'])->whereNumber('id')->middleware('throttle:30,1')->name('translations.update');
+});
+Route::middleware(['auth','traveler.verified'])->group(function(){
+    Route::get('/my/bookings',[\App\Http\Controllers\UnifiedBookingController::class,'index'])->name('bookings.index');
+    Route::get('/my/bookings/{booking}',[\App\Http\Controllers\UnifiedBookingController::class,'show'])->name('bookings.show');
+    Route::get('/my/bookings/{booking}/invoice',[\App\Http\Controllers\UnifiedBookingController::class,'invoice'])->name('bookings.invoice');
+    Route::post('/my/bookings/{booking}/cancel',[\App\Http\Controllers\UnifiedBookingController::class,'cancel'])->middleware('throttle:5,1')->name('bookings.cancel');
+    Route::post('/my/bookings/{booking}/flight-refresh',[\App\Http\Controllers\FlightCheckoutController::class,'refreshBooking'])->middleware('throttle:10,1')->name('bookings.flight.refresh');
+    Route::post('/my/bookings/{booking}/flight-abandon',[\App\Http\Controllers\FlightCheckoutController::class,'abandonBooking'])->middleware('throttle:5,1')->name('bookings.flight.abandon');
+    Route::get('/my/favorites',[\App\Http\Controllers\UnifiedBookingController::class,'favorites'])->name('favorites.index');
+    Route::post('/favorites/{kind}/{id}',[\App\Http\Controllers\UnifiedBookingController::class,'favorite'])->whereNumber('id')->name('favorites.toggle');
+    Route::delete('/my/favorites/{favorite}',[\App\Http\Controllers\UnifiedBookingController::class,'removeFavorite'])->name('favorites.remove');
+});

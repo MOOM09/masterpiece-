@@ -251,10 +251,10 @@ class HotelBookingController extends Controller
     public function preview(Request $request,Booking $booking,HotelbedsService $hotelbeds,StripeTestCheckout $stripe)
     {
         $b=$this->own($request,$booking);
-        abort_unless($b->status==='confirmed' && $b->starts_at?->isFuture(),409,'This booking cannot be cancelled online.');
+        abort_unless(\App\Support\BookingPolicy::canCancel($b),409,'This booking cannot be cancelled online.');
         abort_unless(($b->booking_details['provider_state']??'')==='confirmed',409,'This booking requires support.');
         $fee=$b->booking_source==='local'?'0.00':$this->cancellationFee($b,$hotelbeds->cancel($b->external_booking_reference,true),$stripe);
-        $quote=['fee'=>$fee,'currency'=>$b->currency,'token'=>bin2hex(random_bytes(24))];
+        $quote=['fee'=>'0.00','supplier_fee'=>$fee,'currency'=>$b->currency,'token'=>bin2hex(random_bytes(24))];
         $request->session()->put('hotel_cancel_'.$b->id,$quote+['expires'=>now()->addMinutes(5)->timestamp]);
         return view('public.pages.hotel-booking-result',['booking'=>$b->load('payments'),'quote'=>$quote]);
     }
@@ -266,14 +266,14 @@ class HotelBookingController extends Controller
         $request->validate(['token'=>'required|string','accept'=>'accepted']);
         $quote=$request->session()->pull('hotel_cancel_'.$b->id);
         abort_unless($quote && $quote['expires']>=time() && hash_equals($quote['token'],$request->input('token')),409,'Cancellation quote expired. Preview again.');
-        abort_unless($b->status==='confirmed' && $b->starts_at?->isFuture(),409,'This booking cannot be cancelled online.');
+        abort_unless(\App\Support\BookingPolicy::canCancel($b),409,'This booking cannot be cancelled online.');
         if ($b->booking_source==='external') {
             $fee=$this->cancellationFee($b,$hotelbeds->cancel($b->external_booking_reference,true),$stripe);
-            abort_unless((float)$fee===(float)$quote['fee'],409,'Cancellation fee changed. Preview again.');
+            abort_unless((float)$fee===(float)($quote['supplier_fee']??$quote['fee']),409,'Cancellation fee changed. Preview again.');
         } else $fee='0.00';
         $claim=DB::transaction(function () use ($b) {
             $locked=Booking::lockForUpdate()->findOrFail($b->id);
-            abort_unless($locked->status==='confirmed' && ($locked->booking_details['provider_state']??'')==='confirmed',409,'Cancellation is already being processed.');
+            abort_unless(\App\Support\BookingPolicy::canCancel($locked) && ($locked->booking_details['provider_state']??'')==='confirmed',409,'Cancellation is already being processed.');
             $d=$locked->booking_details;
             $d['provider_state']='cancelling';
             $locked->forceFill(['booking_details'=>$d])->save();
@@ -289,7 +289,8 @@ class HotelBookingController extends Controller
                 $locked=Booking::lockForUpdate()->findOrFail($claim->id);
                 $d=$locked->booking_details;
                 $d['provider_state']='cancelled';
-                $d['cancellation_fee']=$fee;
+                $d['supplier_cancellation_fee']=$fee;
+                $d['cancellation_fee']='0.00';
                 $locked->forceFill(['status'=>'cancelled','cancelled_at'=>now(),'booking_details'=>$d])->save();
             });
         } catch (\Throwable $e) {

@@ -14,6 +14,7 @@
         @else
             <h1>Payment not confirmed</h1><p>Booking status: {{ $booking->status }}. Refresh this page to check the payment again.</p>
         @endif
+        @if($booking)<p><a href="{{ route('bookings.show',$booking->id) }}">{{ __('View booking') }}</a></p>@endif
         <a href="{{ route('public.plan-getting-here') }}" style="display:inline-block;background:#9b1b30;color:white;padding:12px 22px;border-radius:5px;margin-top:20px">Back to flights</a>
     </section>
 </main>

@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
    ->withMiddleware(function (Middleware $middleware): void {
 
     $middleware->statefulApi();
+    $middleware->web(append: [\App\Http\Middleware\SetVisitLocale::class]);
     $middleware->redirectGuestsTo(fn ($request) => $request->is('admin','admin/*','dashboard') ? route('admin.login') : route('login'));
     $middleware->redirectUsersTo(fn ($request) => $request->user()?->isAdmin() ? route('dashboard') : route('home'));
 

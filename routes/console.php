@@ -85,3 +85,21 @@ Artisan::command('local-flights:reconcile',function(){
     $this->info('Local flight reconciliation finished.');
 })->purpose('Verify local flight payment sessions');
 \Illuminate\Support\Facades\Schedule::command('local-flights:reconcile')->everyFiveMinutes()->withoutOverlapping();
+
+
+Artisan::command('translations:backfill',function(){
+    foreach(\App\Support\TranslationFields::MODELS as [$class,$fields]){
+        $class::whereNull('translation_meta')->chunkById(100,function($rows){
+            foreach($rows as $row)\Illuminate\Support\Facades\DB::transaction(function()use($row){
+                $m=$row->newQuery()->lockForUpdate()->find($row->id);
+                if(!$m||$m->translation_meta!==null)return;
+                \App\Support\TranslationFields::capture($m,true);$m->saveQuietly();
+            });
+        });
+    }
+    $this->info('Existing content queued for translation.');
+})->purpose('Queue existing untranslated catalog content');
+Artisan::command('translations:work {--limit=15}',function(){
+    $this->info('Processed '.app(\App\Services\DynamicTranslation::class)->work(max(1,min(50,(int)$this->option('limit')))).' translation entries.');
+})->purpose('Process cached or new translations with backoff');
+\Illuminate\Support\Facades\Schedule::command('translations:work --limit=10')->everyFiveMinutes()->withoutOverlapping();

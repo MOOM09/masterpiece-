@@ -13,7 +13,7 @@ class PublicContent
     public static function text(mixed $value): string
     {
         if (is_array($value)) {
-            $value = $value[app()->getLocale()] ?? $value['en'] ?? '';
+            $value = $value[app()->getLocale()] ?? $value['en'] ?? $value['ar'] ?? $value['fr'] ?? '';
         }
         return is_string($value) ? $value : '';
     }

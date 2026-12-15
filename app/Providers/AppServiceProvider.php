@@ -19,6 +19,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        foreach (\App\Support\TranslationFields::MODELS as [$class,$fields]) {
+            $class::saving(fn($model)=>\App\Support\TranslationFields::capture($model));
+        }
     }
 }

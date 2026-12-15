@@ -13,7 +13,7 @@
 <section class="vj-hotel-panel"><h2>Account</h2><p>{{ $owner?->business_name??auth()->user()->name }} · {{ $owner?->approval_status??'Not registered' }}</p>
 @if(!$owner||$owner->approval_status==='rejected')<form action="{{ route('owner.apply') }}" method="POST">@csrf<label>Business name<input name="business_name" required maxlength="255" value="{{ old('business_name',$owner?->business_name) }}"></label><button class="vj-hotel-btn">Apply as owner</button></form>
 @elseif(!$approved)<p>Awaiting administrator approval.</p>@endif
-<p><a href="{{ route('visit.notifications') }}">Notifications</a></p>
+<p><a href="{{ route('visit.notifications') }}">{{ __('Notifications') }}</a> @if($approved) · <a href="{{ route('translations.index') }}">{{ __('Translations') }}</a>@endif</p>
 <form method="POST" action="{{ route('visit.notifications.preferences') }}">@csrf
 <div class="vj-hotel-fields"><label>Additional notification channel<select name="channel"><option value="none" @selected(auth()->user()->booking_notification_channel==='none')>In-app only</option><option value="email" @selected(auth()->user()->booking_notification_channel==='email')>In-app + Email</option><option value="sms" @selected(auth()->user()->booking_notification_channel==='sms')>In-app + SMS</option></select></label><button class="vj-hotel-btn">Save preference</button></div>
 <p>Only the selected external channel is used. SMS is subject to provider availability and charges.</p></form></section>

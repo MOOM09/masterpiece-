@@ -98,8 +98,16 @@ class ProgramManagerController extends Controller
                 'duration_days'=>$d['duration_days'],'price_per_person'=>$d['price_per_person'],'capacity'=>$d['capacity'],
                 'images'=>filled($d['image']??null)?[$d['image']]:($p->images??[]),'destinations'=>$d['destinations'],
                 'inclusions'=>$d['inclusions']??[],'is_active'=>$d['is_active'],'approval_status'=>'approved'])->save();
-            $p->activities()->delete();
-            $p->activities()->createMany($rows);
+            $keep=[];
+            foreach($rows as $row){
+                $a=$p->activities()->where('day_number',$row['day_number'])->where('activity_order',$row['activity_order'])->first();
+                if($a){
+                    foreach(['name','description'] as $field)$row[$field]=array_replace($a->$field??[],$row[$field]);
+                    $a->update($row);
+                }else $a=$p->activities()->create($row);
+                $keep[]=$a->id;
+            }
+            $p->activities()->whereNotIn('id',$keep)->delete();
         });
         return back()->with('status','Program saved.');
     }

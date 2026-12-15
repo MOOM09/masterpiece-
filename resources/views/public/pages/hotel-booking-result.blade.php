@@ -24,12 +24,12 @@ $p=$booking->payments->first();
 <form method="POST" action="{{ route('hotels.resume',$booking->id) }}" style="margin-top:10px">@csrf<button class="vj-hotel-btn">Resume test checkout</button></form>
 @if($p)<form method="POST" action="{{ route('hotels.abandon',$booking->id) }}" style="margin-top:10px">@csrf<button class="vj-hotel-link" type="submit">Abandon unpaid checkout</button></form>@endif
 @endif
-@if($booking->status==='confirmed' && ($d['provider_state']??'')==='confirmed' && $booking->starts_at?->isFuture())
+@if($booking->status==='confirmed' && ($d['provider_state']??'')==='confirmed' && \App\Support\BookingPolicy::canCancel($booking))
 @if($quote)
-<p class="vj-hotel-alert">Cancellation fee: {{ $quote['currency'] }} {{ $quote['fee'] }}. Final provider fee may vary; any eligible test refund is processed after confirmed cancellation.</p>
-<form method="POST" action="{{ route('hotels.cancel',$booking->id) }}">@csrf<input type="hidden" name="token" value="{{ $quote['token'] }}"><label><input type="checkbox" name="accept" value="1" required> Accept cancellation fee</label><p><button class="vj-hotel-btn">Confirm test cancellation</button></p></form>
+<p class="vj-hotel-alert">Full test refund after confirmed supplier cancellation. Any supplier cancellation fee is recorded separately.</p>
+<form method="POST" action="{{ route('hotels.cancel',$booking->id) }}">@csrf<input type="hidden" name="token" value="{{ $quote['token'] }}"><label><input type="checkbox" name="accept" value="1" required> Accept cancellation and full refund</label><p><button class="vj-hotel-btn">Confirm test cancellation</button></p></form>
 @else
-<form method="POST" action="{{ route('hotels.cancel.preview',$booking->id) }}">@csrf<button class="vj-hotel-btn">Preview cancellation fee</button></form>
+<form method="POST" action="{{ route('hotels.cancel.preview',$booking->id) }}">@csrf<button class="vj-hotel-btn">Preview cancellation and refund</button></form>
 @endif
 @endif
 @if($booking->status==='cancelled')

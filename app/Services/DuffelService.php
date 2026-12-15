@@ -119,6 +119,8 @@ class DuffelService
                 'segments' => collect($slice['segments'] ?? [])->map(fn ($segment) => [
                     'origin' => data_get($segment, 'origin.iata_code'),
                     'destination' => data_get($segment, 'destination.iata_code'),
+                    'origin_timezone' => data_get($segment,'origin.time_zone'),
+                    'destination_timezone' => data_get($segment,'destination.time_zone'),
                     'departing_at' => $segment['departing_at'] ?? null,
                     'arriving_at' => $segment['arriving_at'] ?? null,
                     'carrier' => data_get($segment, 'marketing_carrier.name'),
