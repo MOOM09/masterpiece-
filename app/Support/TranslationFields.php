@@ -40,7 +40,7 @@ class TranslationFields
     public static function capture(Model $m,bool $backfill=false): void {
         $meta=self::metadata($m);
         foreach(self::fields($m) as $f){
-            if(!$backfill&&!$m->isDirty($f))continue;
+            if(!$backfill&&!$m->isDirty($f)&&isset($meta[$f]))continue;
             if($backfill&&isset($meta[$f]))continue;
             $value=$m->getAttribute($f);
             $scalar=$m instanceof Review;
@@ -48,7 +48,7 @@ class TranslationFields
             if(!$new){unset($meta[$f]);continue;}
             $old=$scalar?['en'=>$m->getOriginal($f)]:self::clean($m->getOriginal($f));
             $changed=array_filter($new,fn($v,$k)=>!$m->exists||($old[$k]??null)!==$v,ARRAY_FILTER_USE_BOTH);
-            if(!$backfill&&!$changed)continue;
+            if(!$backfill&&!$changed&&isset($meta[$f]))continue;
             $prev=$meta[$f]??[];
             // The existing owner forms use the en slot as source input, regardless of actual language.
             $source=$changed['en']??($changed?reset($changed):($new['en']??reset($new)));
@@ -56,12 +56,13 @@ class TranslationFields
             $manual=$prev['manual']??[];
             if(!$scalar){
                 foreach($new as $loc=>$text){
-                    if($loc!==$sourceSlot && (!$m->exists||$backfill||isset($changed[$loc])))$manual[$loc]=$text;
+                    if($loc!==$sourceSlot && (!$m->exists||$backfill||!isset($meta[$f])||isset($changed[$loc])))$manual[$loc]=$text;
                 }
                 // Existing explicitly translated records are preserved as manual entries.
-                if(!isset($meta[$f])&&$backfill&&count($new)===3){$manual=$new;}
+                if(!isset($meta[$f])&&count($new)===3&&($backfill||!$m->exists)){$manual=$new;}
             }
-            if(!$scalar && isset($manual[$sourceSlot]) && isset($changed[$sourceSlot]))unset($manual[$sourceSlot]);
+            if(!$scalar && isset($prev['manual'][$sourceSlot]) && isset($changed[$sourceSlot]))unset($manual[$sourceSlot]);
+            if(!$scalar&&!isset($meta[$f])&&count($new)===3&&(!$changed||$backfill))$manual=$new;
             $hash=self::hash($source);
             $translations=$manual;
             if($hash===($prev['hash']??null))$translations=array_replace($prev['translations']??[],$manual);

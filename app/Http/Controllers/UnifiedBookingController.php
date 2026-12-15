@@ -54,4 +54,15 @@ class UnifiedBookingController extends Controller
     public function removeFavorite(Request $r,Favorite $favorite){
         abort_unless($favorite->user_id==$r->user()->id,404);$favorite->delete();return back();
     }
+    public function review(Request $r,Booking $booking){
+        $this->own($r,$booking);
+        $d=$r->validate(['rating'=>'required|integer|min:1|max:5','comment'=>'nullable|string|max:2000']);
+        \Illuminate\Support\Facades\DB::transaction(function()use($booking,$d){
+            $b=Booking::lockForUpdate()->findOrFail($booking->id);
+            abort_unless($b->status==='completed'&&BookingInvoice::eligible($b)&&!$b->review()->exists(),409);
+            \App\Models\Review::create($d+['booking_id'=>$b->id,'is_active'=>true]);
+        });
+        return back()->with('status',__('Review submitted.'));
+    }
+
 }

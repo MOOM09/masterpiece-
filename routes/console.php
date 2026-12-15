@@ -89,10 +89,10 @@ Artisan::command('local-flights:reconcile',function(){
 
 Artisan::command('translations:backfill',function(){
     foreach(\App\Support\TranslationFields::MODELS as [$class,$fields]){
-        $class::whereNull('translation_meta')->chunkById(100,function($rows){
+        $class::query()->chunkById(100,function($rows){
             foreach($rows as $row)\Illuminate\Support\Facades\DB::transaction(function()use($row){
                 $m=$row->newQuery()->lockForUpdate()->find($row->id);
-                if(!$m||$m->translation_meta!==null)return;
+                if(!$m)return;
                 \App\Support\TranslationFields::capture($m,true);$m->saveQuietly();
             });
         });
@@ -114,3 +114,19 @@ Artisan::command('bookings:backfill-flight-dates',function(){
     });
     $this->info('Known flight dates backfilled; uncertain timezones were not guessed.');
 });
+
+
+Artisan::command('bookings:complete-ended',function(){
+    \App\Models\Booking::whereIn('booking_type',['hotel','flight'])->where('status','confirmed')
+        ->where('booking_details->test_mode',true)->whereNull('booking_details->refund_state')
+        ->whereHas('payments',fn($q)=>$q->where('status','paid'))->whereNotNull('ends_at')
+        ->where('ends_at','<=',now())->chunkById(100,function($rows){
+            foreach($rows as $row)\Illuminate\Support\Facades\DB::transaction(function()use($row){
+                $b=\App\Models\Booking::lockForUpdate()->find($row->id);
+                if(!$b||$b->status!=='confirmed'||!empty($b->booking_details['refund_state'])||!$b->payments()->where('status','paid')->exists())return;
+                if($b->booking_type==='hotel'&&($b->booking_details['provider_state']??'')!=='confirmed')return;
+                if($b->ends_at?->lte(now()))$b->forceFill(['status'=>'completed'])->save();
+            });
+        });
+})->purpose('Complete ended confirmed test bookings');
+\Illuminate\Support\Facades\Schedule::command('bookings:complete-ended')->everyTenMinutes()->withoutOverlapping();
