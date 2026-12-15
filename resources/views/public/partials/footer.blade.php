@@ -11,7 +11,7 @@
        </strong>
 </a>
 <p class="footerDescription">
-       Discover the beauty, history and culture of Jordan.
+       {{ __('Discover the beauty, history and culture of Jordan.') }}
       </p>
 </div>
 <div aria-label="Social media" class="footerSocial">
@@ -30,44 +30,44 @@
 <nav aria-label="Footer navigation" class="footerNavigation">
 <div class="footerColumn">
 <h3>
-       Explore
+       {{ __('Explore') }}
       </h3>
 <a href="/about/governorates">
-       Governorates
+       {{ __('Governorates') }}
       </a>
 <a href="/things-to-do">
-       Things to Do
+       {{ __('Things to Do') }}
       </a>
 <a href="/events">
-       Events
+       {{ __('Events') }}
       </a>
 </div>
 <div class="footerColumn">
 <h3>
-       Plan Your Trip
+       {{ __('Plan Your Trip') }}
       </h3>
 <a href="/plan/hotels">
-       Hotels
+       {{ __('Hotels') }}
       </a>
 <a href="/plan/tour-guides">
-       Tour Guides
+       {{ __('Tour Guides') }}
       </a>
 <a href="/plan/getting-around">
-       Getting Around
+       {{ __('Getting Around') }}
       </a>
 </div>
 <div class="footerColumn">
 <h3>
-       Information
+       {{ __('Information') }}
       </h3>
 <a href="/about">
-       About Jordan
+       {{ __('About Jordan') }}
       </a>
 <span class="footerPending">
-       Contact Us
+       {{ __('Contact Us') }}
       </span>
 <span class="footerPending">
-       Privacy Policy
+       {{ __('Privacy Policy') }}
       </span>
 </div>
 </nav>

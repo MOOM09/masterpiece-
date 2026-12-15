@@ -22,36 +22,36 @@
 <li class="aboutDropdown">
 <details class="aboutDetails" id="aboutMenu" name="visitJordanMenus">
 <summary class="aboutDropdownBtn">
-        About
+        {{ __('About') }}
        </summary>
 <div class="aboutMegaMenu">
 <div class="aboutMegaInner">
 <div class="aboutMegaLinks">
 <a href="/about">
-           About Jordan
+           {{ __('About Jordan') }}
           </a>
 <a href="/about/geography">
-           Our Geography
+           {{ __('Our Geography') }}
           </a>
 <a href="/about/history">
-           Our History
+           {{ __('Our History') }}
           </a>
 <a href="/about/governorates">
-           Governorates
+           {{ __('Governorates') }}
           </a>
 <a href="/about/traditions">
-           Our Traditions
+           {{ __('Our Traditions') }}
           </a>
 <a href="/about/cuisine">
-           Our Cuisine
+           {{ __('Our Cuisine') }}
           </a>
 </div>
 <div class="aboutMegaFeature">
 <h2>
-           About
+           {{ __('About') }}
           </h2>
 <p>
-           Explore Jordan and discover more.
+           {{ __('Explore Jordan and discover more.') }}
           </p>
 <div aria-label="Photo placeholder" class="aboutMegaPhoto" role="img">
 </div>
@@ -63,36 +63,36 @@
 <li class="aboutDropdown">
 <details class="aboutDetails" id="planMenu" name="visitJordanMenus">
 <summary class="aboutDropdownBtn">
-        Plan Your Trip
+        {{ __('Plan Your Trip') }}
        </summary>
 <div class="aboutMegaMenu">
 <div class="aboutMegaInner">
 <div class="aboutMegaLinks">
 <a href="/plan/getting-here">
-           Getting Here
+           {{ __('Getting Here') }}
           </a>
 <a href="/plan/getting-around">
-           Getting Around
+           {{ __('Getting Around') }}
           </a>
 <a href="/plan/hotels">
-           Hotels
+           {{ __('Hotels') }}
           </a>
 <a href="/plan/tour-guides">
-           Tour Guides
+           {{ __('Tour Guides') }}
           </a>
 <a href="/plan/tourism-companies">
-           Tourism Companies
+           {{ __('Tourism Companies') }}
           </a>
 <a href="/plan/tourism-programs">
-           Tourism Programs
+           {{ __('Tourism Programs') }}
           </a>
 </div>
 <div class="aboutMegaFeature">
 <h2>
-           Plan Your Trip
+           {{ __('Plan Your Trip') }}
           </h2>
 <p>
-           Explore Jordan and discover more.
+           {{ __('Explore Jordan and discover more.') }}
           </p>
 <div aria-label="Photo placeholder" class="aboutMegaPhoto" role="img">
 </div>
@@ -104,39 +104,39 @@
 <li class="aboutDropdown">
 <details class="aboutDetails" id="thingsMenu" name="visitJordanMenus">
 <summary class="aboutDropdownBtn">
-        Things To Do
+        {{ __('Things To Do') }}
        </summary>
 <div class="aboutMegaMenu">
 <div class="aboutMegaInner">
 <div class="aboutMegaLinks">
 <a href="/things-to-do/art-culture">
-           Art &amp; Culture
+           {{ __('Art & Culture') }}
           </a>
 <a href="/things-to-do/beaches">
-           Beaches
+           {{ __('Beaches') }}
           </a>
 <a href="/things-to-do/family">
-           Family
+           {{ __('Family') }}
           </a>
 <a href="/things-to-do/restaurants">
-           Restaurants
+           {{ __('Restaurants') }}
           </a>
 <a href="/things-to-do/historical-sites">
-           Historical Sites
+           {{ __('Historical Sites') }}
           </a>
 <a href="/things-to-do/shopping">
-           Shopping
+           {{ __('Shopping') }}
           </a>
 <a href="/things-to-do/sports">
-           Sports
+           {{ __('Sports') }}
           </a>
 </div>
 <div class="aboutMegaFeature">
 <h2>
-           Things To Do
+           {{ __('Things To Do') }}
           </h2>
 <p>
-           Explore Jordan and discover more.
+           {{ __('Explore Jordan and discover more.') }}
           </p>
 <div aria-label="Photo placeholder" class="aboutMegaPhoto" role="img">
 </div>
@@ -147,12 +147,12 @@
 </li>
 <li class="aboutDropdown">
 <a class="navLink" href="/events">
-    Jordan Events
+    {{ __('Jordan Events') }}
 </a>
 </li>
 <li>
 <a href="/currency-converter">
-       Currency Converter
+       {{ __('Currency Converter') }}
       </a>
 </li>
 </ul>
@@ -161,14 +161,14 @@
 <!-- Profile Dropdown -->
 <div class="vj-auth-actions">
 @guest
-<a class="vj-signin" href="{{ route('login') }}">Log in</a><a class="vj-signup" href="{{ route('register') }}">Sign up</a>
+<a class="vj-signin" href="{{ route('login') }}">{{ __('Log in') }}</a><a class="vj-signup" href="{{ route('register') }}">{{ __('Sign up') }}</a>
 @else
 @if(auth()->user()->isAdmin())
-<a class="vj-auth-name" href="{{ route('dashboard') }}">Admin panel</a>
-<form action="{{ route('admin.logout') }}" class="vj-logout" method="POST">@csrf <button type="submit">Log out</button></form>
+<a class="vj-auth-name" href="{{ route('dashboard') }}">{{ __('Admin panel') }}</a>
+<form action="{{ route('admin.logout') }}" class="vj-logout" method="POST">@csrf <button type="submit">{{ __('Log out') }}</button></form>
 @else
 <a class="vj-auth-name" href="{{ route('bookings.index') }}">{{ __('My bookings') }}</a><a class="vj-auth-name" href="{{ route('traveler.profile') }}">{{ auth()->user()->first_name }}</a>
-<form action="{{ route('logout') }}" class="vj-logout" method="POST">@csrf <button type="submit">Log out</button></form>
+<form action="{{ route('logout') }}" class="vj-logout" method="POST">@csrf <button type="submit">{{ __('Log out') }}</button></form>
 @endif
 @endguest
 </div>

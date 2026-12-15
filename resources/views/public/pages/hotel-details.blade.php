@@ -11,10 +11,10 @@ $s=$offer['stay'];
 <main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>{{ $h['source']==='external'?'HOTELBEDS · TEST':'LOCAL PARTNER' }}</span><h1>{{ $h['name'] }}</h1><p>{{ $h['location'] }} · {{ $h['category'] }}</p></div></section><div class="vj-hotel-wrap">
 <p style="margin-top:20px"><a class="vj-hotel-link" href="{{ route('public.catalog.hotels',array_intersect_key($s,array_flip(['city','check_in','check_out','adults']))) }}">← Back to hotels</a></p>
 @if(count($h['images'])>0)<div class="vj-hotel-gallery">@foreach(array_slice($h['images'],0,5) as $image)<img src="{{ $image }}" alt="{{ $h['name'] }}" loading="lazy" referrerpolicy="no-referrer">@endforeach</div>@endif
-<section class="vj-hotel-panel"><h2>About the hotel</h2><p>{{ $h['description'] ?: 'Hotel description is not available.' }}</p><p>{{ $h['address'] }}</p>
+<section class="vj-hotel-panel"><h2>{{ __('About the hotel') }}</h2><p>{{ $h['description'] ?: 'Hotel description is not available.' }}</p><p>{{ $h['address'] }}</p>
 @if($h['latitude']!==null && $h['longitude']!==null)<p><a class="vj-hotel-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query={{ urlencode($h['latitude'].','.$h['longitude']) }}">View location on map ↗</a></p>@endif
-@if(!empty($h['facilities']))<h3>Facilities</h3><p>{{ implode(' · ',$h['facilities']) }}</p>@endif</section>
-<section class="vj-hotel-panel"><h2>Rooms and rates</h2>
+@if(!empty($h['facilities']))<h3>{{ __('Facilities') }}</h3><p>{{ implode(' · ',$h['facilities']) }}</p>@endif</section>
+<section class="vj-hotel-panel"><h2>{{ __('Rooms and rates') }}</h2>
 @if($offer['searched'])<p>{{ $s['check_in'] }} → {{ $s['check_out'] }} · {{ $offer['nights'] }} nights · {{ $s['adults'] }} adults · 1 room</p>@endif
 @if($errors->any())<div class="vj-hotel-alert">{{ $errors->first() }}</div>@endif
 @if(!$h['rates'])<p>No rooms available for this search. Please choose dates again.</p>
@@ -37,14 +37,14 @@ $s=$offer['stay'];
 </div>
 @auth
 @if(auth()->user()->is_active && !auth()->user()->isAdmin() && auth()->user()->isFullyVerified())
-<h3 style="margin-top:25px">Guest information</h3><p class="vj-hotel-meta">Use fictional guest names for the educational test booking.</p>
+<h3 style="margin-top:25px">{{ __('Guest information') }}</h3><p class="vj-hotel-meta">Use fictional guest names for the educational test booking.</p>
 @for($i=0;$i<(int)$s['adults'];$i++)
-<div class="vj-hotel-guest"><label>Guest {{ $i+1 }} first name<input name="guests[{{ $i }}][name]" value="{{ old('guests.'.$i.'.name') }}" maxlength="100" required></label><label>Last name<input name="guests[{{ $i }}][surname]" value="{{ old('guests.'.$i.'.surname') }}" maxlength="100" required></label></div>
+<div class="vj-hotel-guest"><label>Guest {{ $i+1 }} first name<input name="guests[{{ $i }}][name]" value="{{ old('guests.'.$i.'.name') }}" maxlength="100" required></label><label>{{ __('Last name') }}<input name="guests[{{ $i }}][surname]" value="{{ old('guests.'.$i.'.surname') }}" maxlength="100" required></label></div>
 @endfor
 <label style="display:block;margin:15px 0"><input type="checkbox" name="accept" value="1" required> I accept the full test refund policy: cancel at least 48 hours before check-in.</label>
 <button type="submit" class="vj-hotel-btn">Confirm &amp; pay with Stripe (test)</button>
 @else<p>A verified traveler account is required.</p>@endif
-@else<p><a class="vj-hotel-btn" href="{{ route('login') }}">Sign in to book</a> <span class="vj-hotel-meta">Search again after signing in.</span></p>@endauth
+@else<p><a class="vj-hotel-btn" href="{{ route('login') }}">{{ __('Sign in to book') }}</a> <span class="vj-hotel-meta">Search again after signing in.</span></p>@endauth
 </form>
 @endif
 </section></div></main>

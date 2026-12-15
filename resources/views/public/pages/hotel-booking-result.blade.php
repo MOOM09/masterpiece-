@@ -22,7 +22,7 @@ $p=$booking->payments->first();
 @if($booking->status==='pending' && !in_array($d['provider_state']??'',['submitting','review_required'],true))
 <form method="POST" action="{{ route('hotels.refresh',$booking->id) }}">@csrf<button class="vj-hotel-btn">Refresh payment status</button></form>
 <form method="POST" action="{{ route('hotels.resume',$booking->id) }}" style="margin-top:10px">@csrf<button class="vj-hotel-btn">Resume test checkout</button></form>
-@if($p)<form method="POST" action="{{ route('hotels.abandon',$booking->id) }}" style="margin-top:10px">@csrf<button class="vj-hotel-link" type="submit">Abandon unpaid checkout</button></form>@endif
+@if($p)<form method="POST" action="{{ route('hotels.abandon',$booking->id) }}" style="margin-top:10px">@csrf<button class="vj-hotel-link" type="submit">{{ __('Abandon unpaid checkout') }}</button></form>@endif
 @endif
 @if($booking->status==='confirmed' && ($d['provider_state']??'')==='confirmed' && \App\Support\BookingPolicy::canCancel($booking))
 @if($quote)
@@ -36,6 +36,6 @@ $p=$booking->payments->first();
 <p>Cancellation fee: {{ $booking->currency }} {{ $d['cancellation_fee']??'Not verified' }}</p><p>Refunded: {{ $booking->currency }} {{ $p?->refunded_amount??'0' }}</p>
 @if(($d['refund_state']??'')!=='done')<p class="vj-hotel-alert">Refund has not been verified. Contact support before attempting another refund.</p>@endif
 @endif
-<p style="margin-top:25px"><a class="vj-hotel-link" href="{{ route('hotels.mine') }}">My bookings</a> · <a class="vj-hotel-link" href="{{ route('public.catalog.hotels') }}">Back to hotels</a></p>
+<p style="margin-top:25px"><a class="vj-hotel-link" href="{{ route('hotels.mine') }}">{{ __('My bookings') }}</a> · <a class="vj-hotel-link" href="{{ route('public.catalog.hotels') }}">Back to hotels</a></p>
 </section></div></main>
 @endsection

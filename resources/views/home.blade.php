@@ -10,11 +10,10 @@
 <img alt="Underwater tank in Aqaba" class="heroImage" src="{{ asset('images/aqba.webp') }}"/>
 <div class="heroContent">
 <h1>
-        Discover the Wonders of Aqaba
+        {{ __('Discover the Wonders of Aqaba') }}
        </h1>
 <p>
-        Dive into the crystal-clear waters of the Red Sea
-            and explore a world beneath the surface.
+        {{ __('Dive into the crystal-clear waters of the Red Sea and explore a world beneath the surface.') }}
        </p>
 </div>
 </article>
@@ -23,14 +22,13 @@
 <img alt="Downtown Amman" class="heroImage" src="{{ asset('images/downtown.webp') }}"/>
 <div class="heroContent">
 <h2>
-        Feel the Heartbeat of Amman
+        {{ __('Feel the Heartbeat of Amman') }}
        </h2>
 <p>
-        Wander through vibrant streets, discover local treasures,
-            and experience the soul of Jordan's capital.
+        {{ __('Wander through vibrant streets, discover local treasures, and experience the soul of Jordan\'s capital.') }}
        </p>
 <a class="heroBtn" href="/about/governorates#city-amman">
-        Explore Amman
+        {{ __('Explore Amman') }}
        </a>
 </div>
 </article>
@@ -39,14 +37,13 @@
 <img alt="The Dead Sea in Jordan" class="heroImage" src="{{ asset('images/dead.webp') }}"/>
 <div class="heroContent">
 <h2>
-        Float Beyond the Ordinary
+        {{ __('Float Beyond the Ordinary') }}
        </h2>
 <p>
-        Experience the magic of the Dead Sea,
-            where breathtaking landscapes meet peaceful waters.
+        {{ __('Experience the magic of the Dead Sea, where breathtaking landscapes meet peaceful waters.') }}
        </p>
 <a class="heroBtn" href="/about/governorates#city-balqa">
-        Discover the Dead Sea
+        {{ __('Discover the Dead Sea') }}
        </a>
 </div>
 </article>
@@ -55,14 +52,13 @@
 <img alt="The Treasury in Petra" class="heroImage" src="{{ asset('images/petra.webp') }}"/>
 <div class="heroContent">
 <h2>
-        Step Into the Wonders of Petra
+        {{ __('Step Into the Wonders of Petra') }}
        </h2>
 <p>
-        Journey through ancient sandstone canyons
-            and discover Jordan's legendary rose-red city.
+        {{ __('Journey through ancient sandstone canyons and discover Jordan\'s legendary rose-red city.') }}
        </p>
 <a class="heroBtn" href="/about/governorates#city-maan">
-        Explore Petra
+        {{ __('Explore Petra') }}
        </a>
 </div>
 </article>
@@ -80,7 +76,7 @@
 <!-- ================= TRENDING NOW / GLASSY CAROUSEL ================= -->
 <section class="trendingSection" id="trendingNow" aria-labelledby="trendingTitle">
 @php($content = \App\Support\PublicContent::class)
-<div class="trendingHeader"><div class="trendingHeading"><span class="sectionEyebrow">DISCOVER WHAT'S HAPPENING</span><h2 id="trendingTitle">Trending Now <span>in Jordan</span></h2><p>Discover featured and upcoming events.</p></div></div>
+<div class="trendingHeader"><div class="trendingHeading"><span class="sectionEyebrow">DISCOVER WHAT'S HAPPENING</span><h2 id="trendingTitle">Trending Now <span>in Jordan</span></h2><p>{{ __('Discover featured and upcoming events.') }}</p></div></div>
 @if($trending->isNotEmpty())
 <div class="glassCarousel" id="trendingCarousel" tabindex="0" aria-label="Trending events">
 <div class="glassCarouselStage" id="trendingSlider">
@@ -96,7 +92,7 @@
 </section>
 <!-- ================= EXPLORE EVENTS ================= -->
 <section class="eventsSection" id="jordanEvents">
-<div class="eventsHeading"><span class="sectionEyebrow">WHAT'S ON IN JORDAN</span><h2>Explore Events <span>in Jordan</span></h2><p>Discover exciting experiences across Jordan.</p></div>
+<div class="eventsHeading"><span class="sectionEyebrow">WHAT'S ON IN JORDAN</span><h2>Explore Events <span>in Jordan</span></h2><p>{{ __('Discover exciting experiences across Jordan.') }}</p></div>
 @if($events->isEmpty())<div class="vj-catalog vj-empty">No upcoming events listed yet.</div>@else
 <div class="eventsGrid">@foreach($events as $event) <a class="eventCard" href="{{ route('public.events-details',['id'=>$event->id]) }}">
 <div class="eventImage"><img alt="{{ $content::text($event->name) }}" loading="lazy" decoding="async" src="{{ $content::image($event->images) }}">
@@ -120,7 +116,7 @@
 </svg>
 </div>
 <h3>
-       Getting Here
+       {{ __('Getting Here') }}
       </h3>
 <p>
        Planning your trip to Jordan?
@@ -168,7 +164,7 @@
 </svg>
 </div>
 <h3>
-       Getting Around
+       {{ __('Getting Around') }}
       </h3>
 <p>
        Explore Jordan with ease using
