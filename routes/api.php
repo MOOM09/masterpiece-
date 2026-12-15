@@ -42,3 +42,5 @@ Route::post('/stripe/flight-webhook', [\App\Http\Controllers\FlightCheckoutContr
 Route::post('/stripe/hotel-webhook',[\App\Http\Controllers\HotelBookingController::class,'webhook']);
 
 Route::post('/stripe/program-webhook',[\App\Http\Controllers\ProgramBookingController::class,'webhook']);
+
+Route::post('/stripe/guide-webhook',[\App\Http\Controllers\GuideBookingController::class,'webhook']);

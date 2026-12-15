@@ -28,3 +28,35 @@ Artisan::command('programs:reconcile', function () {
 })->purpose('Verify outstanding program payments and complete ended programs');
 
 \Illuminate\Support\Facades\Schedule::command('programs:reconcile')->everyTenMinutes()->withoutOverlapping();
+
+
+Artisan::command('guides:reconcile',function(){
+    $stripe=app(\App\Services\StripeTestCheckout::class);
+    $ctl=app(\App\Http\Controllers\GuideBookingController::class);
+    // Release only requests that never started Checkout. Unknown payment outcomes are not released blindly.
+    \App\Models\Booking::where('booking_type','tour_guide')->where('status','pending')
+        ->where('guide_request_status','requested')->where('starts_at','<=',now()->addHours(2))
+        ->update(['status'=>'failed','guide_request_status'=>'expired']);
+    \App\Models\Booking::where('booking_type','tour_guide')->where('status','pending')
+        ->where('guide_request_status','approved')->where('guide_payment_deadline','<=',now())
+        ->whereNull('guide_checkout_started_at')->whereDoesntHave('payments')
+        ->update(['status'=>'failed','guide_request_status'=>'expired']);
+    \App\Models\Booking::where('booking_type','tour_guide')->where('status','pending')
+        ->where('guide_request_status','approved')->with('payments')
+        ->chunkById(50,function($rows)use($stripe,$ctl){
+            foreach($rows as $b){
+                $p=$b->payments->firstWhere('provider','stripe');
+                if(!$p)continue;
+                try{
+                    $s=$stripe->retrieve($p->provider_payment_id);
+                    if($b->guide_payment_deadline?->isPast()&&($s['status']??'')==='open')$s=$stripe->expire($p->provider_payment_id);
+                    $ctl->reconcile($b->id,$s,$stripe);
+                }catch(\Throwable $e){$this->warn('Guide payment needs review #'.$b->id);}
+            }
+        });
+    \App\Models\Booking::where('booking_type','tour_guide')->where('guide_request_status','approved')
+        ->where('status','confirmed')->where('ends_at','<=',now())
+        ->whereNull('booking_details->refund_state')->update(['status'=>'completed']);
+    $this->info('Guide reconciliation finished.');
+})->purpose('Reconcile guide requests and payments');
+\Illuminate\Support\Facades\Schedule::command('guides:reconcile')->everyTenMinutes()->withoutOverlapping();

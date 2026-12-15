@@ -58,6 +58,18 @@ class TourGuideController extends BaseCrudController
 );
 
 
+    public function update(Request $request,$id)
+    {
+        abort_if(TourGuide::findOrFail($id)->hourly_price!==null,409,'Use the guide verification dashboard.');
+        return parent::update($request,$id);
+    }
+
+    public function destroy($id)
+    {
+        abort_if(TourGuide::findOrFail($id)->hourly_price!==null,409,'Use the guide verification dashboard.');
+        return parent::destroy($id);
+    }
+
     public function approval(Request $request, $id)
     {
         $data = $request->validate([
@@ -65,6 +77,8 @@ class TourGuideController extends BaseCrudController
         ]);
 
         $record = ($this->model)::findOrFail($id);
+
+        abort_if($record->hourly_price!==null,409,'Use the guide verification dashboard to review the licence.');
 
         if ($data['approval_status'] === 'approved') {
             $owner = $record instanceof \App\Models\TourismProgram

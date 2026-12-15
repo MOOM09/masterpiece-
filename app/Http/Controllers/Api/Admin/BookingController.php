@@ -40,6 +40,10 @@ class BookingController extends ReadOnlyController
                 return response()->json(['message'=>'Use the program payment and refund workflow.'],409);
             }
 
+            if ($booking->booking_type === 'tour_guide' && $booking->guide_request_status !== null && ($data['status'] !== 'completed' || !empty($booking->booking_details['refund_state']))) {
+                return response()->json(['message'=>'Use the guide request and refund workflow.'],409);
+            }
+
             if ($booking->booking_source === 'external') {
                 return response()->json([
                     'message' => 'External bookings require provider integration.'

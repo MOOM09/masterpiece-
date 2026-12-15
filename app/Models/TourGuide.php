@@ -28,10 +28,18 @@ class TourGuide extends Model
   13 => 'is_active',
 );
 
+    protected $hidden = ['license_path','license_number','email','phone'];
+
     protected function casts(): array
     {
         return array (
   'bio' => 'array',
+  'governorate_ids' => 'array',
+  'specialties' => 'array',
+  'hourly_price' => 'decimal:3',
+  'daily_price' => 'decimal:3',
+  'max_guests' => 'integer',
+  'license_reviewed_at' => 'datetime',
   'qualification' => 'array',
   'years_of_experience' => 'integer',
   'languages' => 'array',

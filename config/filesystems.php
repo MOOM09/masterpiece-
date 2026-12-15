@@ -38,6 +38,13 @@ return [
             'report' => false,
         ],
 
+        'guide_licenses' => [
+            'driver' => 'local',
+            'root' => storage_path('app/guide-licenses'),
+            'visibility' => 'private',
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

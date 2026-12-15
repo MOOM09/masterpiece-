@@ -33,6 +33,8 @@ class Booking extends Model
     {
         return array (
   'starts_at' => 'datetime',
+  'guide_payment_deadline' => 'datetime',
+  'guide_checkout_started_at' => 'datetime',
   'ends_at' => 'datetime',
   'party_size' => 'integer',
   'total_amount' => 'decimal:3',

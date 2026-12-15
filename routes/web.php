@@ -23,8 +23,8 @@ Route::get('/about/traditions', [PublicContentController::class,'traditions'])->
 Route::get('/about/cuisine', [PublicContentController::class,'cuisine'])->name('public.about-cuisine');
 Route::get('/plan/getting-here', [PublicContentController::class,'gettingHere'])->name('public.plan-getting-here');
 Route::get('/plan/getting-around', [PublicContentController::class,'gettingAround'])->name('public.plan-getting-around');
-Route::get('/plan/tour-guides', [PublicContentController::class,'guides'])->name('public.plan-tour-guides');
-Route::get('/plan/tour-guides/details', [PublicContentController::class,'guide'])->name('public.plan-tour-guides-details');
+Route::get('/plan/tour-guides', [\App\Http\Controllers\GuideController::class,'index'])->name('public.plan-tour-guides');
+Route::get('/plan/tour-guides/details', [\App\Http\Controllers\GuideController::class,'show'])->name('public.plan-tour-guides-details');
 Route::get('/events', [PublicContentController::class,'events'])->name('public.events');
 Route::get('/events/details', [PublicContentController::class,'event'])->name('public.events-details');
 
@@ -108,4 +108,27 @@ Route::middleware('auth')->prefix('manage/programs')->group(function(){
     Route::put('/{program}',[\App\Http\Controllers\ProgramManagerController::class,'save'])->name('programs.update');
     Route::post('/{program}/departures',[\App\Http\Controllers\ProgramManagerController::class,'departure'])->name('programs.departure');
     Route::put('/{program}/departures/{departure}',[\App\Http\Controllers\ProgramManagerController::class,'updateDeparture'])->name('programs.departure.update');
+});
+
+Route::middleware(['auth','traveler.verified'])->group(function(){
+    Route::get('/guide/dashboard',[\App\Http\Controllers\GuideController::class,'dashboard'])->name('guides.dashboard');
+    Route::post('/guide/apply',[\App\Http\Controllers\GuideController::class,'apply'])->middleware('throttle:5,1')->name('guides.apply');
+    Route::post('/guides/{guide}/request',[\App\Http\Controllers\GuideBookingController::class,'requestBooking'])->middleware('throttle:5,1')->name('guides.request');
+    Route::get('/my/guides',[\App\Http\Controllers\GuideBookingController::class,'mine'])->name('guides.mine');
+    Route::get('/my/guides/{booking}',[\App\Http\Controllers\GuideBookingController::class,'show'])->name('guides.booking');
+    Route::get('/guide-payment/success',[\App\Http\Controllers\GuideBookingController::class,'success'])->name('guides.success');
+    Route::post('/my/guides/{booking}/pay',[\App\Http\Controllers\GuideBookingController::class,'resume'])->middleware('throttle:5,1')->name('guides.resume');
+    Route::post('/my/guides/{booking}/refresh',[\App\Http\Controllers\GuideBookingController::class,'refresh'])->middleware('throttle:10,1')->name('guides.refresh');
+    Route::post('/my/guides/{booking}/abandon',[\App\Http\Controllers\GuideBookingController::class,'abandon'])->middleware('throttle:5,1')->name('guides.abandon');
+    Route::post('/my/guides/{booking}/withdraw',[\App\Http\Controllers\GuideBookingController::class,'withdraw'])->middleware('throttle:5,1')->name('guides.withdraw');
+    Route::post('/my/guides/{booking}/cancel',[\App\Http\Controllers\GuideBookingController::class,'cancel'])->middleware('throttle:5,1')->name('guides.cancel');
+    Route::post('/my/guides/{booking}/review',[\App\Http\Controllers\GuideController::class,'review'])->middleware('throttle:5,1')->name('guides.review');
+    Route::post('/guides/{guide}/favorite',[\App\Http\Controllers\GuideController::class,'favorite'])->name('guides.favorite');
+    Route::get('/my/guide-favorites',[\App\Http\Controllers\GuideController::class,'favorites'])->name('guides.favorites');
+});
+Route::post('/guide/requests/{booking}/decision',[\App\Http\Controllers\GuideBookingController::class,'decision'])->middleware(['auth','throttle:20,1'])->name('guides.decision');
+Route::middleware(['auth','admin'])->prefix('guide-verification')->group(function(){
+    Route::get('/',[\App\Http\Controllers\GuideController::class,'admin'])->name('guides.admin');
+    Route::get('/{guide}/license',[\App\Http\Controllers\GuideController::class,'license'])->name('guides.license');
+    Route::post('/{guide}/approve',[\App\Http\Controllers\GuideController::class,'approve'])->name('guides.approve');
 });
