@@ -8,7 +8,7 @@
 <div class="flightHero"><div aria-label="Queen Alia International Airport" class="flightHeroBackdrop" role="img"></div><div class="flightHeroShade"></div></div>
 <main id="pageContent">
 <section class="pageIntro pageContainer" id="introduction">
-    <h1>Getting to Jordan</h1>
+    <h1>{{ __('Getting to Jordan') }}</h1>
     <p>Getting to Jordan is easy, whether you are arriving in Amman or heading straight to Aqaba. Explore your flight options and discover the airports that connect visitors to the heart of the Kingdom.</p>
 </section>
 <p class="pageContainer"><a href="{{ route('local-flights.index') }}">Browse local partner flight offers (test bookings) →</a></p>
@@ -24,25 +24,25 @@
 </section>
 <section aria-labelledby="searchTitle" class="bookingSection" id="flightSearch">
     <div class="pageContainer">
-        <div class="flightHeading"><div><h2 id="searchTitle">Find your flight</h2><p>Compare flight offers, airlines and fares.</p></div><span class="flightTestLabel">TEST MODE</span></div>
+        <div class="flightHeading"><div><h2 id="searchTitle">{{ __('Find your flight') }}</h2><p>Compare flight offers, airlines and fares.</p></div><span class="flightTestLabel">TEST MODE</span></div>
         <form class="flightSearchForm" id="flightSearchForm" data-search-url="/api/flights/search" data-offer-url="/api/flights/offers" data-checkout-url="/flights/checkout">
             <div class="flightTabs">
-                <label class="flightTab"><input type="radio" name="trip_type" value="one_way" checked><span>One way</span></label>
-                <label class="flightTab"><input type="radio" name="trip_type" value="round_trip"><span>Round trip</span></label>
+                <label class="flightTab"><input type="radio" name="trip_type" value="one_way" checked><span>{{ __('One way') }}</span></label>
+                <label class="flightTab"><input type="radio" name="trip_type" value="round_trip"><span>{{ __('Round trip') }}</span></label>
             </div>
             <div class="flightFields">
                 <input type="hidden" name="direction" value="inbound">
                 <div class="flightRouteFields" id="flightRouteFields">
-                    <div class="flightField" id="flightWorldField"><label for="flightWorld" id="flightWorldLabel">FROM</label><input id="flightWorld" name="world" list="flightOrigins" placeholder="Airport code (e.g. LHR)" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" required><datalist id="flightOrigins"><option value="LHR">London Heathrow</option><option value="DXB">Dubai</option><option value="DOH">Doha</option><option value="CAI">Cairo</option><option value="IST">Istanbul</option><option value="JED">Jeddah</option><option value="FRA">Frankfurt</option><option value="CDG">Paris</option><option value="JFK">New York</option></datalist></div>
+                    <div class="flightField" id="flightWorldField"><label for="flightWorld" id="flightWorldLabel">{{ __('FROM') }}</label><input id="flightWorld" name="world" list="flightOrigins" placeholder="Airport code (e.g. LHR)" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" required><datalist id="flightOrigins"><option value="LHR">London Heathrow</option><option value="DXB">Dubai</option><option value="DOH">Doha</option><option value="CAI">Cairo</option><option value="IST">Istanbul</option><option value="JED">Jeddah</option><option value="FRA">Frankfurt</option><option value="CDG">Paris</option><option value="JFK">New York</option></datalist></div>
                     <button type="button" id="flightSwap" class="flightSwap" aria-label="Swap origin and destination" title="Swap origin and destination">⇄</button>
-                    <div class="flightField" id="flightJordanField"><label for="flightJordan" id="flightJordanLabel">TO</label><select id="flightJordan" name="jordan"><option value="AMM">Amman — Queen Alia (AMM)</option><option value="ADJ">Amman — Marka (ADJ)</option><option value="AQJ">Aqaba — King Hussein (AQJ)</option></select></div>
+                    <div class="flightField" id="flightJordanField"><label for="flightJordan" id="flightJordanLabel">{{ __('TO') }}</label><select id="flightJordan" name="jordan"><option value="AMM">Amman — Queen Alia (AMM)</option><option value="ADJ">Amman — Marka (ADJ)</option><option value="AQJ">Aqaba — King Hussein (AQJ)</option></select></div>
                 </div>
-                <div class="flightField"><label for="flightDeparture">DEPARTURE</label><input id="flightDeparture" name="departure_date" type="date" required min="{{ today()->toDateString() }}"></div>
-                <div class="flightField" id="flightReturnField" hidden><label for="flightReturn">RETURN</label><input id="flightReturn" name="return_date" type="date" disabled></div>
-                <div class="flightField"><label for="flightAdults">ADULTS</label><select id="flightAdults" name="adults">@for($i = 1; $i <= 9; $i++)<option value="{{ $i }}">{{ $i }}</option>@endfor</select></div>
-                <div class="flightField"><label for="flightCabin">CABIN CLASS</label><select id="flightCabin" name="cabin_class"><option value="economy">Economy</option><option value="premium_economy">Premium economy</option><option value="business">Business</option><option value="first">First</option></select></div>
+                <div class="flightField"><label for="flightDeparture">{{ __('DEPARTURE') }}</label><input id="flightDeparture" name="departure_date" type="date" required min="{{ today()->toDateString() }}"></div>
+                <div class="flightField" id="flightReturnField" hidden><label for="flightReturn">{{ __('RETURN') }}</label><input id="flightReturn" name="return_date" type="date" disabled></div>
+                <div class="flightField"><label for="flightAdults">{{ __('ADULTS') }}</label><select id="flightAdults" name="adults">@for($i = 1; $i <= 9; $i++)<option value="{{ $i }}">{{ $i }}</option>@endfor</select></div>
+                <div class="flightField"><label for="flightCabin">{{ __('CABIN CLASS') }}</label><select id="flightCabin" name="cabin_class"><option value="economy">{{ __('Economy') }}</option><option value="premium_economy">{{ __('Premium economy') }}</option><option value="business">{{ __('Business') }}</option><option value="first">{{ __('First') }}</option></select></div>
             </div>
-            <div class="cleanBookingBottom"><p>Test bookings and payments only. Marka flights depend on provider availability.</p><button class="darkButton" id="flightSubmit" type="submit">Search flights</button></div>
+            <div class="cleanBookingBottom"><p>Test bookings and payments only. Marka flights depend on provider availability.</p><button class="darkButton" id="flightSubmit" type="submit">{{ __('Search flights') }}</button></div>
         </form>
         <p class="formFeedback" id="flightStatus" role="status" aria-live="polite" hidden></p>
         <section id="flightResults" aria-label="Flight results" hidden>
@@ -57,7 +57,7 @@
                     <div class="flightFilterField"><label for="flightMaxDuration">Maximum total flight duration</label><select id="flightMaxDuration"><option value="">Any duration</option><option value="3">3 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="18">18 hours</option><option value="24">24 hours</option><option value="36">36 hours</option><option value="48">48 hours</option></select></div>
                     <div class="flightFilterField"><label for="flightDepartureTime">First departure (local time)</label><select id="flightDepartureTime"><option value="">Any time</option><option value="early">00:00 – 05:59</option><option value="morning">06:00 – 11:59</option><option value="afternoon">12:00 – 17:59</option><option value="evening">18:00 – 23:59</option></select></div>
                     <div class="flightFilterField"><label for="flightRefund">Refund eligibility</label><select id="flightRefund"><option value="">All fares</option><option value="yes">Refunds allowed</option><option value="no">Non-refundable</option></select></div>
-                    <div class="flightFilterField" id="flightCurrencyField" hidden><label for="flightCurrency">Price currency</label><select id="flightCurrency"><option value="">All currencies</option></select></div>
+                    <div class="flightFilterField" id="flightCurrencyField" hidden><label for="flightCurrency">Price currency</label><select id="flightCurrency"><option value="">{{ __('All currencies') }}</option></select></div>
                     <div class="flightFilterField flightBudgetField">
                         <label for="flightMinPrice">Total price range <span id="flightPriceCurrency"></span></label>
                         <div class="flightBudgetInputs"><input type="number" id="flightMinPrice" min="0" step="any" placeholder="Min" aria-label="Minimum total price"><span>–</span><input type="number" id="flightMaxPrice" min="0" step="any" placeholder="Max" aria-label="Maximum total price"></div>
