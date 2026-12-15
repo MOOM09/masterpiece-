@@ -14,7 +14,7 @@
 @if($card['url'])<p><a href="{{ $card['url'] }}" target="_blank" rel="noopener noreferrer">More information ↗</a></p>@endif
 @if(in_array($kind,['hotel','restaurant','program']))<p>Online booking is not available yet.</p>@endif
 </aside></section>
-@if($reviews)<section class="vj-catalog"><h2>Traveler reviews</h2>@forelse($reviews as $review)<article class="vj-review"><strong>{{ $review->rating }}/5</strong><p>{{ $review->comment }}</p></article>@empty<p>No published reviews yet.</p>@endforelse
+@if($reviews)<section class="vj-catalog"><h2>Traveler reviews</h2>@forelse($reviews as $review)<article class="vj-review"><strong>{{ $review->rating }}/5</strong><p>{{ $review->comment }}</p>@if($review->owner_reply!==null)<p><strong>Partner reply:</strong> {{ $review->owner_reply }}</p>@endif</article>@empty<p>No published reviews yet.</p>@endforelse
 @include('public.partials.pagination',['paginator'=>$reviews])</section>@endif
 </main>
 @endsection

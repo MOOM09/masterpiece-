@@ -24,10 +24,10 @@ class PartnerNotifications
 
     public static function scan(): void
     {
-        Booking::whereNotNull('partner_owner_id')->where(function($q){
-            $q->whereNull('partner_event_state')->orWhere('updated_at','>=',now()->subDays(7));
-        })->chunkById(100,function($rows){
-            foreach($rows as $row) DB::transaction(function()use($row){
+        Booking::whereNotNull('partner_owner_id')->chunkById(100,function($rows){
+            foreach($rows as $row){
+                if($row->partner_event_state===$row->status.'|'.($row->guide_request_status??''))continue;
+                DB::transaction(function()use($row){
                 $b=Booking::lockForUpdate()->find($row->id);
                 if(!$b)return;
                 $state=$b->status.'|'.($b->guide_request_status??'');
@@ -39,7 +39,7 @@ class PartnerNotifications
                 if($owner && $owner->approval_status==='approved')self::add($owner->user_id,$key,$message);
                 self::add($b->user_id,$key,$message);
                 DB::table('bookings')->where('id',$b->id)->update(['partner_event_state'=>$state]);
-            });
+            });}
         });
     }
 

@@ -32,7 +32,7 @@ $dep=$row['departure'];
 @else<a class="vj-hotel-btn" href="{{ route('login') }}">Sign in to book</a>@endauth
 @else<p>Sold out</p>@endif</article>
 @empty<p>No upcoming departures.</p>@endforelse</section>
-<section class="vj-hotel-panel"><h2>Verified traveler reviews</h2>@forelse($reviews as $review)<article class="program-day"><strong>{{ $review->rating }}/5</strong><p>{{ $review->comment }}</p></article>@empty<p>No reviews yet.</p>@endforelse <nav class="vj-hotel-pages">@if($reviews->previousPageUrl())<a href="{{ $reviews->previousPageUrl() }}">Previous</a>@endif<span>Page {{ $reviews->currentPage() }} of {{ $reviews->lastPage() }}</span>@if($reviews->nextPageUrl())<a href="{{ $reviews->nextPageUrl() }}">Next</a>@endif</nav></section>
+<section class="vj-hotel-panel"><h2>Verified traveler reviews</h2>@forelse($reviews as $review)<article class="program-day"><strong>{{ $review->rating }}/5</strong><p>{{ $review->comment }}</p>@if($review->owner_reply!==null)<p><strong>Partner reply:</strong> {{ $review->owner_reply }}</p>@endif</article>@empty<p>No reviews yet.</p>@endforelse <nav class="vj-hotel-pages">@if($reviews->previousPageUrl())<a href="{{ $reviews->previousPageUrl() }}">Previous</a>@endif<span>Page {{ $reviews->currentPage() }} of {{ $reviews->lastPage() }}</span>@if($reviews->nextPageUrl())<a href="{{ $reviews->nextPageUrl() }}">Next</a>@endif</nav></section>
 <script src="{{ asset('js/programs.js') }}?v=1" defer></script>
 
 </div></main>

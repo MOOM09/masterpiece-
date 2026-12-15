@@ -21,6 +21,7 @@ class LocalFlightController extends Controller
             $day=\Illuminate\Support\Carbon::parse($d['date'],'Asia/Amman')->startOfDay();
             $q->where('starts_at','>=',$day->copy()->setTimezone(config('app.timezone')))->where('starts_at','<',$day->copy()->addDay()->setTimezone(config('app.timezone')));
         }
+        if(!empty($d['adults']))$q->whereRaw('capacity - COALESCE((SELECT SUM(party_size) FROM bookings WHERE bookings.local_flight_id = local_flights.id AND bookings.status IN (?, ?, ?)), 0) >= ?',['pending','confirmed','completed',$d['adults']]);
         $flights=$q->orderBy('starts_at')->paginate(10)->withQueryString();
         return view('public.pages.local-flights',compact('flights','d'));
     }
@@ -145,6 +146,45 @@ class LocalFlightController extends Controller
     }
     public function show(Request $r,Booking $booking)
     {
-        $this->own($r,$booking);return view('public.pages.local-flight-booking',['b'=>$booking->load('payments')]);
+        $this->own($r,$booking);return view('public.pages.local-flight-booking',['b'=>$booking->load(['payments','review'])]);
     }
+    public function cancel(Request $r,Booking $booking,StripeTestCheckout $stripe)
+    {
+        $this->own($r,$booking);$r->validate(['accept'=>'accepted']);$stripe->ensureConfigured();
+        $claim=DB::transaction(function()use($booking){
+            $b=Booking::lockForUpdate()->findOrFail($booking->id);
+            abort_unless($b->status==='confirmed'&&$b->starts_at->gte(now()->addHours(48)),409,'Full refund requires at least 48 hours notice.');
+            $p=$b->payments()->where('provider','stripe')->lockForUpdate()->firstOrFail();
+            abort_unless($p->status==='paid'&&empty($b->booking_details['refund_state']),409);
+            $d=$b->booking_details;$d['refund_state']='submitting';$b->forceFill(['booking_details'=>$d])->save();return $b;
+        });
+        try{
+            $intent=$claim->booking_details['stripe_payment_intent'];$units=$stripe->minorUnits((string)$claim->total_amount,'JOD');
+            $result=$stripe->refund($intent,$units,'vj-local-flight-refund-'.$claim->id);
+            DB::transaction(function()use($claim,$result,$units,$intent){
+                $b=Booking::lockForUpdate()->findOrFail($claim->id);$d=$b->booking_details;$d['refund_id']=$result['id']??null;
+                if(($result['status']??'')==='succeeded'&&(int)($result['amount']??0)===$units&&strtoupper($result['currency']??'')==='JOD'&&($result['payment_intent']??null)===$intent){
+                    $b->payments()->where('provider','stripe')->where('status','paid')->update(['status'=>'refunded','refunded_amount'=>$b->total_amount]);
+                    $d['refund_state']='done';$b->forceFill(['status'=>'cancelled','cancelled_at'=>now(),'booking_details'=>$d])->save();
+                }else{$d['refund_state']='review_required';$b->forceFill(['booking_details'=>$d])->save();}
+            });
+        }catch(\Throwable $e){
+            DB::transaction(function()use($claim){$b=Booking::lockForUpdate()->findOrFail($claim->id);$d=$b->booking_details;$d['refund_state']='review_required';$b->forceFill(['booking_details'=>$d])->save();});
+        }
+        return redirect()->route('local-flights.booking',$booking->id);
+    }
+
+    public function review(Request $r,Booking $booking)
+    {
+        $this->own($r,$booking);
+        abort_unless($booking->status==='completed',409);
+        $d=$r->validate(['rating'=>'required|integer|min:1|max:5','comment'=>'nullable|string|max:2000']);
+        DB::transaction(function()use($booking,$d){
+            $b=Booking::lockForUpdate()->findOrFail($booking->id);
+            abort_unless($b->status==='completed'&&!$b->review()->exists(),409);
+            \App\Models\Review::firstOrCreate(['booking_id'=>$b->id],$d+['is_active'=>true]);
+        });
+        return back()->with('status','Review submitted.');
+    }
+
 }

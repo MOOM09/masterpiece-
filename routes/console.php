@@ -68,3 +68,20 @@ Artisan::command('partners:notify',function(){
     $this->info('Partner notifications processed.');
 })->purpose('Process booking status updates and selected notification channel');
 \Illuminate\Support\Facades\Schedule::command('partners:notify')->everyFiveMinutes()->withoutOverlapping();
+
+
+Artisan::command('local-flights:reconcile',function(){
+    $stripe=app(\App\Services\StripeTestCheckout::class);
+    $ctl=app(\App\Http\Controllers\LocalFlightController::class);
+    \App\Models\Booking::whereNotNull('local_flight_id')->where('status','pending')->whereNull('local_checkout_started_at')
+        ->where('created_at','<',now()->subMinutes(15))->whereDoesntHave('payments')->update(['status'=>'failed']);
+    \App\Models\Booking::whereNotNull('local_flight_id')->where('status','pending')->with('payments')->chunkById(50,function($rows)use($stripe,$ctl){
+        foreach($rows as $b){
+            $p=$b->payments->firstWhere('provider','stripe');if(!$p)continue;
+            try{$ctl->reconcile($b->id,$stripe->retrieve($p->provider_payment_id),$stripe);}
+            catch(\Throwable $e){$this->warn('Local flight payment needs review #'.$b->id);}
+        }
+    });
+    $this->info('Local flight reconciliation finished.');
+})->purpose('Verify local flight payment sessions');
+\Illuminate\Support\Facades\Schedule::command('local-flights:reconcile')->everyFiveMinutes()->withoutOverlapping();

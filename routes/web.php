@@ -154,5 +154,7 @@ Route::middleware(['auth','traveler.verified'])->group(function(){
     Route::get('/my/local-flights/{booking}',[\App\Http\Controllers\LocalFlightController::class,'show'])->name('local-flights.booking');
     Route::post('/my/local-flights/{booking}/resume',[\App\Http\Controllers\LocalFlightController::class,'resume'])->middleware('throttle:5,1')->name('local-flights.resume');
     Route::post('/my/local-flights/{booking}/refresh',[\App\Http\Controllers\LocalFlightController::class,'refresh'])->middleware('throttle:10,1')->name('local-flights.refresh');
+    Route::post('/my/local-flights/{booking}/cancel',[\App\Http\Controllers\LocalFlightController::class,'cancel'])->middleware('throttle:5,1')->name('local-flights.cancel');
+    Route::post('/my/local-flights/{booking}/review',[\App\Http\Controllers\LocalFlightController::class,'review'])->middleware('throttle:5,1')->name('local-flights.review');
     Route::post('/my/local-flights/{booking}/abandon',[\App\Http\Controllers\LocalFlightController::class,'abandon'])->middleware('throttle:5,1')->name('local-flights.abandon');
 });

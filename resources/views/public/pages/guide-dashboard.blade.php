@@ -7,6 +7,7 @@
 @endsection
 @section('content')
 <main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · TOUR GUIDES</span><h1>Guide dashboard</h1><p>Register your professional profile and manage requested tours.</p></div></section><div class="vj-hotel-wrap">
+<p><a href="{{ route('owner.dashboard') }}">← Owner dashboard</a></p>
 @if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
 @if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
 
