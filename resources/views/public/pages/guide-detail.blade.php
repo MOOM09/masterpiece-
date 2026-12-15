@@ -37,7 +37,9 @@
 @else<p>Use a verified traveler account to request a tour.</p>@endif
 @else<a class="vj-hotel-btn" href="{{ route('login') }}">Log in to request</a>@endauth
 </section>
-<section class="vj-hotel-panel"><h2>{{ __('Verified reviews') }}</h2>@forelse($reviews as $review)<article class="program-day"><strong>{{ $review->rating }}/5</strong><p dir="auto">{{ \App\Support\TranslationFields::localized($review,'comment') }}</p>@if($review->comment && \App\Support\TranslationFields::localized($review,'comment')!==$review->comment)<details><summary>{{ __('Original text') }}</summary><p dir="auto">{{ $review->comment }}</p></details>@endif@if($review->owner_reply!==null)<p><strong>{{ __('Partner reply:') }}</strong> {{ \App\Support\TranslationFields::localized($review,'owner_reply') }}@if(\App\Support\TranslationFields::localized($review,'owner_reply')!==$review->owner_reply)<details><summary>{{ __('Original text') }}</summary><p dir="auto">{{ $review->owner_reply }}</p></details>@endif</p>@endif</article>@empty<p>No verified reviews yet.</p>@endforelse
+<section class="vj-hotel-panel"><h2>{{ __('Verified reviews') }}</h2>@forelse($reviews as $review)<article class="program-day">
+@include('public.partials.translated-review',['review'=>$review])
+</article>@empty<p>No verified reviews yet.</p>@endforelse
 <nav class="vj-hotel-pages">@if($reviews->previousPageUrl())<a href="{{ $reviews->previousPageUrl() }}">{{ __('Previous') }}</a>@endif<span>Page {{ $reviews->currentPage() }} of {{ $reviews->lastPage() }}</span>@if($reviews->nextPageUrl())<a href="{{ $reviews->nextPageUrl() }}">{{ __('Next') }}</a>@endif</nav></section>@endif
 <script src="{{ asset('js/guides.js') }}?v=1" defer></script>
 </div></main>
