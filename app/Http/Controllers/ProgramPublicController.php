@@ -23,7 +23,7 @@ class ProgramPublicController extends Controller
         if (($d['type']??'')==='multi') $q->where('duration_days','>',1);
         $items=$q->get()->map(function($p)use($d){
             $deps=$p->departures->filter(fn($dep)=>$dep->remaining()>0
-                && (empty($d['date']) || $dep->starts_at->toDateString()===$d['date'])
+                && (empty($d['date']) || $dep->starts_at->copy()->timezone('Asia/Amman')->toDateString()===$d['date'])
                 && (!isset($d['max_price']) || (float)$dep->price_per_person<=(float)$d['max_price']));
             return ['program'=>$p,'next'=>$deps->first(),'price'=>$deps->min('price_per_person')];
         })->filter(fn($row)=>$row['next']!==null)->sort(function($a,$b)use($d){

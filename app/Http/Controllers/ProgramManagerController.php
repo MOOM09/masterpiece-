@@ -106,14 +106,17 @@ class ProgramManagerController extends Controller
     public function departure(Request $r,TourismProgram $program)
     {
         $this->program($r,$program);
-        $d=$r->validate(['starts_at'=>'required|date|after:'.now()->addHours(2)->toDateTimeString(),
+        $d=$r->validate(['starts_at'=>'required|date_format:Y-m-d\TH:i',
             'capacity'=>'required|integer|min:1|max:100','price_per_person'=>'required|numeric|min:1|max:10000|decimal:0,2']);
         DB::transaction(function() use($program,$d){
             $p=TourismProgram::lockForUpdate()->findOrFail($program->id);
             abort_unless($p->destinations && $p->activities()->exists(),422,'Complete the itinerary first.');
-            $start=Carbon::parse($d['starts_at']);
+            $start=Carbon::createFromFormat('Y-m-d\TH:i',$d['starts_at'],'Asia/Amman')->setSecond(0);
+            abort_unless($start->gt(now()->addHours(2)),422,'Choose a departure more than two hours in the future.');
             // Fixed local start; day trips end 8 hours later, multi-day trips at 17:00 on the last day.
             $end=$p->duration_days===1?$start->copy()->addHours(8):$start->copy()->addDays($p->duration_days-1)->setTime(17,0);
+            $start->setTimezone(config('app.timezone'));
+            $end->setTimezone(config('app.timezone'));
             abort_if($p->departures()->where('starts_at',$start)->exists(),409,'This departure already exists.');
             $p->departures()->create(['starts_at'=>$start,'ends_at'=>$end,'capacity'=>$d['capacity'],'price_per_person'=>$d['price_per_person'],'is_active'=>true]);
         });

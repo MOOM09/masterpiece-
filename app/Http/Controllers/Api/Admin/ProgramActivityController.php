@@ -49,4 +49,19 @@ class ProgramActivityController extends BaseCrudController
 );
 
 
+
+    protected function validatedData(Request $request,$record=null)
+    {
+        $data=parent::validatedData($request,$record);
+        $ids=array_filter([$record?->tourism_program_id,$data['tourism_program_id']??null]);
+        abort_if(\App\Models\TourismProgram::whereIn('id',$ids)->whereNotNull('destinations')->exists(),409,'Use the program itinerary manager.');
+        return $data;
+    }
+
+    public function destroy($id)
+    {
+        $activity=ProgramActivity::findOrFail($id);
+        abort_if($activity->tourismProgram?->destinations!==null,409,'Use the program itinerary manager.');
+        return parent::destroy($id);
+    }
 }
