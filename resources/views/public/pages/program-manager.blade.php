@@ -6,10 +6,11 @@
 @endsection
 @section('content')
 <main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · TOURISM PROGRAMS</span><h1>Tourism operator dashboard</h1><p>Create itineraries, publish fixed dates and manage available seats.</p></div></section><div class="vj-hotel-wrap">
+@unless(auth()->user()->isAdmin())<p><a href="{{ route('owner.dashboard') }}">← Owner dashboard</a></p>@endunless
 @if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
 @if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
 
-<section class="vj-hotel-panel"><h2>Register tourism company</h2><p>Owner companies require administrator approval before they can publish programs.</p><form method="POST" action="{{ route('programs.company') }}">@csrf<div class="vj-hotel-fields"><label>Company name<input name="name" required maxlength="255"></label><label>Email<input type="email" name="email"></label><label>Website<input type="url" name="website"></label><button class="vj-hotel-btn">Submit company</button></div></form></section>
+<section class="vj-hotel-panel"><h2>Register tourism company</h2><p>Approved owners can publish companies and programs directly.</p><form method="POST" action="{{ route('programs.company') }}">@csrf<div class="vj-hotel-fields"><label>Company name<input name="name" required maxlength="255"></label><label>Email<input type="email" name="email"></label><label>Website<input type="url" name="website"></label><button class="vj-hotel-btn">Submit company</button></div></form></section>
 @if($companies->isNotEmpty())
 <section class="vj-hotel-panel"><h2>Create a program</h2><form method="POST" action="{{ route('programs.store') }}">@csrf @include('public.pages.partials.program-form',['p'=>null])</form></section>
 @foreach($programs as $p)

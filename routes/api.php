@@ -44,3 +44,5 @@ Route::post('/stripe/hotel-webhook',[\App\Http\Controllers\HotelBookingControlle
 Route::post('/stripe/program-webhook',[\App\Http\Controllers\ProgramBookingController::class,'webhook']);
 
 Route::post('/stripe/guide-webhook',[\App\Http\Controllers\GuideBookingController::class,'webhook']);
+
+Route::post('/stripe/local-flight-webhook',[\App\Http\Controllers\LocalFlightController::class,'webhook']);

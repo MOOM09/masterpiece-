@@ -11,6 +11,7 @@
     <h1>Getting to Jordan</h1>
     <p>Getting to Jordan is easy, whether you are arriving in Amman or heading straight to Aqaba. Explore your flight options and discover the airports that connect visitors to the heart of the Kingdom.</p>
 </section>
+<p class="pageContainer"><a href="{{ route('local-flights.index') }}">Browse local partner flight offers (test bookings) →</a></p>
 <section class="royalSection" id="featuredAirline" aria-labelledby="royalTitle">
     <div class="pageContainer royalLayout">
         <div class="royalCopy">

@@ -60,3 +60,11 @@ Artisan::command('guides:reconcile',function(){
     $this->info('Guide reconciliation finished.');
 })->purpose('Reconcile guide requests and payments');
 \Illuminate\Support\Facades\Schedule::command('guides:reconcile')->everyTenMinutes()->withoutOverlapping();
+
+
+Artisan::command('partners:notify',function(){
+    \App\Services\PartnerNotifications::scan();
+    \App\Services\PartnerNotifications::deliver();
+    $this->info('Partner notifications processed.');
+})->purpose('Process booking status updates and selected notification channel');
+\Illuminate\Support\Facades\Schedule::command('partners:notify')->everyFiveMinutes()->withoutOverlapping();

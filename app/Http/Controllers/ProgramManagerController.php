@@ -47,8 +47,8 @@ class ProgramManagerController extends Controller
         $this->authorizeManager($r);
         $d=$r->validate(['name'=>'required|string|max:255','email'=>'nullable|email|max:255','website'=>'nullable|url:http,https|max:500']);
         $c=new Company(['name'=>['en'=>$d['name']],'type'=>'tourism','email'=>$d['email']??null,'website_url'=>$d['website']??null,'is_active'=>true]);
-        $c->forceFill(['owner_id'=>$r->user()->isAdmin()?null:$r->user()->owner->id,'approval_status'=>$r->user()->isAdmin()?'approved':'pending'])->save();
-        return back()->with('status','Company submitted. Owners need administrator approval.');
+        $c->forceFill(['owner_id'=>$r->user()->isAdmin()?null:$r->user()->owner->id,'approval_status'=>'approved'])->save();
+        return back()->with('status','Company published.');
     }
 
     private function data(Request $r): array
@@ -89,6 +89,7 @@ class ProgramManagerController extends Controller
             $p=$program?->exists?TourismProgram::lockForUpdate()->findOrFail($program->id):new TourismProgram();
             if ($p->exists) {
                 $this->program($r,$p);
+                abort_if(!$r->user()->isAdmin() && $p->approval_status==='rejected',409,'Contact admin before republishing a rejected program.');
                 abort_if($p->departures()->exists() && ((int)$p->company_id!==(int)$d['company_id'] || (int)$p->duration_days!==(int)$d['duration_days']),409,'Company and duration cannot change once departures exist.');
                 abort_if($p->bookings()->whereIn('status',['pending','confirmed'])->where('ends_at','>',now())->exists(),409,'Active reservations exist. Keep the promised itinerary and inclusions unchanged.');
             }
@@ -96,11 +97,11 @@ class ProgramManagerController extends Controller
                 'description'=>array_replace($p->description??[],['en'=>$d['description']]),
                 'duration_days'=>$d['duration_days'],'price_per_person'=>$d['price_per_person'],'capacity'=>$d['capacity'],
                 'images'=>filled($d['image']??null)?[$d['image']]:($p->images??[]),'destinations'=>$d['destinations'],
-                'inclusions'=>$d['inclusions']??[],'is_active'=>$d['is_active'],'approval_status'=>$r->user()->isAdmin()?'approved':'pending'])->save();
+                'inclusions'=>$d['inclusions']??[],'is_active'=>$d['is_active'],'approval_status'=>'approved'])->save();
             $p->activities()->delete();
             $p->activities()->createMany($rows);
         });
-        return back()->with('status','Program saved. Owner submissions require admin approval.');
+        return back()->with('status','Program saved.');
     }
 
     public function departure(Request $r,TourismProgram $program)

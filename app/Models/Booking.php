@@ -44,6 +44,16 @@ class Booking extends Model
     }
 
 
+    protected static function booted(): void
+    {
+        static::creating(function (Booking $b) {
+            $b->partner_owner_id=\App\Support\PartnerAccess::bookingOwner($b);
+            $b->commission_bps=$b->partner_owner_id?500:0;
+        });
+    }
+
+    public function localFlight(){return $this->belongsTo(LocalFlight::class);}
+
     public function user()
     {
         return $this->belongsTo(User::class);

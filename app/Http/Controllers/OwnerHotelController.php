@@ -73,8 +73,8 @@ class OwnerHotelController extends Controller
     {
         $owner=$this->owner($request);
         $hotel=new Hotel($this->hotelData($request));
-        $hotel->forceFill(['owner_id'=>$owner->id,'approval_status'=>'pending'])->save();
-        return back()->with('status','Hotel submitted. It will appear publicly after approval.');
+        $hotel->forceFill(['owner_id'=>$owner->id,'approval_status'=>'approved'])->save();
+        return back()->with('status','Hotel published.');
     }
 
     public function update(Request $request,Hotel $hotel)
@@ -84,8 +84,9 @@ class OwnerHotelController extends Controller
         // Preserve existing translations while editing the English content.
         foreach (['name','description','address'] as $field) $data[$field]=array_replace($hotel->$field??[],$data[$field]);
         if (!$data['images'] && !$request->filled('image')) $data['images']=$hotel->images;
-        $hotel->fill($data)->forceFill(['approval_status'=>'pending'])->save();
-        return back()->with('status','Hotel updated and submitted for approval.');
+        abort_if($hotel->approval_status==='rejected',409,'Contact admin before republishing a rejected listing.');
+        $hotel->fill($data)->forceFill(['approval_status'=>'approved'])->save();
+        return back()->with('status','Hotel updated.');
     }
 
     private function roomData(Request $request): array

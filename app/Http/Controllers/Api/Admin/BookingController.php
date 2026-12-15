@@ -44,6 +44,8 @@ class BookingController extends ReadOnlyController
                 return response()->json(['message'=>'Use the guide request and refund workflow.'],409);
             }
 
+            if ($booking->local_flight_id && $data['status'] !== 'completed') return response()->json(['message'=>'Use the local flight payment workflow.'],409);
+
             if ($booking->booking_source === 'external') {
                 return response()->json([
                     'message' => 'External bookings require provider integration.'

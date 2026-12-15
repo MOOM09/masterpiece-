@@ -5,6 +5,7 @@
 @endsection
 @section('content')
 <main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · PARTNERS</span><h1>Hotel partner dashboard</h1><p>Manage your hotel listings, rooms, prices, inventory and test reservations.</p></div></section><div class="vj-hotel-wrap">
+<p><a href="{{ route('owner.dashboard') }}">← Owner dashboard</a></p>
 @if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
 @if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
 @if(!$owner || $owner->approval_status==='rejected')
