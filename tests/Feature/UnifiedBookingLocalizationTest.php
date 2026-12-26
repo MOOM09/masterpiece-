@@ -20,7 +20,7 @@ class UnifiedBookingLocalizationTest extends TestCase
 
     public function test_arabic_input_is_saved_and_identical_source_uses_memory(): void
     {
-        config(['visit_jordan.gemini_key' => 'test-example', 'visit_jordan.translation_daily_limit' => 150, 'visit_jordan.translation_daily_chars' => 100000]);
+        config(['gemini.enabled' => true, 'gemini.api_key' => 'test-example', 'visit_jordan.translation_daily_limit' => 150, 'visit_jordan.translation_daily_chars' => 100000]);
         Http::preventStrayRequests();
         Http::fake(['https://generativelanguage.googleapis.com/*' => Http::response(['candidates' => [['content' => ['parts' => [['text' => json_encode(['source_language' => 'ar', 'en' => 'Petra tour', 'ar' => 'جولة في البتراء', 'fr' => 'Visite de Pétra'], JSON_UNESCAPED_UNICODE)]]]]]])]);
         $a = Company::create(['name' => ['en' => 'جولة في البتراء'], 'type' => 'tourism']);
