@@ -6,9 +6,9 @@ Developed as a Masterpiece project at Orange Coding Academy.
 
 ## Project Status
 
-**Phase 1 — Admin Dashboard: Completed**
+**Admin dashboard, dynamic public website, and booking workflows implemented.**
 
-The project is currently under active development.
+The project is under active development. External provider integrations require appropriate configuration and verification.
 
 For the first cleanup pass and how to use the source-only archive, see [Phase 1 cleanup](docs/PHASE_1_CLEANUP.md). The archive excludes the public assets by design; keep your existing public directory unchanged.
 
@@ -125,15 +125,14 @@ http://127.0.0.1:8000/dashboard
 
 ## Automated Testing
 
-Previous recorded results (not a fresh verification of this cleanup):
+Latest recorded backend results and historical browser results (browser tests have not been rerun during this optimization pass):
 
 | Test Suite | Passed | Failed |
 |---|---:|---:|
-| PHPUnit | 108 | 0 |
+| PHPUnit | 165 | 0 |
 | Playwright | 24 | 0 |
-| Total | 132 | 0 |
 
-PHPUnit assertions: 287
+PHPUnit assertions: 590
 
 ### Backend Tests
 
@@ -142,10 +141,13 @@ Create a separate MySQL database named `visit_jordan_testing`.
 Copy `.env.testing.example` to `.env.testing`, set the local testing database credentials, and generate a testing-only application key with `php artisan key:generate --env=testing`. The template is intentionally free of credentials.
 
 ```bash
+php artisan config:clear
+php artisan route:clear
+php artisan event:clear
 php artisan test
 ```
 
-Never run database-refreshing tests against the development or production database.
+Never run database-refreshing tests against the development or production database. Keep local configuration uncached when running tests; the test bootstrap rejects unsafe environments. Avoid clearing the application cache unnecessarily, because it contains temporary offers and translation budget counters.
 
 ### Browser Tests
 
@@ -181,12 +183,7 @@ npx playwright test
 
 ## Future Roadmap
 
-- Public tourism website.
-- Tourist and business owner dashboards.
-- Email and phone OTP verification.
-- Hotel, restaurant, and flight booking integrations.
-- Stripe payment integration.
-- Live currency conversion.
+- Further verification and refinement of existing booking, payment, localization and provider integrations.
 - AI-powered landmark recognition.
 - AI virtual tour guide.
 - AI trip planner and budget estimator.
@@ -204,11 +201,11 @@ Orange Coding Academy — Masterpiece Project
 
 ## Dynamic public content
 
-Public listings are read from MySQL on each request using Laravel controllers and Blade. Changes in Admin CRUD appear on the next page load. Inactive rows and unapproved providers are excluded. Public details never expose admin-only data. Events and guides no longer use fictional or hardcoded listing data. Bookings, live flight search and payment workflows are not implemented by this change.
+Public listings are read from MySQL on each request using Laravel controllers and Blade. Changes in Admin CRUD appear on the next page load. Inactive rows and unapproved providers are excluded. Public details never expose admin-only data. Events and guides no longer use fictional or hardcoded listing data. Booking, flight search and payment workflows are implemented separately from the public content importer.
 
 Optional one-time import: after backing up the database, run `php artisan db:seed --class=GovernorateSeeder`, `php artisan db:seed --class=CategorySeeder`, then `php artisan db:seed --class=OriginalContentSeeder`. This copies source content into MySQL, skips existing named records, and fills missing governorate descriptions/images. Category assignments are suggested from the original descriptions. Event and company imports are drafts (inactive; companies pending approval). Verify dates, sources, pricing, availability and provider ownership before publication. No fictional guide accounts are imported. Do not run the importer repeatedly after deleting records: it can recreate missing content. Never run migrate:fresh against your development database.
 
-Run tests only with the isolated visit_jordan_testing database. Public pages use server-rendered GET filters; admin Axios integration remains unchanged. External booking/payment, owner workflows, and full localization remain future work.
+Run tests only with the isolated visit_jordan_testing database. Public pages use server-rendered GET filters; admin Axios integration remains unchanged. External booking/payment and owner workflows have separate implementations; production provider readiness and localization coverage require further verification.
 
 The original content importer skips events with missing or invalid required start dates (including Wadi Rum Desert Runners). Add those manually when their dates are confirmed. Empty optional end dates are saved as NULL; no dates are invented.
 
