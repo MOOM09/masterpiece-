@@ -45,7 +45,8 @@ class OwnerDashboardController extends Controller
             Access::owner($r);
             $q=Access::bookings($owner);
             $counts=['Total'=>(clone $q)->count(),'Pending'=>(clone $q)->where('status','pending')->count(),'Confirmed'=>(clone $q)->where('status','confirmed')->count(),'Completed'=>(clone $q)->where('status','completed')->count()];
-            $totals=Access::money($this->payments($owner,$start,$end)->cursor()->map(function($p){$p->loadMissing('booking');return $p;}));
+            $payments = $this->payments($owner, $start, $end)->lazyById(200);
+            $totals = Access::money($payments);
             $bookings=$q->with('payments')->latest()->paginate(15)->withQueryString();
             $reviews=Review::where('is_active',true)->whereHas('booking',fn($q)=>$q->where('partner_owner_id',$owner->id)->where('status','completed'))->with('booking')->latest()->limit(50)->get();
             $companies=$owner->companies()->get();

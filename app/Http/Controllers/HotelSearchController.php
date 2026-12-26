@@ -140,10 +140,19 @@ class HotelSearchController extends Controller
         $rates=[];
         if ($searched) {
             foreach ($h->rooms as $r) {
-                if (!$r->is_active || $r->max_adults<(int)$input['adults'] || !$r->available($input['check_in'],$input['check_out'])) continue;
+                if (!$r->is_active || $r->max_adults < (int) $input['adults']) {
+                    continue;
+                }
+
+                $available = $r->available($input['check_in'], $input['check_out']);
+
+                if ($available <= 0) {
+                    continue;
+                }
+
                 $rates[]=['key'=>(string)$r->id,'room'=>$r->name,'board'=>$r->board,'type'=>'LOCAL','class'=>'NOR',
                     'amount'=>number_format((float)$r->nightly_price*$nights,3,'.',''),'currency'=>$r->currency,
-                    'available'=>$r->available($input['check_in'],$input['check_out']),'policies'=>[],'offers'=>[]];
+                    'available'=>$available,'policies'=>[],'offers'=>[]];
             }
         }
         // A single local currency per hotel is enforced by owner management.
