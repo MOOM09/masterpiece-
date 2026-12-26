@@ -1,14 +1,18 @@
 @extends('public.layout')
 @section('title',$offer['hotel']['name'].' | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking']" />
 @endsection
 @section('content')
 @php
 $h=$offer['hotel'];
 $s=$offer['stay'];
 @endphp
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>{{ $h['source']==='external'?'HOTELBEDS · TEST':'LOCAL PARTNER' }}</span><h1>{{ $h['name'] }}</h1><p>{{ $h['location'] }} · {{ $h['category'] }}</p></div></section><div class="vj-hotel-wrap">
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">{{ $h['source']==='external'?'HOTELBEDS · TEST':'LOCAL PARTNER' }}</x-slot>
+    {{ $h['name'] }}
+    <x-slot name="description">{{ $h['location'] }} · {{ $h['category'] }}</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
 <p style="margin-top:20px"><a class="vj-hotel-link" href="{{ route('public.catalog.hotels',array_intersect_key($s,array_flip(['city','check_in','check_out','adults']))) }}">← Back to hotels</a></p>
 @if(count($h['images'])>0)<div class="vj-hotel-gallery">@foreach(array_slice($h['images'],0,5) as $image)<img decoding="async" src="{{ $image }}" alt="{{ $h['name'] }}" loading="lazy" referrerpolicy="no-referrer">@endforeach</div>@endif
 <section class="vj-hotel-panel"><h2>{{ __('About the hotel') }}</h2><p>{{ $h['description'] ?: 'Hotel description is not available.' }}</p><p>{{ $h['address'] }}</p>

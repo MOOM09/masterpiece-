@@ -1,13 +1,16 @@
 @extends('public.layout')
 @section('title','Tourism programs | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking', 'programs']" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · TOURISM PROGRAMS</span><h1>Explore Jordan together</h1><p>Fixed departures, local tour operators and carefully planned itineraries.</p></div></section><div class="vj-hotel-wrap">
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">VISIT JORDAN · TOURISM PROGRAMS</x-slot>
+    Explore Jordan together
+    <x-slot name="description">Fixed departures, local tour operators and carefully planned itineraries.</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
+<x-public.service-notice type="error" :error-bag="$errors" />
+<x-public.service-notice type="status" />
 
 <form class="vj-hotel-panel" method="GET"><h2>{{ __('Find your program') }}</h2><div class="vj-hotel-fields">
 <label>{{ __('Search') }}<input name="q" value="{{ $d['q']??'' }}" maxlength="100" placeholder="Program name"></label>
@@ -24,7 +27,7 @@ $p=$row['program'];
 @endphp
 <article class="vj-hotel-card"><img class="vj-hotel-card-photo" src="{{ \App\Support\PublicContent::image($p->images) }}" alt="{{ \App\Support\PublicContent::text($p->name) }}" loading="lazy"><div class="vj-hotel-card-body"><span class="vj-hotel-source">{{ $p->demo_key?'DEMO PROGRAM':'LOCAL TOUR OPERATOR' }}</span><h3>{{ \App\Support\PublicContent::text($p->name) }}</h3><p>{{ \App\Support\PublicContent::text($p->company->name) }} · {{ $p->duration_days }} day(s)</p><p>{{ \Illuminate\Support\Str::limit(\App\Support\PublicContent::text($p->description),160) }}</p><p>Next: {{ $row['next']->starts_at->timezone('Asia/Amman')->format('d M Y, H:i') }} · {{ $row['next']->remaining() }} seats</p></div><div class="vj-hotel-card-price"><span class="vj-hotel-meta">From / person</span><strong>JOD {{ number_format((float)$row['price'],2) }}</strong><a class="vj-hotel-btn" href="{{ route('programs.show',$p->id) }}">View program →</a></div></article>
 @empty<div class="vj-hotel-panel">No available programs match your search.</div>@endforelse</div>
-<nav class="vj-hotel-pages">@if($items->previousPageUrl())<a href="{{ $items->previousPageUrl() }}">{{ __('Previous') }}</a>@endif<span>Page {{ $items->currentPage() }} of {{ $items->lastPage() }}</span>@if($items->nextPageUrl())<a href="{{ $items->nextPageUrl() }}">{{ __('Next') }}</a>@endif</nav>
+<x-public.service-pagination :paginator="$items" :translated="true" />
 <p><a class="vj-hotel-link" href="{{ route('programs.mine') }}">{{ __('My bookings') }}</a> · <a class="vj-hotel-link" href="{{ route('programs.favorites') }}">Saved programs</a> · <a class="vj-hotel-link" href="{{ route('programs.manage') }}">Manage programs</a> · <a class="vj-hotel-link" href="{{ route('owner.hotels') }}">Apply as a partner</a></p>
 
 </div></main>

@@ -1,14 +1,17 @@
 @extends('public.layout')
 @section('title','Manage programs | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking', 'programs']" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · TOURISM PROGRAMS</span><h1>Tourism operator dashboard</h1><p>Create itineraries, publish fixed dates and manage available seats.</p></div></section><div class="vj-hotel-wrap">
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">VISIT JORDAN · TOURISM PROGRAMS</x-slot>
+    Tourism operator dashboard
+    <x-slot name="description">Create itineraries, publish fixed dates and manage available seats.</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
 @unless(auth()->user()->isAdmin())<p><a href="{{ route('owner.dashboard') }}">← Owner dashboard</a></p>@endunless
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
+<x-public.service-notice type="error" :error-bag="$errors" />
+<x-public.service-notice type="status" />
 
 <section class="vj-hotel-panel"><h2>Register tourism company</h2><p>Approved owners can publish companies and programs directly.</p><form method="POST" action="{{ route('programs.company') }}">@csrf<div class="vj-hotel-fields"><label>Company name<input name="name" required maxlength="255"></label><label>Email<input type="email" name="email"></label><label>Website<input type="url" name="website"></label><button class="vj-hotel-btn">Submit company</button></div></form></section>
 @if($companies->isNotEmpty())
@@ -23,7 +26,7 @@
 <form method="POST" action="{{ route('programs.departure',$p->id) }}">@csrf<div class="vj-hotel-fields"><label>Start (Jordan time)<input type="datetime-local" name="starts_at" required></label><label>Capacity<input type="number" min="1" max="100" name="capacity" value="{{ $p->capacity??12 }}" required></label><label>Price per person<input type="number" min="1" max="10000" step="0.01" name="price_per_person" value="{{ $p->price_per_person }}" required></label><button class="vj-hotel-btn">Add fixed date</button></div></form>
 </section>
 @endforeach
-<nav class="vj-hotel-pages">@if($programs->previousPageUrl())<a href="{{ $programs->previousPageUrl() }}">Previous</a>@endif<span>Page {{ $programs->currentPage() }} of {{ $programs->lastPage() }}</span>@if($programs->nextPageUrl())<a href="{{ $programs->nextPageUrl() }}">Next</a>@endif</nav>
+<x-public.service-pagination :paginator="$programs" />
 @else<section class="vj-hotel-panel">No approved tourism companies. Register a company above or ask the administrator to approve an existing application.</section>@endif
 <section class="vj-hotel-panel"><h2>Recent reservations</h2><div class="vj-hotel-table-wrap"><table class="vj-hotel-table"><thead><tr><th>Program</th><th>Departure (Jordan)</th><th>Seats</th><th>Amount</th><th>Status</th></tr></thead><tbody>@forelse($bookings as $b)<tr><td>{{ $b->tourismProgram?->name['en']??'' }}</td><td>{{ $b->starts_at?->timezone('Asia/Amman')->format('d M Y H:i') }}</td><td>{{ $b->party_size }}</td><td>{{ $b->currency }} {{ $b->total_amount }}</td><td>{{ $b->status }}</td></tr>@empty<tr><td colspan="5">No reservations</td></tr>@endforelse</tbody></table></div></section>
 <p><a href="{{ route('public.catalog.programs') }}" class="vj-hotel-link">Public programs</a></p>

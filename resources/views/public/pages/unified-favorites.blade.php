@@ -1,14 +1,14 @@
 @extends('public.layout')
 @section('title',__('Favorites').' | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}">
-<link rel="stylesheet" href="{{ asset('css/owner-dashboard.css') }}">
+<x-public.service-styles :styles="['hotel-booking', 'programs', 'owner-dashboard']" :versioned="false" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><h1>{{ __('Favorites') }}</h1></div></section><div class="vj-hotel-wrap">
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
+<main class="vj-hotel-page"><x-public.service-hero>
+    {{ __('Favorites') }}
+</x-public.service-hero><div class="vj-hotel-wrap">
+<x-public.service-notice type="status" />
+<x-public.service-notice type="error" :error-bag="$errors" />
 <section class="vj-hotel-panel">@forelse($favorites as $f)
 <article class="program-day"><h3>{{ $f->target_snapshot['name']??('#'.$f->target_id) }}</h3><p>{{ __(ucfirst(str_replace('_',' ',$f->target_type))) }}</p>
 @if($f->source==='local')

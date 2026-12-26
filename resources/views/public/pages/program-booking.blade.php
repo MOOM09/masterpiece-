@@ -1,13 +1,16 @@
 @extends('public.layout')
 @section('title','Program booking | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking', 'programs']" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · TOURISM PROGRAMS</span><h1>{{ ucfirst($b->status) }}</h1><p>Test booking — no real travel or payment.</p></div></section><div class="vj-hotel-wrap">
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">VISIT JORDAN · TOURISM PROGRAMS</x-slot>
+    {{ ucfirst($b->status) }}
+    <x-slot name="description">Test booking — no real travel or payment.</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
+<x-public.service-notice type="error" :error-bag="$errors" />
+<x-public.service-notice type="status" />
 
 <section class="vj-hotel-panel"><h2>{{ $b->booking_details['program_name']??'Program' }}</h2><p>Reference: {{ $b->external_booking_reference??('#'.$b->id) }}</p><p>Departure: {{ $b->starts_at?->timezone('Asia/Amman')->format('d M Y H:i') }} · {{ $b->party_size }} travelers</p><p>Total: JOD {{ $b->total_amount }}</p><p>Stripe: {{ $b->payments->first()?->status??'Not started' }}</p>
 @if($b->status==='pending')

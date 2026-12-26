@@ -1,13 +1,16 @@
 @extends('public.layout')
 @section('title','Program details | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking', 'programs']" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · TOURISM PROGRAMS</span><h1>{{ \App\Support\PublicContent::text($p->name) }}</h1><p>{{ \App\Support\PublicContent::text($p->company->name) }} · {{ $p->duration_days }} day(s)</p></div></section><div class="vj-hotel-wrap">
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">VISIT JORDAN · TOURISM PROGRAMS</x-slot>
+    {{ \App\Support\PublicContent::text($p->name) }}
+    <x-slot name="description">{{ \App\Support\PublicContent::text($p->company->name) }} · {{ $p->duration_days }} day(s)</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
+<x-public.service-notice type="error" :error-bag="$errors" />
+<x-public.service-notice type="status" />
 
 <p class="program-back"><a class="vj-hotel-link" href="{{ route('public.catalog.programs') }}">← All programs</a></p>
 @if($p->demo_key)<p class="vj-hotel-alert">Educational demo itinerary. Not a real commercial tour.</p>@endif
@@ -34,7 +37,7 @@ $dep=$row['departure'];
 @empty<p>No upcoming departures.</p>@endforelse</section>
 <section class="vj-hotel-panel"><h2>{{ __('Verified traveler reviews') }}</h2>@forelse($reviews as $review)<article class="program-day">
 @include('public.partials.translated-review',['review'=>$review])
-</article>@empty<p>{{ __('No reviews yet.') }}</p>@endforelse <nav class="vj-hotel-pages">@if($reviews->previousPageUrl())<a href="{{ $reviews->previousPageUrl() }}">{{ __('Previous') }}</a>@endif<span>Page {{ $reviews->currentPage() }} of {{ $reviews->lastPage() }}</span>@if($reviews->nextPageUrl())<a href="{{ $reviews->nextPageUrl() }}">{{ __('Next') }}</a>@endif</nav></section>
+</article>@empty<p>{{ __('No reviews yet.') }}</p>@endforelse <x-public.service-pagination :paginator="$reviews" :translated="true" /></section>
 <script src="{{ asset('js/programs.js') }}?v=1" defer></script>
 
 </div></main>

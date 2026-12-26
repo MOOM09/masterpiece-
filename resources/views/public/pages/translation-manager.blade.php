@@ -1,10 +1,13 @@
 @extends('public.layout')
 @section('title',__('Translations').' | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}">
+<x-public.service-styles :styles="['hotel-booking']" :versioned="false" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><h1>{{ __('Translations') }}</h1><p>{{ __('Manual translations are preserved. New content is translated automatically.') }}</p></div></section><div class="vj-hotel-wrap">
+<main class="vj-hotel-page"><x-public.service-hero>
+    {{ __('Translations') }}
+    <x-slot name="description">{{ __('Manual translations are preserved. New content is translated automatically.') }}</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
 @if(session('status'))<p>{{ session('status') }}</p>@endif
 @if($errors->any())<p>{{ $errors->first() }}</p>@endif
 <form method="GET" class="vj-hotel-panel"><label>{{ __('Type') }}<select name="kind">@foreach($kinds as $k)<option value="{{ $k }}" @selected($kind===$k)>{{ __(ucfirst(str_replace('_',' ',$k))) }}</option>@endforeach</select></label><button class="vj-hotel-btn">{{ __('Search') }}</button></form>

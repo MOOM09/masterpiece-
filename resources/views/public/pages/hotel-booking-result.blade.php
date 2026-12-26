@@ -1,16 +1,20 @@
 @extends('public.layout')
 @section('title','Hotel booking | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking']" />
 @endsection
 @section('content')
 @php
 $d=$booking->booking_details??[];
 $p=$booking->payments->first();
 @endphp
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>TEST BOOKING · NO REAL RESERVATION</span><h1>{{ ucfirst($booking->status) }}</h1><p>{{ $d['hotel_name']??'Hotel' }}</p></div></section><div class="vj-hotel-wrap">
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">TEST BOOKING · NO REAL RESERVATION</x-slot>
+    {{ ucfirst($booking->status) }}
+    <x-slot name="description">{{ $d['hotel_name']??'Hotel' }}</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
 <section class="vj-hotel-panel">
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
+<x-public.service-notice type="error" :error-bag="$errors" />
 <h2>Booking #{{ $booking->id }}</h2>
 <p>Source: {{ $booking->booking_source==='external'?'Hotelbeds test':'Local simulation' }}</p>
 <p>Room: {{ $d['room']??'' }} · {{ $d['board']??'' }}</p>

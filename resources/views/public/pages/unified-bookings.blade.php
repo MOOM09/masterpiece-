@@ -1,14 +1,14 @@
 @extends('public.layout')
 @section('title',__('My bookings').' | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}">
-<link rel="stylesheet" href="{{ asset('css/owner-dashboard.css') }}">
+<x-public.service-styles :styles="['hotel-booking', 'programs', 'owner-dashboard']" :versioned="false" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><h1>{{ __('My bookings') }}</h1></div></section><div class="vj-hotel-wrap">
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
+<main class="vj-hotel-page"><x-public.service-hero>
+    {{ __('My bookings') }}
+</x-public.service-hero><div class="vj-hotel-wrap">
+<x-public.service-notice type="status" />
+<x-public.service-notice type="error" :error-bag="$errors" />
 <section class="vj-hotel-panel"><nav class="owner-nav"><a href="{{ route('bookings.index') }}">{{ __('My bookings') }}</a><a href="{{ route('favorites.index') }}">{{ __('Favorites') }}</a><a href="{{ route('visit.notifications') }}">{{ __('Notifications') }}</a><a href="{{ route('traveler.profile') }}">{{ __('Profile') }}</a></nav>
 <div class="owner-stats">@foreach(['pending','confirmed','completed','cancelled','failed'] as $s)<div><span>{{ __(ucfirst($s)) }}</span><strong>{{ $counts[$s]??0 }}</strong></div>@endforeach</div>
 <form method="GET"><div class="vj-hotel-fields"><label>{{ __('Type') }}<select name="type"><option value="">{{ __('All services') }}</option>@foreach(['hotel','restaurant','flight','tour_guide','tourism_program'] as $t)<option value="{{ $t }}" @selected(($d['type']??'')===$t)>{{ __(ucfirst(str_replace('_',' ',$t))) }}</option>@endforeach</select></label><label>{{ __('Status') }}<select name="status"><option value="">{{ __('All statuses') }}</option>@foreach(['pending','confirmed','completed','cancelled','failed'] as $s)<option value="{{ $s }}" @selected(($d['status']??'')===$s)>{{ __(ucfirst($s)) }}</option>@endforeach</select></label><button class="vj-hotel-btn">{{ __('Search') }}</button></div></form></section>

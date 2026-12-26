@@ -1,15 +1,17 @@
 @extends('public.layout')
 @section('title','Guide dashboard | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/guides.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking', 'programs', 'guides']" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · TOUR GUIDES</span><h1>Guide dashboard</h1><p>Register your professional profile and manage requested tours.</p></div></section><div class="vj-hotel-wrap">
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">VISIT JORDAN · TOUR GUIDES</x-slot>
+    Guide dashboard
+    <x-slot name="description">Register your professional profile and manage requested tours.</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
 <p><a href="{{ route('owner.dashboard') }}">← Owner dashboard</a></p>
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
+<x-public.service-notice type="error" :error-bag="$errors" />
+<x-public.service-notice type="status" />
 
 <section class="vj-hotel-panel"><h2>{{ $guide?'Edit guide profile':'Apply as a tour guide' }}</h2>
 @if($guide)<p>Status: {{ $guide->approval_status }} · {{ $guide->license_reviewed_at?'License reviewed':'Awaiting license review' }}</p><p>Profile edits require a new review. Resolve active requests before editing.</p>@endif
@@ -33,6 +35,6 @@
 <p><button class="vj-hotel-btn">Submit for administrator review</button></p></form></section>
 <section class="vj-hotel-panel"><h2>Upcoming schedule · Jordan time</h2>@forelse($schedule as $day=>$entries)<div class="program-day"><h3>{{ $day }}</h3>@foreach($entries as $entry)<p>{{ $entry->starts_at->timezone('Asia/Amman')->format('H:i') }}–{{ $entry->ends_at->timezone('Asia/Amman')->format('H:i') }} · {{ $entry->party_size }} guests · {{ $entry->status==='confirmed'?'Confirmed':'Awaiting payment' }}</p>@endforeach</div>@empty<p>No approved or confirmed appointments.</p>@endforelse</section>
 <section class="vj-hotel-panel"><h2>Tour requests and schedule</h2><p>Approve only if you can cover the requested date. Overlapping approved or confirmed bookings are blocked.</p>
-<div class="vj-hotel-table-wrap"><table class="vj-hotel-table"><thead><tr><th>Guide / reference</th><th>Start (Jordan)</th><th>Group</th><th>Total</th><th>Request / booking</th><th>Decision</th></tr></thead><tbody>@forelse($bookings as $b)<tr><td>{{ $b->booking_details['guide_name']??'Guide' }} #{{ $b->id }}</td><td>{{ $b->starts_at?->timezone('Asia/Amman')->format('d M Y H:i') }} · {{ $b->booking_details['hours']??'' }} hours<br>{{ $b->booking_details['language']??'' }}<br>{{ $b->notes }}</td><td>{{ $b->party_size }}</td><td>{{ $b->currency }} {{ $b->total_amount }}</td><td>{{ $b->guide_request_status }} / {{ $b->status }}</td><td>@if($b->status==='pending' && $b->guide_request_status==='requested')<form method="POST" action="{{ route('guides.decision',$b->id) }}">@csrf<button class="vj-hotel-btn" name="decision" value="approved">Approve</button> <button class="vj-hotel-link" name="decision" value="rejected">Reject</button></form>@endif</td></tr>@empty<tr><td colspan="6">No requests.</td></tr>@endforelse</tbody></table></div><nav class="vj-hotel-pages">@if($bookings->previousPageUrl())<a href="{{ $bookings->previousPageUrl() }}">Previous</a>@endif<span>Page {{ $bookings->currentPage() }} of {{ $bookings->lastPage() }}</span>@if($bookings->nextPageUrl())<a href="{{ $bookings->nextPageUrl() }}">Next</a>@endif</nav></section>
+<div class="vj-hotel-table-wrap"><table class="vj-hotel-table"><thead><tr><th>Guide / reference</th><th>Start (Jordan)</th><th>Group</th><th>Total</th><th>Request / booking</th><th>Decision</th></tr></thead><tbody>@forelse($bookings as $b)<tr><td>{{ $b->booking_details['guide_name']??'Guide' }} #{{ $b->id }}</td><td>{{ $b->starts_at?->timezone('Asia/Amman')->format('d M Y H:i') }} · {{ $b->booking_details['hours']??'' }} hours<br>{{ $b->booking_details['language']??'' }}<br>{{ $b->notes }}</td><td>{{ $b->party_size }}</td><td>{{ $b->currency }} {{ $b->total_amount }}</td><td>{{ $b->guide_request_status }} / {{ $b->status }}</td><td>@if($b->status==='pending' && $b->guide_request_status==='requested')<form method="POST" action="{{ route('guides.decision',$b->id) }}">@csrf<button class="vj-hotel-btn" name="decision" value="approved">Approve</button> <button class="vj-hotel-link" name="decision" value="rejected">Reject</button></form>@endif</td></tr>@empty<tr><td colspan="6">No requests.</td></tr>@endforelse</tbody></table></div><x-public.service-pagination :paginator="$bookings" /></section>
 </div></main>
 @endsection

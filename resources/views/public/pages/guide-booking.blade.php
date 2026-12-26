@@ -1,14 +1,16 @@
 @extends('public.layout')
 @section('title','Guide booking | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/guides.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking', 'programs', 'guides']" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · TOUR GUIDES</span><h1>{{ ucfirst($b->guide_request_status) }}</h1><p>Test guide request — no real tour or charge.</p></div></section><div class="vj-hotel-wrap">
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">VISIT JORDAN · TOUR GUIDES</x-slot>
+    {{ ucfirst($b->guide_request_status) }}
+    <x-slot name="description">Test guide request — no real tour or charge.</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
+<x-public.service-notice type="error" :error-bag="$errors" />
+<x-public.service-notice type="status" />
 
 <section class="vj-hotel-panel"><h2>{{ $b->booking_details['guide_name']??'Guide' }}</h2>
 <p>Booking: {{ $b->external_booking_reference??('#'.$b->id) }} · {{ $b->status }}</p><p>{{ $b->starts_at?->timezone('Asia/Amman')->format('d M Y H:i') }} → {{ $b->ends_at?->timezone('Asia/Amman')->format('d M Y H:i') }} · {{ $b->party_size }} guests</p><p>{{ $b->booking_details['language']??'' }} · {{ $b->booking_details['hours']??'' }} hours</p><p>Total: JOD {{ $b->total_amount }}</p><p>Payment: {{ $b->payments->first()?->status??'Not started' }}</p>

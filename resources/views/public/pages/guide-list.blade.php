@@ -1,14 +1,16 @@
 @extends('public.layout')
 @section('title','Tour guides | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/guides.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking', 'programs', 'guides']" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · TOUR GUIDES</span><h1>Explore Jordan with a guide</h1><p>Choose a guide, request your preferred time and pay only after approval.</p></div></section><div class="vj-hotel-wrap">
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">VISIT JORDAN · TOUR GUIDES</x-slot>
+    Explore Jordan with a guide
+    <x-slot name="description">Choose a guide, request your preferred time and pay only after approval.</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
+<x-public.service-notice type="error" :error-bag="$errors" />
+<x-public.service-notice type="status" />
 
 <form class="vj-hotel-panel" method="GET"><h2>{{ __('Find a guide') }}</h2><div class="vj-hotel-fields">
 <label>{{ __('Name') }}<input name="q" maxlength="100" value="{{ $d['q']??'' }}"></label>
@@ -23,6 +25,6 @@
 <h2>{{ $guides->total() }} guides</h2><div class="vj-hotel-results">@forelse($guides as $g)
 @include('public.pages.partials.guide-card',['g'=>$g])
 @empty<div class="vj-hotel-panel">No matching guides.</div>@endforelse</div>
-<nav class="vj-hotel-pages">@if($guides->previousPageUrl())<a href="{{ $guides->previousPageUrl() }}">{{ __('Previous') }}</a>@endif<span>Page {{ $guides->currentPage() }} of {{ $guides->lastPage() }}</span>@if($guides->nextPageUrl())<a href="{{ $guides->nextPageUrl() }}">{{ __('Next') }}</a>@endif</nav><p><a href="{{ route('guides.dashboard') }}">Become a guide</a> · <a href="{{ route('guides.mine') }}">My requests and bookings</a> · <a href="{{ route('guides.favorites') }}">Saved guides</a></p>
+<x-public.service-pagination :paginator="$guides" :translated="true" /><p><a href="{{ route('guides.dashboard') }}">Become a guide</a> · <a href="{{ route('guides.mine') }}">My requests and bookings</a> · <a href="{{ route('guides.favorites') }}">Saved guides</a></p>
 </div></main>
 @endsection

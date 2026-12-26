@@ -1,14 +1,16 @@
 @extends('public.layout')
 @section('title','Guide details | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/guides.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking', 'programs', 'guides']" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · TOUR GUIDES</span><h1>{{ $guide ? $guide->first_name.' '.$guide->last_name : 'Tour guides' }}</h1><p>Private and group tours · Request your preferred date.</p></div></section><div class="vj-hotel-wrap">
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">VISIT JORDAN · TOUR GUIDES</x-slot>
+    {{ $guide ? $guide->first_name.' '.$guide->last_name : 'Tour guides' }}
+    <x-slot name="description">Private and group tours · Request your preferred date.</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
+<x-public.service-notice type="error" :error-bag="$errors" />
+<x-public.service-notice type="status" />
 
 <p class="program-back"><a class="vj-hotel-link" href="{{ route('public.plan-tour-guides') }}">← All guides</a></p>
 @if(!$guide)<section class="vj-hotel-panel"><p>Select a guide from the directory.</p></section>@else
@@ -40,7 +42,7 @@
 <section class="vj-hotel-panel"><h2>{{ __('Verified reviews') }}</h2>@forelse($reviews as $review)<article class="program-day">
 @include('public.partials.translated-review',['review'=>$review])
 </article>@empty<p>No verified reviews yet.</p>@endforelse
-<nav class="vj-hotel-pages">@if($reviews->previousPageUrl())<a href="{{ $reviews->previousPageUrl() }}">{{ __('Previous') }}</a>@endif<span>Page {{ $reviews->currentPage() }} of {{ $reviews->lastPage() }}</span>@if($reviews->nextPageUrl())<a href="{{ $reviews->nextPageUrl() }}">{{ __('Next') }}</a>@endif</nav></section>@endif
+<x-public.service-pagination :paginator="$reviews" :translated="true" /></section>@endif
 <script src="{{ asset('js/guides.js') }}?v=1" defer></script>
 </div></main>
 @endsection

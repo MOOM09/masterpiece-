@@ -1,14 +1,15 @@
 @extends('public.layout')
 @section('title','Unified owner dashboard | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/programs.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/owner-dashboard.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking', 'programs', 'owner-dashboard']" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · PARTNER SERVICES</span><h1>{{ __('Unified owner dashboard') }}</h1></div></section><div class="vj-hotel-wrap">
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">VISIT JORDAN · PARTNER SERVICES</x-slot>
+    {{ __('Unified owner dashboard') }}
+</x-public.service-hero><div class="vj-hotel-wrap">
+<x-public.service-notice type="status" />
+<x-public.service-notice type="error" :error-bag="$errors" />
 
 <section class="vj-hotel-panel"><h2>{{ __('Account') }}</h2><p>{{ $owner?->business_name??auth()->user()->name }} · {{ $owner?->approval_status??'Not registered' }}</p>
 @if(!$owner||$owner->approval_status==='rejected')<form action="{{ route('owner.apply') }}" method="POST">@csrf<label>Business name<input name="business_name" required maxlength="255" value="{{ old('business_name',$owner?->business_name) }}"></label><button class="vj-hotel-btn">Apply as owner</button></form>
@@ -36,10 +37,10 @@
 @else<p>Register an active airline company first.</p>@endif
 @foreach($flights as $f)<details class="program-day"><summary>{{ $f->flight_number }} · {{ $f->origin }} → {{ $f->destination }} · {{ $f->remaining() }}/{{ $f->capacity }} seats · JOD {{ $f->price_per_person }}</summary>
 @if($f->starts_at->gt(now()->addHours(2))&&$companies->where('id',$f->company_id)->where('approval_status','approved')->where('is_active',true)->isNotEmpty())<form method="POST" action="{{ route('owner.flight.update',$f->id) }}">@csrf @method('PUT') @include('public.pages.partials.owner-flight',['f'=>$f])</form>@endif</details>@endforeach
-<nav class="vj-hotel-pages">@if($flights->previousPageUrl())<a href="{{ $flights->previousPageUrl() }}">{{ __('Previous') }}</a>@endif<span>Page {{ $flights->currentPage() }} of {{ $flights->lastPage() }}</span>@if($flights->nextPageUrl())<a href="{{ $flights->nextPageUrl() }}">{{ __('Next') }}</a>@endif</nav><p><a href="{{ route('local-flights.index') }}">Open public local flights</a></p></section>
+<x-public.service-pagination :paginator="$flights" :translated="true" /><p><a href="{{ route('local-flights.index') }}">Open public local flights</a></p></section>
 <section class="vj-hotel-panel" id="bookings"><h2>{{ __('Bookings') }}</h2><div class="vj-hotel-table-wrap"><table class="vj-hotel-table"><thead><tr><th>Reference</th><th>{{ __('Type') }}</th><th>Dates</th><th>{{ __('Guests') }}</th><th>{{ __('Total') }}</th><th>{{ __('Status') }}</th><th>Action</th></tr></thead><tbody>
 @forelse($bookings as $b)<tr><td>{{ $b->external_booking_reference??('#'.$b->id) }}</td><td>{{ str_replace('_',' ',$b->booking_type) }}</td><td>{{ $b->starts_at?->timezone('Asia/Amman')->format('d M Y H:i') }} → {{ $b->ends_at?->timezone('Asia/Amman')->format('d M Y H:i') }}</td><td>{{ $b->party_size }}</td><td>{{ $b->currency }} {{ $b->total_amount }}</td><td>{{ $b->status }} {{ $b->guide_request_status }}</td><td>@if($b->status==='confirmed'&&$b->ends_at?->isPast()&&empty($b->booking_details['refund_state'])&&$b->payments->contains('status','paid'))<form method="POST" action="{{ route('owner.booking.complete',$b->id) }}">@csrf<button class="vj-hotel-btn">{{ __('Mark completed') }}</button></form>@elseif($b->guide_request_status==='requested')<a href="{{ route('guides.dashboard') }}">Review request</a>@endif</td></tr>@empty<tr><td colspan="7">No bookings.</td></tr>@endforelse</tbody></table></div>
-<nav class="vj-hotel-pages">@if($bookings->previousPageUrl())<a href="{{ $bookings->previousPageUrl() }}">{{ __('Previous') }}</a>@endif<span>Page {{ $bookings->currentPage() }} of {{ $bookings->lastPage() }}</span>@if($bookings->nextPageUrl())<a href="{{ $bookings->nextPageUrl() }}">{{ __('Next') }}</a>@endif</nav></section>
+<x-public.service-pagination :paginator="$bookings" :translated="true" /></section>
 <section class="vj-hotel-panel" id="reviews"><h2>{{ __('Verified reviews') }}</h2><p>Latest 50 reviews of completed bookings. Owners may publish one reply, not delete reviews.</p>@forelse($reviews as $v)<article class="program-day"><strong>Booking #{{ $v->booking_id }} · {{ $v->rating }}/5</strong><p>{{ $v->comment }}</p>@if($v->owner_reply!==null)<p><strong>Your reply:</strong> {{ $v->owner_reply }}</p>@else<form method="POST" action="{{ route('owner.review.reply',$v->id) }}">@csrf<label>Public reply<textarea name="reply" maxlength="2000" required></textarea></label><button class="vj-hotel-btn">{{ __('Publish reply') }}</button></form>@endif</article>@empty<p>No verified reviews.</p>@endforelse</section>
 @endif
 </div></main>

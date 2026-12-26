@@ -1,11 +1,15 @@
 @extends('public.layout')
 @section('title','Hotels | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking']" />
 @endsection
 @section('content')
 <main class="vj-hotel-page">
-<section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>STAY IN JORDAN</span><h1>{{ __('Find your perfect stay') }}</h1><p>Discover local hotels and Hotelbeds test offers in Amman, Aqaba and Ma'an / Petra.</p></div></section>
+<x-public.service-hero>
+    <x-slot name="eyebrow">STAY IN JORDAN</x-slot>
+    {{ __('Find your perfect stay') }}
+    <x-slot name="description">Discover local hotels and Hotelbeds test offers in Amman, Aqaba and Ma'an / Petra.</x-slot>
+</x-public.service-hero>
 <div class="vj-hotel-wrap">
 <form method="GET" action="{{ route('public.catalog.hotels') }}" class="vj-hotel-panel">
 <h2>{{ __('Search hotels') }}</h2>

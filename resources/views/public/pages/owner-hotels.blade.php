@@ -1,13 +1,17 @@
 @extends('public.layout')
 @section('title','Owner hotels | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=1">
+<x-public.service-styles :styles="['hotel-booking']" />
 @endsection
 @section('content')
-<main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>VISIT JORDAN · PARTNERS</span><h1>Hotel partner dashboard</h1><p>Manage your hotel listings, rooms, prices, inventory and test reservations.</p></div></section><div class="vj-hotel-wrap">
+<main class="vj-hotel-page"><x-public.service-hero>
+    <x-slot name="eyebrow">VISIT JORDAN · PARTNERS</x-slot>
+    Hotel partner dashboard
+    <x-slot name="description">Manage your hotel listings, rooms, prices, inventory and test reservations.</x-slot>
+</x-public.service-hero><div class="vj-hotel-wrap">
 <p><a href="{{ route('owner.dashboard') }}">← Owner dashboard</a></p>
-@if(session('status'))<p class="vj-hotel-alert">{{ session('status') }}</p>@endif
-@if($errors->any())<p class="vj-hotel-alert">{{ $errors->first() }}</p>@endif
+<x-public.service-notice type="status" />
+<x-public.service-notice type="error" :error-bag="$errors" />
 @if(!$owner || $owner->approval_status==='rejected')
 <section class="vj-hotel-panel"><h2>Apply as an owner</h2>
 @if($owner?->rejection_reason)<p>{{ $owner->rejection_reason }}</p>@endif
@@ -28,7 +32,7 @@
 @endforeach
 <section class="vj-hotel-panel"><h2>Local reservations</h2><div class="vj-hotel-table-wrap"><table class="vj-hotel-table"><thead><tr><th>Hotel</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Amount</th><th>Status</th></tr></thead><tbody>
 @forelse($bookings as $b)<tr><td>{{ $b->hotel?->name['en']??'Hotel' }}</td><td>{{ $b->booking_details['room']??'' }}</td><td>{{ $b->booking_details['check_in']??'' }}</td><td>{{ $b->booking_details['check_out']??'' }}</td><td>{{ $b->party_size }}</td><td>{{ $b->currency }} {{ $b->total_amount }}</td><td>{{ $b->status }}</td></tr>@empty<tr><td colspan="7">No reservations yet.</td></tr>@endforelse</tbody></table></div>
-<nav class="vj-hotel-pages">@if($bookings->previousPageUrl())<a href="{{ $bookings->previousPageUrl() }}">Previous</a>@endif<span>Page {{ $bookings->currentPage() }} of {{ $bookings->lastPage() }}</span>@if($bookings->nextPageUrl())<a href="{{ $bookings->nextPageUrl() }}">Next</a>@endif</nav></section>
+<x-public.service-pagination :paginator="$bookings" /></section>
 @endif
 <p><a class="vj-hotel-link" href="{{ route('public.catalog.hotels') }}">Back to hotel search</a></p>
 </div></main>
