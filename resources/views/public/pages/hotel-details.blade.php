@@ -10,7 +10,7 @@ $s=$offer['stay'];
 @endphp
 <main class="vj-hotel-page"><section class="vj-hotel-hero"><div class="vj-hotel-wrap"><span>{{ $h['source']==='external'?'HOTELBEDS · TEST':'LOCAL PARTNER' }}</span><h1>{{ $h['name'] }}</h1><p>{{ $h['location'] }} · {{ $h['category'] }}</p></div></section><div class="vj-hotel-wrap">
 <p style="margin-top:20px"><a class="vj-hotel-link" href="{{ route('public.catalog.hotels',array_intersect_key($s,array_flip(['city','check_in','check_out','adults']))) }}">← Back to hotels</a></p>
-@if(count($h['images'])>0)<div class="vj-hotel-gallery">@foreach(array_slice($h['images'],0,5) as $image)<img src="{{ $image }}" alt="{{ $h['name'] }}" loading="lazy" referrerpolicy="no-referrer">@endforeach</div>@endif
+@if(count($h['images'])>0)<div class="vj-hotel-gallery">@foreach(array_slice($h['images'],0,5) as $image)<img decoding="async" src="{{ $image }}" alt="{{ $h['name'] }}" loading="lazy" referrerpolicy="no-referrer">@endforeach</div>@endif
 <section class="vj-hotel-panel"><h2>{{ __('About the hotel') }}</h2><p>{{ $h['description'] ?: 'Hotel description is not available.' }}</p><p>{{ $h['address'] }}</p>
 @if($h['latitude']!==null && $h['longitude']!==null)<p><a class="vj-hotel-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query={{ urlencode($h['latitude'].','.$h['longitude']) }}">View location on map ↗</a></p>@endif
 @if(!empty($h['facilities']))<h3>{{ __('Facilities') }}</h3><p>{{ implode(' · ',$h['facilities']) }}</p>@endif</section>

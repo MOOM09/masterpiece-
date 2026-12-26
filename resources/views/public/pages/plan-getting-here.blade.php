@@ -19,7 +19,7 @@
             <p>Discover Jordan's national airline and its international network. Explore available destinations and book directly through Royal Jordanian's official website.</p>
             <div class="royalLinks"><a class="solidLightLink" href="https://www.rj.com/" target="_blank" rel="noopener noreferrer">Book on Royal Jordanian <span>↗</span></a></div>
         </div>
-        <div class="royalVisual"><img src="{{ asset('visit-jordan/pages/plan/planImage/gettingHere/royalAirline.png') }}" alt="Royal Jordanian aircraft and cabin crew at an airport" loading="lazy"></div>
+        <div class="royalVisual"><img decoding="async" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/plan/planImage/gettingHere/royalAirline.png') }}" alt="Royal Jordanian aircraft and cabin crew at an airport" loading="lazy"></div>
     </div>
 </section>
 <section aria-labelledby="searchTitle" class="bookingSection" id="flightSearch">
@@ -81,15 +81,15 @@
 <div class="airportList">
 <article class="airportRow" id="queenAliaAirport">
 <div class="airportCopy"><h3>Queen Alia International Airport</h3><p>Located south of Amman, Queen Alia International Airport is Jordan’s main international airport. It welcomes travellers from around the world and provides convenient access to the capital and central Jordan.</p></div>
-<div class="airportImageBox"><img alt="Queen Alia International Airport exterior" class="airportImage" loading="lazy" src="/visit-jordan/pages/plan/planImage/gettingHere/aliaairport2.png"/></div>
+<div class="airportImageBox"><img decoding="async" alt="Queen Alia International Airport exterior" class="airportImage" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/plan/planImage/gettingHere/aliaairport2.png') }}"/></div>
 </article>
 <article class="airportRow reverseAirport" id="ammanCivilAirport">
 <div class="airportCopy"><h3>Amman Civil Airport (Marka)</h3><p>Marka Airport is located in eastern Amman. It serves general aviation and specialised operations. Passenger services may vary, so travellers should check flight availability in advance.</p></div>
-<div class="airportImageBox"><img alt="Amman Civil Airport in Marka" class="airportImage" loading="lazy" src="/visit-jordan/pages/plan/planImage/gettingHere/markaairport.png"/></div>
+<div class="airportImageBox"><img decoding="async" alt="Amman Civil Airport in Marka" class="airportImage" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/plan/planImage/gettingHere/markaairport.png') }}"/></div>
 </article>
 <article class="airportRow" id="kingHusseinAirport">
 <div class="airportCopy"><h3>King Hussein International Airport</h3><p>King Hussein International Airport serves the southern city of Aqaba. It is a convenient starting point for exploring the Red Sea, Wadi Rum and Petra.</p></div>
-<div class="airportImageBox"><img alt="King Hussein International Airport in Aqaba" class="airportImage" loading="lazy" src="/visit-jordan/pages/plan/planImage/gettingHere/hussienairport.png"/></div>
+<div class="airportImageBox"><img decoding="async" alt="King Hussein International Airport in Aqaba" class="airportImage" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/plan/planImage/gettingHere/hussienairport.png') }}"/></div>
 </article>
 </div>
 </div>

@@ -39,15 +39,15 @@
 }
 
 #aboutMenu .aboutMegaPhoto {
-    background-image: url("../../../landingPageImage/royal.png");
+    background-image: var(--vj-image-463f249f91f082c3, url("../../../landingPageImage/royal.png"));
 }
 
 #planMenu .aboutMegaPhoto {
-    background-image: url("../../../landingPageImage/petra.png");
+    background-image: var(--vj-image-d8519460eecca1c1, url("../../../landingPageImage/petra.png"));
 }
 
 #thingsMenu .aboutMegaPhoto {
-    background-image: url("../../../landingPageImage/bole.png");
+    background-image: var(--vj-image-2ad194efd32bc6f4, url("../../../landingPageImage/bole.png"));
 }
 
 .siteHeader:has(.aboutDetails[open]) .navPending {
@@ -534,39 +534,39 @@
 }
 
 .historyPhotoPlaceholder--bread {
-    --historyOptionalImage: url('../aboutImage/historyImage/historyBread.jpg');
+    --historyOptionalImage: var(--vj-image-9640d1844be25c55, url('../aboutImage/historyImage/historyBread.jpg'));
 }
 
 .historyPhotoPlaceholder--statues {
-    --historyOptionalImage: url('../aboutImage/historyImage/historyAinGhazal.jpg');
+    --historyOptionalImage: var(--vj-image-28974af4b22ac76f, url('../aboutImage/historyImage/historyAinGhazal.jpg'));
 }
 
 .historyPhotoPlaceholder--ammon {
-    --historyOptionalImage: url('../aboutImage/historyImage/historyAmmon.jpg');
+    --historyOptionalImage: var(--vj-image-25008a42c6215a3e, url('../aboutImage/historyImage/historyAmmon.jpg'));
 }
 
 .historyPhotoPlaceholder--petra {
-    --historyOptionalImage: url('../aboutImage/historyImage/historyPetra.jpg');
+    --historyOptionalImage: var(--vj-image-bf780bb4f74c586a, url('../aboutImage/historyImage/historyPetra.jpg'));
 }
 
 .historyPhotoPlaceholder--jerash {
-    --historyOptionalImage: url('../aboutImage/historyImage/historyJerash.jpg');
+    --historyOptionalImage: var(--vj-image-fae228aa2e4b3005, url('../aboutImage/historyImage/historyJerash.jpg'));
 }
 
 .historyPhotoPlaceholder--castles {
-    --historyOptionalImage: url('../aboutImage/historyImage/historyDesertCastles.jpg');
+    --historyOptionalImage: var(--vj-image-5177395889347e83, url('../aboutImage/historyImage/historyDesertCastles.jpg'));
 }
 
 .historyPhotoPlaceholder--karak {
-    --historyOptionalImage: url('../aboutImage/historyImage/historyKarakCastle.jpg');
+    --historyOptionalImage: var(--vj-image-ba568e392e27b06b, url('../aboutImage/historyImage/historyKarakCastle.jpg'));
 }
 
 .historyPhotoPlaceholder--salt {
-    --historyOptionalImage: url('../aboutImage/historyImage/historyOttoman.jpg');
+    --historyOptionalImage: var(--vj-image-0da6d51ca5a5c748, url('../aboutImage/historyImage/historyOttoman.jpg'));
 }
 
 .historyPhotoPlaceholder--independence {
-    --historyOptionalImage: url('../aboutImage/historyImage/historyIndependence.jpg');
+    --historyOptionalImage: var(--vj-image-97755b493df568b7, url('../aboutImage/historyImage/historyIndependence.jpg'));
 }
 
 .historyBattleGrid {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale()==='ar'?'rtl':'ltr' }}">
+<html data-vj-fallback-image="{{ \App\Support\SiteImage::url('images/petra.webp') }}" lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale()==='ar'?'rtl':'ltr' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,10 +12,12 @@
 <link rel="stylesheet" href="{{ asset('css/public-site.css') }}">
 <script defer src="{{ asset('js/public-site.js') }}"></script>
 <link rel="stylesheet" href="{{ asset('css/localization.css') }}">
+@include('public.partials.site-image-assets')
 </head>
 <body>
 @include('public.partials.header')
 @yield('content')
+@include('public.partials.travel-info')
 @include('public.partials.footer')
 @stack('scripts')
 </body>

@@ -4,7 +4,6 @@ namespace App\Support;
 
 use App\Models\Event;
 use App\Models\Place;
-use App\Models\TourGuide;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 
@@ -32,10 +31,10 @@ class PublicContent
             $path = ltrim($image, '/');
             if (str_starts_with($path, 'public/')) $path = substr($path, 7);
             if (!str_contains($path, '..') && preg_match('~^(images|storage|visit-jordan)/[A-Za-z0-9_ ./-]+$~', $path)) {
-                return asset($path);
+                return SiteImage::url($path);
             }
         }
-        return asset($fallback);
+        return SiteImage::url($fallback);
     }
 
     public static function approved(Builder $query): Builder
@@ -61,12 +60,6 @@ class PublicContent
         return Event::query()->where('is_active', true)
             ->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true))
             ->with(['governorate', 'categories' => fn ($q) => $q->where('event_categories.is_active', true)]);
-    }
-
-    public static function guides(): Builder
-    {
-        return self::approved(TourGuide::query())->with(['places' => fn ($q) => $q
-            ->where('places.is_active', true)->whereHas('governorate', fn (Builder $g) => $g->where('is_active', true))]);
     }
 
     public static function dateRange(Event $event): string

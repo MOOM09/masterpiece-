@@ -7,7 +7,7 @@
 <div class="heroSlider">
 <!-- Slide 1: Aqaba -->
 <article class="heroSlide activeSlide">
-<img alt="Underwater tank in Aqaba" class="heroImage" src="{{ asset('images/aqba.webp') }}"/>
+<img fetchpriority="high" decoding="async" alt="Underwater tank in Aqaba" class="heroImage" src="{{ \App\Support\SiteImage::url('images/aqba.webp') }}"/>
 <div class="heroContent">
 <h1>
         {{ __('Discover the Wonders of Aqaba') }}
@@ -19,7 +19,7 @@
 </article>
 <!-- Slide 2: Downtown Amman -->
 <article class="heroSlide">
-<img alt="Downtown Amman" class="heroImage" src="{{ asset('images/downtown.webp') }}"/>
+<img fetchpriority="low" decoding="async" alt="Downtown Amman" class="heroImage" src="{{ \App\Support\SiteImage::url('images/downtown.webp') }}"/>
 <div class="heroContent">
 <h2>
         {{ __('Feel the Heartbeat of Amman') }}
@@ -34,7 +34,7 @@
 </article>
 <!-- Slide 3: Dead Sea -->
 <article class="heroSlide">
-<img alt="The Dead Sea in Jordan" class="heroImage" src="{{ asset('images/dead.webp') }}"/>
+<img fetchpriority="low" decoding="async" alt="The Dead Sea in Jordan" class="heroImage" src="{{ \App\Support\SiteImage::url('images/dead.webp') }}"/>
 <div class="heroContent">
 <h2>
         {{ __('Float Beyond the Ordinary') }}
@@ -49,7 +49,7 @@
 </article>
 <!-- Slide 4: Petra -->
 <article class="heroSlide">
-<img alt="The Treasury in Petra" class="heroImage" src="{{ asset('images/petra.webp') }}"/>
+<img fetchpriority="low" decoding="async" alt="The Treasury in Petra" class="heroImage" src="{{ \App\Support\SiteImage::url('images/petra.webp') }}"/>
 <div class="heroContent">
 <h2>
         {{ __('Step Into the Wonders of Petra') }}
@@ -101,82 +101,7 @@
 </div></div><div class="eventContent"><p class="eventLocation">⌖ {{ $content::text($event->location) ?: $content::text($event->governorate?->name) }}</p><h3>{{ $content::text($event->name) }}</h3><p class="eventDescription">{{ \Illuminate\Support\Str::limit($content::text($event->description),150) }}</p><div class="eventTags">@foreach($event->categories as $category)<span>{{ $content::text($category->name) }}</span>@endforeach</div></div></a> @endforeach</div>@endif
 <div class="vj-pages"><a href="{{ route('public.events') }}">View all events →</a></div>
 </section>
-<!-- ================= TRAVEL INFORMATION ================= -->
-<section class="travelInfoSection" id="travelInformation">
-<h2 class="travelInfoTitle">
-     Things to Know Before Traveling
-    </h2>
-<div class="travelInfoGrid">
-<!-- Getting Here -->
-<article class="travelInfoItem">
-<div class="travelInfoIcon">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 64 64">
-<path d="M32 5c-2 0-3 3-3 6v19L9 42v8l20-7v10l-7 5v4l10-4 10 4v-4l-7-5V43l20 7v-8L35 30V11c0-3-1-6-3-6Z">
-</path>
-</svg>
-</div>
-<h3>
-       {{ __('Getting Here') }}
-      </h3>
-<p>
-       Planning your trip to Jordan?
 
-                Discover how to reach our beautiful country.
-      </p>
-<a class="travelInfoLink" href="/plan/getting-here">
-       Read More →
-      </a>
-</article>
-<!-- Travel Tips -->
-<article class="travelInfoItem">
-<div class="travelInfoIcon">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 64 64">
-<path d="M7 16 24 9l16 7 17-7v39l-17 7-16-7-17 7V16Z">
-</path>
-<path d="M24 9v39M40 16v39">
-</path>
-<circle cx="40" cy="25" r="5">
-</circle>
-<path d="M40 30v9">
-</path>
-</svg>
-</div>
-<h3>
-       Travel Tips
-      </h3>
-<p>
-       Make the most of your visit with helpful
-
-                travel advice and essential information.
-      </p>
-<span aria-disabled="true" class="travelInfoLink">
-       Coming Soon
-      </span>
-</article>
-<!-- Getting Around -->
-<article class="travelInfoItem">
-<div class="travelInfoIcon">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 64 64">
-<path d="M9 55V21l15-7v41M24 55V7l17 6v42M41 55V27l14-6v34">
-</path>
-<path d="M15 29v3m0 7v3m15-25v3m6-3v3m-6 8v3m6-3v3m-6 8v3m6-3v3m11-10v3m0 7v3">
-</path>
-</svg>
-</div>
-<h3>
-       {{ __('Getting Around') }}
-      </h3>
-<p>
-       Explore Jordan with ease using
-
-                transportation options across the country.
-      </p>
-<a class="travelInfoLink" href="/plan/getting-around">
-       Read More →
-      </a>
-</article>
-</div>
-</section>
 </main>
 @endsection
 @push('scripts')

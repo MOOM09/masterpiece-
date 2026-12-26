@@ -1,4 +1,4 @@
-﻿# Visit Jordan 🇯🇴
+# Visit Jordan 🇯🇴
 
 Visit Jordan is a tourism platform designed to help local and international tourists discover Jordan, explore its destinations, and plan their travel experiences.
 
@@ -9,6 +9,10 @@ Developed as a Masterpiece project at Orange Coding Academy.
 **Phase 1 — Admin Dashboard: Completed**
 
 The project is currently under active development.
+
+For the first cleanup pass and how to use the source-only archive, see [Phase 1 cleanup](docs/PHASE_1_CLEANUP.md). The archive excludes the public assets by design; keep your existing public directory unchanged.
+
+For the next source cleanup and safe handling of generated files, see [Phase 6 cleanup](docs/PHASE_6_CLEANUP.md).
 
 ## Implemented Features
 
@@ -66,11 +70,11 @@ The project is currently under active development.
 
 ## Installation
 
-Install dependencies:
+Install dependencies from the lockfiles (PHP 8.4.1+ is required by the current Composer lockfile; PHP 8.5 is suitable):
 
 ```bash
 composer install
-npm install
+npm ci
 ```
 
 Create a local environment file from `.env.example`:
@@ -121,6 +125,8 @@ http://127.0.0.1:8000/dashboard
 
 ## Automated Testing
 
+Previous recorded results (not a fresh verification of this cleanup):
+
 | Test Suite | Passed | Failed |
 |---|---:|---:|
 | PHPUnit | 108 | 0 |
@@ -133,7 +139,7 @@ PHPUnit assertions: 287
 
 Create a separate MySQL database named `visit_jordan_testing`.
 
-Configure `.env.testing` to use this database before running tests.
+Copy `.env.testing.example` to `.env.testing`, set the local testing database credentials, and generate a testing-only application key with `php artisan key:generate --env=testing`. The template is intentionally free of credentials.
 
 ```bash
 php artisan test

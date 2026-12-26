@@ -6,7 +6,6 @@ use App\Models\Company;
 use App\Models\Review;
 use App\Support\PublicContent as Content;
 use App\Models\Hotel;
-use App\Models\Place;
 use App\Models\Restaurant;
 use App\Models\TourismProgram;
 use Illuminate\Database\Eloquent\Builder;
@@ -34,26 +33,19 @@ class PublicCatalogController extends Controller
         [$title, $description] = $settings[$catalog];
 
         $query = match ($catalog) {
-            'hotels' => $this->approved(Hotel::query())->with('governorate')
+            'hotels' => Content::approved(Hotel::query())->with('governorate')
                 ->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true)),
-            'restaurants' => $this->approved(Restaurant::query())->with('governorate')
+            'restaurants' => Content::approved(Restaurant::query())->with('governorate')
                 ->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true)),
-            'companies' => $this->approved(Company::query())->where('type', 'tourism'),
+            'companies' => Content::approved(Company::query())->where('type', 'tourism'),
             'programs' => TourismProgram::query()->where('is_active', true)
                 ->where('approval_status', 'approved')
-                ->whereHas('company', fn (Builder $q) => $this->approved($q)->where('type', 'tourism')),
+                ->whereHas('company', fn (Builder $q) => Content::approved($q)->where('type', 'tourism')),
             default => $this->places($catalog),
         };
 
-        $search = $request->query('q', '');
-        $search = is_string($search) ? Str::limit(trim($search), 100, '') : '';
-        if ($search !== '') {
-            $query->where(function (Builder $q) use ($search) {
-                foreach (['en','ar','fr'] as $lang) {
-                    $q->orWhere('name->'.$lang, 'like', '%'.$search.'%');
-                }
-            });
-        }
+        $search = Content::searchTerm($request->query('q', ''));
+        Content::searchName($query, $search);
 
         $items = $query->orderByDesc('id')->paginate(12)->withQueryString()
             ->through(fn ($item) => $this->card($item, $catalog));
@@ -88,25 +80,9 @@ class PublicCatalogController extends Controller
         return view('public.catalog-detail', compact('item','card','kind','activities','reviews'));
     }
 
-    private function approved(Builder $query): Builder
-    {
-        return $query->where('is_active', true)->where('approval_status', 'approved')
-            ->where(function (Builder $q) {
-                $q->whereNull('owner_id')->orWhereHas('owner', function (Builder $owner) {
-                    $owner->where('approval_status', 'approved')
-                        ->whereHas('user', fn (Builder $user) => $user
-                            ->where('is_active', true)
-                            ->where('role', 'owner')
-                            ->whereNotNull('email_verified_at')
-                            ->whereNotNull('phone_verified_at'));
-                });
-            });
-    }
-
     private function places(string $catalog): Builder
     {
-        $query = Place::query()->where('is_active', true)->with('governorate')
-            ->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true));
+        $query = Content::places();
 
         if ($catalog === 'beaches') {
             return $query->where(function (Builder $q) {
@@ -137,25 +113,19 @@ class PublicCatalogController extends Controller
         return is_string($value) ? $value : '';
     }
 
-    private function externalUrl(mixed $url): ?string
-    {
-        return is_string($url) && preg_match('~^https?://~i', $url)
-            && filter_var($url, FILTER_VALIDATE_URL) ? $url : null;
-    }
-
     private function imageUrl(mixed $images): string
     {
         foreach (is_array($images) ? $images : [] as $image) {
-            if ($url = $this->externalUrl($image)) return $url;
+            if ($url = Content::url($image)) return $url;
             if (is_string($image)) {
                 $path = ltrim($image, '/');
                 if (str_starts_with($path, 'public/')) $path = substr($path, 7);
                 if (!str_contains($path, '..') && preg_match('~^(images|storage|visit-jordan)/[A-Za-z0-9_ ./%-]+$~', $path)) {
-                    return asset($path);
+                    return \App\Support\SiteImage::url($path);
                 }
             }
         }
-        return asset('images/petra.webp');
+        return \App\Support\SiteImage::url('images/petra.webp');
     }
 
     private function card($item, string $catalog): array
@@ -174,7 +144,7 @@ class PublicCatalogController extends Controller
             'location' => $item->relationLoaded('governorate') ? $this->translate($item->governorate?->name) : '',
             'image' => $this->imageUrl($item->images),
             'detail' => $detail,
-            'url' => $this->externalUrl($item->website_url ?? null) ?? $this->externalUrl($item->google_maps_url ?? null),
+            'url' => Content::url($item->website_url ?? null) ?? Content::url($item->google_maps_url ?? null),
         ];
     }
 }

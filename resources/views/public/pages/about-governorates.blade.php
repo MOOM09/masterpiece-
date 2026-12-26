@@ -15,7 +15,7 @@ $content = \App\Support\PublicContent::class;
 <main class="cityPage" id="cityTop">
    <!-- Hero behind the shared navbar -->
    <section aria-labelledby="cityHeroTitle" class="cityHero">
-    <img alt="Historic Jordanian architecture" class="cityHeroImage" decoding="async" src="/visit-jordan/pages/about/aboutImage/governoratesImage/romani.png"/>
+    <img alt="Historic Jordanian architecture" class="cityHeroImage" decoding="async" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/governoratesImage/romani.png') }}"/>
     <div class="cityHeroContent cityContainer">
      <span class="cityEyebrow cityEyebrow--light">
       VISIT JORDAN &middot; DISCOVER THE COUNTRY

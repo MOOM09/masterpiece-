@@ -6,7 +6,8 @@
 <title>Visit Jordan | Admin</title>
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 <link rel="stylesheet" href="{{ asset('admin/admin.css').'?v=images-1' }}">
-<link rel="stylesheet" href="{{ asset('css/localization.css') }}"></head>
+<link rel="stylesheet" href="{{ asset('css/localization.css') }}">@include('public.partials.site-image-assets')
+</head>
 @php
 $sections = json_decode(file_get_contents(public_path('admin/sections.json')), true);
 $groups = collect($sections)->groupBy('group', true);
@@ -16,6 +17,7 @@ $section = $section ?? 'dashboard';
 <aside id="sidebar" class="sidebar" aria-label="Admin navigation">
 <a href="{{ route('dashboard') }}" class="brand">visit <strong>JORDAN</strong><small>ADMINISTRATION</small></a>
 <nav><a class="nav-link {{ $section === 'dashboard' ? 'selected' : '' }}" href="{{ route('dashboard') }}">Overview</a>
+<a class="nav-link" href="{{ route('admin.site-images.index') }}">Site images</a>
 @foreach($groups as $group => $items)
 <p class="nav-group">{{ $group }}</p>
 @foreach($items as $key => $item)

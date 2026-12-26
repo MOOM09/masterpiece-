@@ -19,7 +19,7 @@
         rgba(0, 0, 0, 0.55),
         rgba(0, 0, 0, 0.65)
     ),
-    url("imageCurrencyConverter/navPhoto.png");
+    var(--vj-image-01e462863764c102, url("imageCurrencyConverter/navPhoto.png"));
 
 background-size: cover;
 background-position: center;

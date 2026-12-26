@@ -26,7 +26,7 @@ function jeEventCard(event) {
 function jeInitHero(){
  const host=jeElement('jeHeroSlides');if(!host)return;
  const featured=jeTrendingIds.map(id=>jeById.get(id)).filter(Boolean);
- if(!featured.length) {host.innerHTML='<div class="jeHeroSlide isActive"><img src="/images/petra.webp" alt=""></div>';jeElement('jeHeroEdition').textContent='DISCOVER JORDAN';jeElement('jeHeroPrev').disabled=true;jeElement('jeHeroNext').disabled=true;return;}
+ if(!featured.length) {host.innerHTML='<div class="jeHeroSlide isActive"><img alt=""></div>';host.querySelector('img').src=document.documentElement.dataset.vjFallbackImage || '/images/petra.webp';jeElement('jeHeroEdition').textContent='DISCOVER JORDAN';jeElement('jeHeroPrev').disabled=true;jeElement('jeHeroNext').disabled=true;return;}
  host.innerHTML=featured.map((event,i)=>`<div class="jeHeroSlide ${i===0?'isActive':''}" aria-hidden="${i!==0}"><img src="${jeEscape(event.image)}" alt="" ${i===0?'fetchpriority="high"':''}></div>`).join('');
  const dots=jeElement('jeHeroProgress');dots.innerHTML=featured.map((event,i)=>`<button type="button" class="jeHeroDot ${i===0?'isActive':''}" data-slide="${i}" aria-label="Show ${jeEscape(event.title)}" aria-current="${i===0}"><span></span></button>`).join('');
  let active=0,timer=null;

@@ -512,9 +512,9 @@
 .siteHeader{z-index:200}
 .siteHeader .mainNavbar{z-index:201}
 .siteHeader .aboutMegaPhoto{background-position:center;background-size:cover;min-height:170px}
-#aboutMenu .aboutMegaPhoto{background-image:url('../../../landingPageImage/royal.png')}
-#planMenu .aboutMegaPhoto{background-image:url('../../../landingPageImage/petra.png')}
-#thingsMenu .aboutMegaPhoto{background-image:url('../../../landingPageImage/bole.png')}
+#aboutMenu .aboutMegaPhoto{background-image:var(--vj-image-463f249f91f082c3, url('../../../landingPageImage/royal.png'))}
+#planMenu .aboutMegaPhoto{background-image:var(--vj-image-d8519460eecca1c1, url('../../../landingPageImage/petra.png'))}
+#thingsMenu .aboutMegaPhoto{background-image:var(--vj-image-2ad194efd32bc6f4, url('../../../landingPageImage/bole.png'))}
 .siteHeader .navLinks a[aria-current="page"]{color:#ce1126}
 .siteHeader .languageMenu[hidden]{display:none}
 .siteHeader .languageMenu{z-index:500;display:block}

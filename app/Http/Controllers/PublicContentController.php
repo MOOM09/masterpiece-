@@ -6,7 +6,6 @@ use App\Models\Company;
 use App\Models\EventCategory;
 use App\Models\Food;
 use App\Models\Governorate;
-use App\Models\Review;
 use App\Models\Tradition;
 use App\Support\PublicContent as Content;
 use Illuminate\Database\Eloquent\Builder;
@@ -64,37 +63,6 @@ class PublicContentController extends Controller
         $related = $event ? Content::events()->where('id', '!=', $event->id)->orderBy('start_date')->limit(3)->get() : collect();
         $eventDirectory = $event ? collect([$event])->concat($related) : collect();
         return view('public.pages.events-details', compact('event','related','eventDirectory'));
-    }
-
-    public function guides(Request $request)
-    {
-        $q = Content::searchTerm($request->query('q'));
-        $language = Content::searchTerm($request->query('language'));
-        $governorate = Content::searchTerm($request->query('governorate'));
-        $query = Content::guides();
-        if ($q !== '') $query->where(fn (Builder $s) => $s->where('first_name','like','%'.$q.'%')->orWhere('last_name','like','%'.$q.'%')
-            ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ['%'.$q.'%']));
-        if ($language !== '') $query->whereJsonContains('languages', $language);
-        if ($governorate !== '') $query->whereHas('places', fn (Builder $p) => $p->where('places.is_active', true)
-            ->whereHas('governorate', fn (Builder $g) => $g->where('is_active',true)->where('slug',$governorate)));
-        $guides = $query->orderBy('first_name')->orderBy('id')->paginate(12)->withQueryString();
-        $languages = Content::guides()->reorder()->pluck('languages')->flatten()->filter(fn ($v) => is_string($v))->unique()->sort()->values();
-        $governorates = Governorate::where('is_active',true)->orderBy('id')->get();
-        return view('public.pages.plan-tour-guides', compact('guides','languages','governorates','q','language','governorate'));
-    }
-
-    public function guide(Request $request)
-    {
-        $id = $request->query('id');
-        $guide = null;
-        if ($id !== null) {
-            abort_unless(is_string($id) && ctype_digit($id), 404);
-            $guide = Content::guides()->findOrFail($id);
-        }
-        $reviews = $guide ? Review::where('is_active', true)->whereBetween('rating',[1,5])
-            ->whereHas('booking', fn (Builder $q) => $q->where('status','completed')->where('booking_type','tour_guide')->where('tour_guide_id',$guide->id))
-            ->latest()->paginate(10) : null;
-        return view('public.pages.plan-tour-guides-details', compact('guide','reviews'));
     }
 
     public function governorates()

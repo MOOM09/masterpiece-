@@ -19,7 +19,7 @@
 <div class="vj-catalog-grid">
 @foreach($items as $item)
 <article class="vj-catalog-card">
-<img loading="lazy" src="{{ $item['image'] }}" alt="">
+<img decoding="async" loading="lazy" src="{{ $item['image'] }}" alt="">
 <div class="vj-catalog-card-body">
 @if($item['location'])<p>{{ $item['location'] }}</p>@endif
 <h3>{{ $item['name'] }}</h3>

@@ -130,7 +130,11 @@ function describePiece(stem) {
     }
     const label = denomination.replace(/^1 /, 'One ').replace(/^5 /,'Five ').replace(/^10 /,'Ten ').replace(/^20 /,'Twenty ').replace(/^50 /,'Fifty ');
     return {stem,year,denomination,label,type,group,storyTitle,story,source,
-        front:`/visit-jordan/pages/currencyConverter/imageCurrencyConverter/face${stem}.png`, back:`/visit-jordan/pages/currencyConverter/imageCurrencyConverter/Back${stem}.png`};
+        front: currencyImage(`face${stem}.png`), back: currencyImage(`Back${stem}.png`)};
+}
+function currencyImage(file) {
+    const key = `visit-jordan/pages/currencyConverter/imageCurrencyConverter/${file}`;
+    return window.vjCurrencyImages?.[key] || `/${key}`;
 }
 const pieces = imageStems.map(describePiece);
 let activeGroup = "current", selectedPiece = pieces.find(item=>item.stem==="OneDinar2022") || pieces[0];
@@ -153,7 +157,7 @@ function renderPieceList() {
     el("collectionSubtitle").textContent = groupInfo[1];
     el("collectionCount").textContent = String(inGroup.length).padStart(2,"0");
     el("currencyGrid").innerHTML = matches.length ? matches.map(item=>
-        `<button type="button" class="currencyThumb ${selectedPiece.stem===item.stem ? 'isSelected':''}" data-piece="${escapeText(item.stem)}" aria-pressed="${selectedPiece.stem===item.stem}"><span class="thumbImage"><img src="${item.front}" loading="lazy" alt="Front of ${escapeText(item.denomination)}"></span><strong>${escapeText(item.denomination)}</strong><small>${item.year} · ${item.type}</small></button>`
+        `<button type="button" class="currencyThumb ${selectedPiece.stem===item.stem ? 'isSelected':''}" data-piece="${escapeText(item.stem)}" aria-pressed="${selectedPiece.stem===item.stem}"><span class="thumbImage"><img src="${escapeText(item.front)}" loading="lazy" alt="Front of ${escapeText(item.denomination)}"></span><strong>${escapeText(item.denomination)}</strong><small>${item.year} · ${item.type}</small></button>`
     ).join("") : '<p class="emptySearch">No matching pieces in this collection.</p>';
     for (const button of el("currencyGrid").querySelectorAll("[data-piece]")) {
         button.addEventListener("click",()=>selectPiece(pieces.find(item=>item.stem===button.dataset.piece)));

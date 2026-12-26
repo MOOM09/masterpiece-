@@ -40,7 +40,7 @@
 <div class="vj-hotel-results">
 @forelse($items as $h)
 <article class="vj-hotel-card">
-@if(!empty($h['images'][0]))<img class="vj-hotel-card-photo" src="{{ $h['images'][0] }}" alt="{{ $h['name'] }}" loading="lazy" referrerpolicy="no-referrer">@else<div class="vj-hotel-card-photo">Hotel photo unavailable</div>@endif
+@if(!empty($h['images'][0]))<img decoding="async" class="vj-hotel-card-photo" src="{{ $h['images'][0] }}" alt="{{ $h['name'] }}" loading="lazy" referrerpolicy="no-referrer">@else<div class="vj-hotel-card-photo">Hotel photo unavailable</div>@endif
 <div class="vj-hotel-card-body"><span class="vj-hotel-source">{{ $h['source']==='local'?'Local partner':'Hotelbeds · Test' }}</span><h3>{{ $h['name'] }}</h3><p>{{ $h['location'] }} · {{ $h['category'] }}</p><p>{{ \Illuminate\Support\Str::limit($h['description'],160) }}</p></div>
 <div class="vj-hotel-card-price">@if($h['amount']!==null)<span class="vj-hotel-meta">From · {{ $nights }} nights</span><strong>{{ $h['currency'] }} {{ $h['amount'] }}</strong>@else<span class="vj-hotel-meta">{{ $searched?'No available local rooms':'Search dates for prices' }}</span>@endif<a class="vj-hotel-btn" href="{{ route('hotels.details',$h['token']) }}">{{ __('View rooms →') }}</a></div>
 </article>

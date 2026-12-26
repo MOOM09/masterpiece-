@@ -670,7 +670,7 @@
     </div>
     <div class="historyBattleGrid">
      <article class="historyBattleCard">
-      <div aria-label="Suggested photo: Battle of Mu&rsquo;tah" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('/visit-jordan/pages/about/aboutImage/historyImage/historyBattleMutah.jpg')">
+      <div aria-label="Suggested photo: Battle of Mu&rsquo;tah" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/historyBattleMutah.jpg') }}')">
       </div>
       <div class="historyBattleCardContent">
        <span class="historyDateTag">
@@ -694,7 +694,7 @@
       </div>
      </article>
      <article class="historyBattleCard">
-      <div aria-label="Suggested photo: Battle of Fahl" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('/visit-jordan/pages/about/aboutImage/historyImage/historyBattleFahl.jpg')">
+      <div aria-label="Suggested photo: Battle of Fahl" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/historyBattleFahl.jpg') }}')">
       </div>
       <div class="historyBattleCardContent">
        <span class="historyDateTag">
@@ -718,7 +718,7 @@
       </div>
      </article>
      <article class="historyBattleCard">
-      <div aria-label="Suggested photo: Battle of Yarmouk" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('/visit-jordan/pages/about/aboutImage/historyImage/historyBattleYarmouk.jpg')">
+      <div aria-label="Suggested photo: Battle of Yarmouk" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/historyBattleYarmouk.jpg') }}')">
       </div>
       <div class="historyBattleCardContent">
        <span class="historyDateTag">
@@ -742,7 +742,7 @@
       </div>
      </article>
      <article class="historyBattleCard">
-      <div aria-label="Suggested photo: The Capture of Aqaba" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('/visit-jordan/pages/about/aboutImage/historyImage/historyBattleAqaba.jpg')">
+      <div aria-label="Suggested photo: The Capture of Aqaba" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/historyBattleAqaba.jpg') }}')">
       </div>
       <div class="historyBattleCardContent">
        <span class="historyDateTag">
@@ -766,7 +766,7 @@
       </div>
      </article>
      <article class="historyBattleCard">
-      <div aria-label="Suggested photo: Battle of Tafila" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('/visit-jordan/pages/about/aboutImage/historyImage/historyBattleTafila.jpg')">
+      <div aria-label="Suggested photo: Battle of Tafila" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/historyBattleTafila.jpg') }}')">
       </div>
       <div class="historyBattleCardContent">
        <span class="historyDateTag">
@@ -790,7 +790,7 @@
       </div>
      </article>
      <article class="historyBattleCard">
-      <div aria-label="Suggested photo: Battle of Karameh" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('/visit-jordan/pages/about/aboutImage/historyImage/historyBattleKarameh.jpg')">
+      <div aria-label="Suggested photo: Battle of Karameh" class="historyBattleCardMedia historyPhotoPlaceholder" role="img" style="--historyOptionalImage: url('{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/historyBattleKarameh.jpg') }}')">
       </div>
       <div class="historyBattleCardContent">
        <span class="historyDateTag">
@@ -867,7 +867,7 @@
       </a>
      </div>
      <figure class="historyStoryMedia historyPortraitMedia">
-      <img alt="Historical portrait of Sharif Hussein bin Ali, leader of the Great Arab Revolt" loading="lazy" src="/visit-jordan/pages/about/aboutImage/historyImage/shreef.png"/>
+      <img decoding="async" alt="Historical portrait of Sharif Hussein bin Ali, leader of the Great Arab Revolt" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/shreef.png') }}"/>
       <figcaption>
        Sharif Hussein bin Ali &middot; Leader of the Great Arab Revolt
       </figcaption>
@@ -926,7 +926,7 @@
      </header>
      <div class="historyFlagLayout">
       <figure class="historyFlagPhoto">
-       <img alt="Flag of Jordan showing black, white and green stripes, a red triangle and a seven-pointed white star" loading="lazy" src="/visit-jordan/pages/about/aboutImage/historyImage/historyFlag.jpg"/>
+       <img decoding="async" alt="Flag of Jordan showing black, white and green stripes, a red triangle and a seven-pointed white star" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/historyFlag.jpg') }}"/>
        <figcaption>
         The national flag of the Hashemite Kingdom of Jordan
        </figcaption>
@@ -1046,7 +1046,7 @@
    <section class="historyMonarch historyContainer" id="historyAbdullah1">
     <div class="historyMonarchLayout">
      <figure class="historyMonarchPortrait">
-      <img alt="Historical portrait of King Abdullah I, founder of the Hashemite Kingdom of Jordan" loading="lazy" src="/visit-jordan/pages/about/aboutImage/historyImage/abdallahone.jpg"/>
+      <img decoding="async" alt="Historical portrait of King Abdullah I, founder of the Hashemite Kingdom of Jordan" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/abdallahone.jpg') }}"/>
       <figcaption>
        King Abdullah I &middot; 1882&ndash;1951
       </figcaption>
@@ -1124,7 +1124,7 @@
    <section class="historyMonarch historyMonarch--soft" id="historyTalal">
     <div class="historyContainer historyMonarchLayout historyMonarchLayout--reverse">
      <figure class="historyMonarchPortrait">
-      <img alt="Historical portrait of King Talal bin Abdullah" loading="lazy" src="/visit-jordan/pages/about/aboutImage/historyImage/talal.jpg"/>
+      <img decoding="async" alt="Historical portrait of King Talal bin Abdullah" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/talal.jpg') }}"/>
       <figcaption>
        King Talal &middot; 1909&ndash;1972
       </figcaption>
@@ -1190,7 +1190,7 @@
    <section class="historyMonarch historyContainer" id="historyHussein">
     <div class="historyMonarchLayout">
      <figure class="historyMonarchPortrait">
-      <img alt="Portrait of King Hussein bin Talal" loading="lazy" src="/visit-jordan/pages/about/aboutImage/historyImage/husen.jpg"/>
+      <img decoding="async" alt="Portrait of King Hussein bin Talal" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/husen.jpg') }}"/>
       <figcaption>
        King Hussein &middot; 1935&ndash;1999
       </figcaption>
@@ -1302,7 +1302,7 @@
    <section class="historyMonarch historyMonarch--soft" id="historyAbdullah2">
     <div class="historyContainer historyMonarchLayout historyMonarchLayout--reverse">
      <figure class="historyMonarchPortrait">
-      <img alt="Portrait of King Abdullah II bin Al Hussein" loading="lazy" src="/visit-jordan/pages/about/aboutImage/historyImage/abdallah2.jpg"/>
+      <img decoding="async" alt="Portrait of King Abdullah II bin Al Hussein" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/historyImage/abdallah2.jpg') }}"/>
       <figcaption>
        King Abdullah II &middot; Born 1962
       </figcaption>

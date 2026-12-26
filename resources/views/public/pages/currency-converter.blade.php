@@ -2,7 +2,160 @@
 @section('title', 'Currency Converter & Currency Museum | Visit Jordan')
 @section('page_head')
 <link rel="stylesheet" href="/visit-jordan/pages/currencyConverter/currencyConverter.css">
-<script src="/visit-jordan/pages/currencyConverter/currencyConverter.js" defer></script>
+@php
+$currencyImageKeys = [
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiftyDinars2000.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiftyDinars2003.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiftyDinars2023.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiftyFils1964.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveDinars1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveDinars1952.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveDinars1965.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveDinars1974.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveDinars1992.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveDinars1995.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveDinars2002.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveDinars2023.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveFils1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveFils1968.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveHundredPalestineMils1939.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFivePalestinePounds1944.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveQirsh1993.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackFiveQirsh2009.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackHalfDinarCoin1980.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackHalfDinarCoin1997.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackHalfDinarCoin2009.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackHalfDinarNote1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackHalfDinarNote1952.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackHalfDinarNote1965.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackHalfDinarNote1974.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackHalfDinarNote1995.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackHalfQirsh1996.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinar1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinar1952.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinar1965.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinar1974.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinar1992.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinar1995.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinar2003.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinar2022.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinarCoin1998.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneFils1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneFils1963.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneFils1968.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneHundredFils1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneHundredFils1968.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneHundredFils1989.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneHundredPalestinePounds1927.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOnePalestinePound1944.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneQirsh2011.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackQuarterDinar1969.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackQuarterDinar1977.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackQuarterDinar1985.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackQuarterDinar1996.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackQuarterDinar2004.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenDinars1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenDinars1952.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenDinars1974.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenDinars1992.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenDinars2002.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenDinars2023.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenFils1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenFils1968.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenPalestinePounds1939.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenQirsh1992.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTenQirsh2000.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTwentyDinars1978.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTwentyDinars1990.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTwentyDinars1992.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTwentyDinars2003.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTwentyDinars2023.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTwentyFils1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTwentyFiveFils1968.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTwentyFiveFils1991.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackTwoAndHalfQirsh1996.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/aqba.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/dead.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiftyDinars2000.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiftyDinars2003.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiftyDinars2023.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiftyFils1964.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveDinars1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveDinars1952.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveDinars1965.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveDinars1974.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveDinars1992.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveDinars1995.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveDinars2002.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveDinars2023.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveFils1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveFils1968.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveHundredPalestineMils1939.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFivePalestinePounds1944.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveQirsh1993.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiveQirsh2009.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceHalfDinarCoin1980.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceHalfDinarCoin1997.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceHalfDinarCoin2009.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceHalfDinarNote1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceHalfDinarNote1952.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceHalfDinarNote1965.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceHalfDinarNote1974.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceHalfDinarNote1995.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceHalfQirsh1996.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinar1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinar1952.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinar1965.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinar1974.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinar1992.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinar1995.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinar2003.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinar2022.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinarCoin1998.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneFils1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneFils1963.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneFils1968.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneHundredFils1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneHundredFils1968.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneHundredFils1989.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneHundredPalestinePounds1927.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOnePalestinePound1944.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneQirsh2011.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceQuarterDinar1969.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceQuarterDinar1977.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceQuarterDinar1985.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceQuarterDinar1996.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceQuarterDinar2004.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenDinars1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenDinars1952.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenDinars1974.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenDinars1992.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenDinars2002.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenDinars2023.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenFils1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenFils1968.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenPalestinePounds1939.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenQirsh1992.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTenQirsh2000.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwentyDinars1978.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwentyDinars1990.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwentyDinars1992.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwentyDinars2003.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwentyDinars2023.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwentyFils1949.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwentyFiveFils1968.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwentyFiveFils1991.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwoAndHalfQirsh1996.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/navPhoto.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/petra.png',
+    'visit-jordan/pages/currencyConverter/imageCurrencyConverter/royal.png',
+ ];
+$currencyImageUrls = array_map(fn ($key) => \App\Support\SiteImage::url($key), array_combine($currencyImageKeys, $currencyImageKeys));
+@endphp
+<script>
+window.vjCurrencyImages = {{ \Illuminate\Support\Js::from($currencyImageUrls) }};
+</script>
+<script src="/visit-jordan/pages/currencyConverter/currencyConverter.js?v=4" defer></script>
 @endsection
 @section('content')
 <main>
@@ -33,8 +186,8 @@
 </div>
       </div>
       <div class="heroNotes" aria-hidden="true">
-        <div class="heroBanknote heroBanknoteBack"><img src="/visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwentyDinars2023.png" alt=""></div>
-        <div class="heroBanknote heroBanknoteFront"><img src="/visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiftyDinars2023.png" alt=""></div>
+        <div class="heroBanknote heroBanknoteBack"><img src="{{ \App\Support\SiteImage::url('visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceTwentyDinars2023.png') }}" alt=""></div>
+        <div class="heroBanknote heroBanknoteFront"><img src="{{ \App\Support\SiteImage::url('visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceFiftyDinars2023.png') }}" alt=""></div>
         
     </div>
   </section>
@@ -114,7 +267,7 @@
         <div class="exhibitTop"><div><span class="exhibitCategory" id="exhibitCategory">FIFTH ISSUE · BANKNOTE</span><h3 id="exhibitTitle">One Jordanian Dinar</h3><p id="exhibitYear">2022 issue</p></div><span class="threeDBadge"><span></span> INTERACTIVE 3D</span></div>
         <div class="exhibitStage" id="exhibitStage" tabindex="0" aria-label="3D currency view. Drag to rotate, use arrows or buttons to turn." role="group">
           <div class="stageHalo"></div><div class="stageGrid"></div>
-          <div class="currency3DRoot" id="currency3DRoot"><div class="currency3D" id="currency3D"><div class="faceSide frontSide"><img id="currencyFront" src="/visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinar2022.png" alt="Front of a one dinar banknote"></div><div class="faceSide backSide"><img id="currencyBack" src="/visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinar2022.png" alt="Back of a one dinar banknote"></div><div class="currencyRim" id="currencyRim"></div></div></div>
+          <div class="currency3DRoot" id="currency3DRoot"><div class="currency3D" id="currency3D"><div class="faceSide frontSide"><img id="currencyFront" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/currencyConverter/imageCurrencyConverter/faceOneDinar2022.png') }}" alt="Front of a one dinar banknote"></div><div class="faceSide backSide"><img id="currencyBack" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/currencyConverter/imageCurrencyConverter/BackOneDinar2022.png') }}" alt="Back of a one dinar banknote"></div><div class="currencyRim" id="currencyRim"></div></div></div>
           <div class="dragHint" id="dragHint">✥ &nbsp; CLICK &amp; DRAG TO ROTATE 360°</div>
         </div>
         <div class="exhibitControls"><div class="turnControls"><button type="button" id="showFront" class="activeTurn">Front</button><button type="button" id="showBack">Back</button><button type="button" id="resetRotation" title="Reset rotation" aria-label="Reset rotation">⟲</button></div><div class="secondaryControls"><button type="button" id="turnLeft" aria-label="Rotate left">←</button><button type="button" id="turnRight" aria-label="Rotate right">→</button><button type="button" class="storyButton" id="openStory">Discover its history ↗</button></div></div>
@@ -137,5 +290,5 @@
 </main>
 
 <dialog class="currencyPicker" id="currencyPicker" aria-labelledby="pickerTitle"><div class="pickerHeader"><div><span class="museumEyebrow">SELECT CURRENCY</span><h2 id="pickerTitle">Choose a currency</h2></div><button type="button" id="closePicker" aria-label="Close currency selector">✕</button></div><div class="pickerSearch"><input type="search" id="pickerSearch" placeholder="Search currency code or name…" autocomplete="off" aria-label="Search currencies"></div><div class="pickerList" id="pickerList"></div><p class="pickerFoot">Currencies are supplied by ExchangeRate-API. Jordanian dinar stays on one side.</p></dialog>
-<dialog class="storyDialog" id="storyDialog" aria-labelledby="dialogTitle"><button type="button" class="closeStory" id="closeStory" aria-label="Close history">✕</button><div class="dialogVisual"><img id="dialogImage" src="" alt="Selected historic currency" loading="lazy"></div><div class="dialogText"><span class="museumEyebrow" id="dialogKicker">THE STORY OF OUR MONEY</span><h2 id="dialogTitle">Currency history</h2><div class="dialogFacts"><div><span>Currency</span><strong id="dialogCurrency">Jordanian Dinar</strong></div><div><span>Year on catalog image</span><strong id="dialogYear">2022</strong></div><div><span>Category</span><strong id="dialogType">Banknote</strong></div></div><p id="dialogStory"></p><a href="https://www.cbj.gov.jo/EN/Pages/Introductions" target="_blank" rel="noopener noreferrer" class="textLink" id="dialogSource">Read official currency history ↗</a></div></dialog>
+<dialog class="storyDialog" id="storyDialog" aria-labelledby="dialogTitle"><button type="button" class="closeStory" id="closeStory" aria-label="Close history">✕</button><div class="dialogVisual"><img decoding="async" id="dialogImage" src="" alt="Selected historic currency" loading="lazy"></div><div class="dialogText"><span class="museumEyebrow" id="dialogKicker">THE STORY OF OUR MONEY</span><h2 id="dialogTitle">Currency history</h2><div class="dialogFacts"><div><span>Currency</span><strong id="dialogCurrency">Jordanian Dinar</strong></div><div><span>Year on catalog image</span><strong id="dialogYear">2022</strong></div><div><span>Category</span><strong id="dialogType">Banknote</strong></div></div><p id="dialogStory"></p><a href="https://www.cbj.gov.jo/EN/Pages/Introductions" target="_blank" rel="noopener noreferrer" class="textLink" id="dialogSource">Read official currency history ↗</a></div></dialog>
 @endsection

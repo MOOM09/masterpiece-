@@ -12,7 +12,7 @@
         <section class="aboutHero" aria-label="Amman skyline">
             <img
                 class="aboutHeroPhoto"
-                src="/visit-jordan/pages/about/aboutImage/aboutJordanImage/royal.png"
+                src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/aboutJordanImage/royal.png') }}"
                 alt="Amman illuminated at night"
             >
         </section>
@@ -47,13 +47,13 @@
             </div>
 
             <div class="aboutHistoryPhotos">
-                <img
-                    src="/visit-jordan/pages/about/aboutImage/aboutJordanImage/nature1.png"
+                <img decoding="async"
+                    src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/aboutJordanImage/nature1.png') }}"
                     alt="Green hills in northern Jordan"
                     loading="lazy"
                 >
-                <img
-                    src="/visit-jordan/pages/about/aboutImage/aboutJordanImage/nature2.png"
+                <img decoding="async"
+                    src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/aboutJordanImage/nature2.png') }}"
                     alt="Wadi Rum's desert landscape"
                     loading="lazy"
                 >
@@ -100,9 +100,9 @@
 
         <!-- ================= CITIES AND TOWNS ================= -->
         <section class="aboutCities" aria-labelledby="citiesTitle">
-            <img
+            <img decoding="async"
                 class="aboutCitiesPhoto"
-                src="/visit-jordan/pages/about/aboutImage/aboutJordanImage/bole.png"
+                src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/aboutJordanImage/bole.png') }}"
                 alt="Street in Amman, Jordan"
                 loading="lazy"
             >
@@ -130,8 +130,8 @@
 
             <div class="aboutTraditionCards">
                 <a class="aboutTraditionCard" href="/about/traditions">
-                    <img
-                        src="/visit-jordan/pages/about/aboutImage/aboutJordanImage/coffe.png"
+                    <img decoding="async"
+                        src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/aboutJordanImage/coffe.png') }}"
                         alt="Traditional Arabic coffee in Jordan"
                         loading="lazy"
                     >
@@ -140,8 +140,8 @@
                 </a>
 
                 <a class="aboutTraditionCard" href="/about/traditions">
-                    <img
-                        src="/visit-jordan/pages/about/aboutImage/aboutJordanImage/art.png"
+                    <img decoding="async"
+                        src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/aboutJordanImage/art.png') }}"
                         alt="Jordanian street art"
                         loading="lazy"
                     >
@@ -153,9 +153,9 @@
 
         <!-- ================= JORDANIAN FOOD ================= -->
         <section class="aboutCuisine aboutContainer" aria-labelledby="foodTitle">
-            <img
+            <img decoding="async"
                 class="aboutCuisinePhoto"
-                src="/visit-jordan/pages/about/aboutImage/aboutJordanImage/masnsaf.png"
+                src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/aboutJordanImage/masnsaf.png') }}"
                 alt="A serving of Jordanian mansaf"
                 loading="lazy"
             >

@@ -15,7 +15,7 @@ $savory=$foods->reject(fn($f)=>$sweets->contains('id',$f->id))->values();
 @endphp
 <main class="kitchenPage" id="top">
   <section class="kitchenHero" aria-labelledby="kitchenHeroTitle">
-    <img class="kitchenHeroImage" src="/visit-jordan/pages/about/aboutImage/kitchenImage/mansaf.png" alt="Traditional Jordanian mansaf served on a platter" fetchpriority="high" decoding="async">
+    <img class="kitchenHeroImage" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/kitchenImage/mansaf.png') }}" alt="Traditional Jordanian mansaf served on a platter" fetchpriority="high" decoding="async">
     <div class="kitchenHeroShade"></div>
     <div class="kitchenHeroInner kitchenContainer">
       <span class="kitchenEyebrow kitchenEyebrowLight">THE FLAVORS OF JORDAN</span>
@@ -65,7 +65,7 @@ $video=$content::url($food->youtube_url);
       </div>
     </div>
   </section>
-  <section class="kitchenClosing" aria-labelledby="kitchenClosingTitle"><div class="kitchenClosingMedia"><img src="/visit-jordan/pages/about/aboutImage/kitchenImage/kunafa.png" alt="Golden kunafa pastry" loading="lazy" decoding="async"></div><div class="kitchenClosingText"><span class="kitchenEyebrow kitchenEyebrowLight">DISCOVER MORE</span><h2 id="kitchenClosingTitle">A tradition worth <em>sharing.</em></h2><p>Jordan’s kitchen is one chapter in a much larger story. Explore our hospitality, celebrations and traditions.</p><a href="/about/traditions">Explore Our Culture <span aria-hidden="true">↗</span></a></div></section>
+  <section class="kitchenClosing" aria-labelledby="kitchenClosingTitle"><div class="kitchenClosingMedia"><img src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/kitchenImage/kunafa.png') }}" alt="Golden kunafa pastry" loading="lazy" decoding="async"></div><div class="kitchenClosingText"><span class="kitchenEyebrow kitchenEyebrowLight">DISCOVER MORE</span><h2 id="kitchenClosingTitle">A tradition worth <em>sharing.</em></h2><p>Jordan’s kitchen is one chapter in a much larger story. Explore our hospitality, celebrations and traditions.</p><a href="/about/traditions">Explore Our Culture <span aria-hidden="true">↗</span></a></div></section>
 </main>
 <section class="travelInfoSection" id="travelInformation">
 <h2 class="travelInfoTitle">

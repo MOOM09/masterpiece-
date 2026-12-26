@@ -14,7 +14,7 @@ $usedTraditionIds = [];
 <main class="culturePage" id="pageTop">
     <!-- Cover -->
     <section class="cultureHero" aria-labelledby="cultureHeroTitle">
-        <img class="cultureHeroImage" src="/visit-jordan/pages/about/aboutImage/cultureImage/socialTraditions.png" alt="Jordanian Bedouin hospitality and Arabic coffee in a traditional tent" loading="eager" decoding="async">
+        <img class="cultureHeroImage" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/socialTraditions.png') }}" alt="Jordanian Bedouin hospitality and Arabic coffee in a traditional tent" loading="eager" decoding="async">
         <div class="cultureHeroOverlay"></div>
         <div class="cultureHeroInner cultureContainer">
             <span class="cultureEyebrow cultureEyebrowLight"><span class="cultureLine"></span> THE HEART OF JORDAN</span>
@@ -64,12 +64,12 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
                     <div class="cultureFeatureCaption"><span>THE RHYTHM OF DAILY LIFE</span><h3>Prayer & Spiritual Life</h3><p>{{ $paragraphs[1] ?? '' }}</p></div>
                 </article>
                 <article class="cultureFeatureCard">
-                    <img class="cultureFeatureImage" src="/visit-jordan/pages/about/aboutImage/cultureImage/ramadanIftar.png" alt="An evening Ramadan iftar gathering in Jordan" loading="lazy" decoding="async">
+                    <img class="cultureFeatureImage" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/ramadanIftar.png') }}" alt="An evening Ramadan iftar gathering in Jordan" loading="lazy" decoding="async">
                     <div class="cultureImageShade"></div>
                     <div class="cultureFeatureCaption"><span>THE HOLY MONTH</span><h3>Ramadan & Iftar</h3><p>{{ $paragraphs[2] ?? '' }}</p></div>
                 </article>
                 <article class="cultureFeatureCard">
-                    <img class="cultureFeatureImage" src="/visit-jordan/pages/about/aboutImage/cultureImage/eidTraditions.png" alt="Traditional Eid sweets and maamoul" loading="lazy" decoding="async">
+                    <img class="cultureFeatureImage" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/eidTraditions.png') }}" alt="Traditional Eid sweets and maamoul" loading="lazy" decoding="async">
                     <div class="cultureImageShade"></div>
                     <div class="cultureFeatureCaption"><span>TIME TOGETHER</span><h3>Eid Celebrations</h3><p>{{ $paragraphs[3] ?? '' }}</p></div>
                 </article>
@@ -124,7 +124,7 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
                     <article><span>01</span><h3>The Jahah</h3><p>{{ $paragraphs[1] ?? '' }}</p></article>
                     <article><span>02</span><h3>Henna Night</h3><p>{{ $paragraphs[2] ?? '' }}</p></article>
                     <article><span>03</span><h3>Zaffeh & Dabke</h3><p>{{ $paragraphs[3] ?? '' }}</p></article>
-                    <div class="cultureWeddingMini"><img class="culturePhotoFill" src="/visit-jordan/pages/about/aboutImage/cultureImage/jordanianDabke.png" alt="Jordanian dabke dancers performing in traditional dress" loading="lazy" decoding="async"></div>
+                    <div class="cultureWeddingMini"><img class="culturePhotoFill" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/jordanianDabke.png') }}" alt="Jordanian dabke dancers performing in traditional dress" loading="lazy" decoding="async"></div>
                 </div>
             </div>
         </div>
@@ -144,7 +144,7 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
         <div class="cultureContainer cultureClothingGrid">
             <div class="cultureClothingImages">
                 <div class="cultureClothingBig"><img class="culturePhotoFill" src="{{ $content::image($tradition->images) }}" alt="A woman in traditional embroidered Jordanian dress" loading="lazy" decoding="async"></div>
-                <div class="cultureClothingSmall"><img class="culturePhotoFill" src="/visit-jordan/pages/about/aboutImage/cultureImage/jordanianDress.png" alt="Jordanian woman in regional heritage clothing" loading="lazy" decoding="async"></div>
+                <div class="cultureClothingSmall"><img class="culturePhotoFill" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/jordanianDress.png') }}" alt="Jordanian woman in regional heritage clothing" loading="lazy" decoding="async"></div>
                 <span class="cultureVerticalCaption">THREADS OF IDENTITY · STORIES IN EVERY STITCH</span>
             </div>
             <div class="cultureClothingCopy"><span class="cultureEyebrow">04 / 08 — TRADITIONAL CLOTHING</span><h2 id="clothingTitle">{{ $content::text($tradition->name) }}</h2><p>{{ $paragraphs[0] ?? '' }}</p>
@@ -170,7 +170,7 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
             <div class="cultureMusicTop"><div><span class="cultureEyebrow cultureEyebrowLight">05 / 08 — MUSIC & MOVEMENT</span><h2 id="musicTitle">{{ $content::text($tradition->name) }}</h2></div><p>{{ $paragraphs[0] ?? '' }}</p></div>
             <div class="cultureMusicGrid">
                 <article class="cultureMusicVisual"><img class="culturePhotoFill" src="{{ $content::image($tradition->images) }}" alt="Traditional Jordanian folk musicians at a gathering" loading="lazy" decoding="async"><div class="cultureMusicLabel">SONGS THAT CARRY HISTORY</div></article>
-                <article class="cultureMusicVisual"><img class="culturePhotoFill" src="/visit-jordan/pages/about/aboutImage/cultureImage/jordanianDabke.png" alt="Jordanian folk dabke group dancing" loading="lazy" decoding="async"><div class="cultureMusicLabel">STEPS WE SHARE</div></article>
+                <article class="cultureMusicVisual"><img class="culturePhotoFill" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/jordanianDabke.png') }}" alt="Jordanian folk dabke group dancing" loading="lazy" decoding="async"><div class="cultureMusicLabel">STEPS WE SHARE</div></article>
                 <div class="cultureMusicTypes"><div><span>01</span><h3>Dabke</h3><p>{{ $paragraphs[1] ?? '' }}</p></div><div><span>02</span><h3>Al-Samer</h3><p>{{ $paragraphs[2] ?? '' }}</p></div><div><span>03</span><h3>Rababa & Desert Songs</h3><p>{{ $paragraphs[3] ?? '' }}</p></div></div>
             </div>
         </div>
@@ -191,8 +191,8 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
             <div class="cultureSectionHeader"><div><span class="cultureEyebrow">06 / 08 — HANDMADE HERITAGE</span><h2 id="craftsTitle">{{ $content::text($tradition->name) }}</h2></div><p>{{ $paragraphs[0] ?? '' }}</p></div>
             <div class="cultureCraftsGallery">
                 <article class="cultureCraftItem cultureCraftItemLarge"><img class="culturePhotoFill" src="{{ $content::image($tradition->images) }}" alt="A Jordanian artisan creating traditional mosaics" loading="lazy" decoding="async"><div><span>MADABA & BEYOND</span><h3>The Art of Mosaics</h3><p>{{ $paragraphs[1] ?? '' }}</p></div></article>
-                <article class="cultureCraftItem"><img class="culturePhotoFill" src="/visit-jordan/pages/about/aboutImage/cultureImage/traditionalCrafts.png" alt="Jordanian artisan working on a handmade ceramic or decorative craft" loading="lazy" decoding="async"><div><span>SKILLED HANDS</span><h3>Handmade Crafts</h3><p>{{ $paragraphs[2] ?? '' }}</p></div></article>
-                <article class="cultureCraftItem"><img class="culturePhotoFill" src="/visit-jordan/pages/about/aboutImage/cultureImage/heroFsefsa.png" alt="An intricate historical mosaic design from Jordan" loading="lazy" decoding="async"><div><span>COLOURS OF THE PAST</span><h3>Stories in Stone</h3><p>{{ $paragraphs[3] ?? '' }}</p></div></article>
+                <article class="cultureCraftItem"><img class="culturePhotoFill" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/traditionalCrafts.png') }}" alt="Jordanian artisan working on a handmade ceramic or decorative craft" loading="lazy" decoding="async"><div><span>SKILLED HANDS</span><h3>Handmade Crafts</h3><p>{{ $paragraphs[2] ?? '' }}</p></div></article>
+                <article class="cultureCraftItem"><img class="culturePhotoFill" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/heroFsefsa.png') }}" alt="An intricate historical mosaic design from Jordan" loading="lazy" decoding="async"><div><span>COLOURS OF THE PAST</span><h3>Stories in Stone</h3><p>{{ $paragraphs[3] ?? '' }}</p></div></article>
             </div>
         </div>
     @if(count($paragraphs)>4)<div class="cultureContainer">@foreach(array_slice($paragraphs,4) as $paragraph)<p>{{ $paragraph }}</p>@endforeach</div>@endif</section>
@@ -212,7 +212,7 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
             <div class="cultureNationalIntro"><span class="cultureEyebrow cultureEyebrowLight">07 / 08 — NATIONAL PRIDE</span><h2 id="nationalTitle">{{ $content::text($tradition->name) }}</h2><p>{{ $paragraphs[0] ?? '' }}</p></div>
             <div class="cultureNationalGallery">
                 <div class="cultureNationalBig"><img class="culturePhotoFill" src="{{ $content::image($tradition->images) }}" alt="Jordanian Independence Day parade with national flags" loading="lazy" decoding="async"><div><span>INDEPENDENCE DAY</span><h3>25 May</h3></div></div>
-                <div class="cultureNationalSmall"><img class="culturePhotoFill" src="/visit-jordan/pages/about/aboutImage/cultureImage/nationalCelebrations.png" alt="Jordanians celebrating with national flags" loading="lazy" decoding="async"><div><span>JORDAN'S SHARED SPIRIT</span><h3>Celebrating Together</h3></div></div>
+                <div class="cultureNationalSmall"><img class="culturePhotoFill" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/nationalCelebrations.png') }}" alt="Jordanians celebrating with national flags" loading="lazy" decoding="async"><div><span>JORDAN'S SHARED SPIRIT</span><h3>Celebrating Together</h3></div></div>
             </div>
             <p class="cultureNationalFoot">{{ $paragraphs[1] ?? '' }}</p>
         </div>
@@ -252,7 +252,7 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
         </div>
     </section>
 
-    <section class="cultureEnding" aria-labelledby="cultureEndingTitle"><div class="cultureEndingVisual"><img class="culturePhotoFill" src="/visit-jordan/pages/about/aboutImage/cultureImage/petra.png" alt="Petra sandstone heritage landmark in Jordan" loading="lazy" decoding="async"></div><div class="cultureEndingShade"></div><div class="cultureEndingContent cultureContainer"><span class="cultureEyebrow cultureEyebrowLight">THE STORY CONTINUES</span><h2 id="cultureEndingTitle">Come for the places.<br><em>Stay for the people.</em></h2><p>Discover the cities, landscapes and experiences that bring Jordan's culture to life.</p><a href="/about/governorates">Explore Our Governorates <span aria-hidden="true">↗</span></a></div></section>
+    <section class="cultureEnding" aria-labelledby="cultureEndingTitle"><div class="cultureEndingVisual"><img class="culturePhotoFill" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/petra.png') }}" alt="Petra sandstone heritage landmark in Jordan" loading="lazy" decoding="async"></div><div class="cultureEndingShade"></div><div class="cultureEndingContent cultureContainer"><span class="cultureEyebrow cultureEyebrowLight">THE STORY CONTINUES</span><h2 id="cultureEndingTitle">Come for the places.<br><em>Stay for the people.</em></h2><p>Discover the cities, landscapes and experiences that bring Jordan's culture to life.</p><a href="/about/governorates">Explore Our Governorates <span aria-hidden="true">↗</span></a></div></section>
 </main>
 <section class="travelInfoSection" id="travelInformation">
 <h2 class="travelInfoTitle">

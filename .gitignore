@@ -24,6 +24,7 @@ yarn-error.log
 # Environment files
 .env.*
 !.env.example
+!.env.testing.example
 
 # Browser testing reports
 /playwright-report/
@@ -36,9 +37,16 @@ yarn-error.log
 /generate-admin-api.php
 /browser-testing-source.txt
 /project-testing-source.txt
-/visitJordan.zip
+/it Jordan Admin Dashboard with RESTful API and automated testing*
 
 # Local database files
 /database/*.sqlite
 /database/*.sqlite-*
 *.zip
+# Runtime files (retain the directory placeholders)
+/storage/framework/testing/*
+!/storage/framework/testing/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore

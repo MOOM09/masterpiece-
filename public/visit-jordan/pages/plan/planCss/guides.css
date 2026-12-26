@@ -18,7 +18,7 @@ body.tgPage{background:#fff;color:var(--tgChar);font-family:Arial,Helvetica,sans
 .tgPage .siteHeader .profileMenu{z-index:1010}
 .tgPage .siteHeader .logoutBtn:disabled{opacity:.48;cursor:not-allowed}
 /* Hero */
-.tgHero,.tgDetailBanner{position:relative;isolation:isolate;color:white;overflow:hidden;background-color:#322f2e;background-image:linear-gradient(90deg,rgba(11,15,17,.79) 0%,rgba(21,22,24,.57) 49%,rgba(25,24,26,.14) 100%),linear-gradient(180deg,rgba(0,0,0,.37),transparent 44%,rgba(0,0,0,.4)),url('../planImage/guides/Guide.png');background-size:cover;background-position:center 48%}
+.tgHero,.tgDetailBanner{position:relative;isolation:isolate;color:white;overflow:hidden;background-color:#322f2e;background-image:linear-gradient(90deg,rgba(11,15,17,.79) 0%,rgba(21,22,24,.57) 49%,rgba(25,24,26,.14) 100%),linear-gradient(180deg,rgba(0,0,0,.37),transparent 44%,rgba(0,0,0,.4)),var(--vj-image-c6113fb6a1244242, url('../planImage/guides/Guide.png'));background-size:cover;background-position:center 48%}
 .tgHero{min-height:580px;display:flex;align-items:end;padding:180px 0 95px}
 .tgHeroInner{position:relative;z-index:1}
 .tgHeroOverline{display:flex;align-items:center;gap:13px;font-size:11px;font-weight:700;letter-spacing:2.9px;color:#ffe3df;margin:0 0 22px}

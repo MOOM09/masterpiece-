@@ -39,15 +39,15 @@
 }
 
 #aboutMenu .aboutMegaPhoto {
-    background-image: url("../../../landingPageImage/royal.png");
+    background-image: var(--vj-image-463f249f91f082c3, url("../../../landingPageImage/royal.png"));
 }
 
 #planMenu .aboutMegaPhoto {
-    background-image: url("../../../landingPageImage/petra.png");
+    background-image: var(--vj-image-d8519460eecca1c1, url("../../../landingPageImage/petra.png"));
 }
 
 #thingsMenu .aboutMegaPhoto {
-    background-image: url("../../../landingPageImage/bole.png");
+    background-image: var(--vj-image-2ad194efd32bc6f4, url("../../../landingPageImage/bole.png"));
 }
 
 .siteHeader:has(.aboutDetails[open]) .navPending {

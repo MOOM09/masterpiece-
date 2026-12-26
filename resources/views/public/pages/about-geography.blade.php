@@ -7,7 +7,7 @@
 <main class="geoPage">
 <!-- 01: Hero — the caption stays visible; no hover is needed. -->
 <section aria-label="Stay in the Wadi Rum desert" class="geoHero">
-<img alt="Desert camp beneath the mountains of Wadi Rum" class="geoHeroImage" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo1.png"/>
+<img alt="Desert camp beneath the mountains of Wadi Rum" class="geoHeroImage" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo1.png') }}"/>
 <div class="geoHeroContent">
 <span class="geoHeroLabel">
       WADI RUM · SOUTHERN JORDAN
@@ -38,7 +38,7 @@
 </div>
 <div class="geoNatureGrid">
 <article class="geoImageCard" tabindex="0">
-<img alt="Wadi Rum Desert" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo4.png"/>
+<img decoding="async" alt="Wadi Rum Desert" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo4.png') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Wadi Rum Desert
@@ -52,7 +52,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="The Dead Sea and its white salt shoreline" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/dead.png"/>
+<img decoding="async" alt="The Dead Sea and its white salt shoreline" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/dead.png') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Dead Sea
@@ -66,7 +66,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="Ajloun Forests" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo16.png"/>
+<img decoding="async" alt="Ajloun Forests" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo16.png') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Ajloun Forests
@@ -80,7 +80,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="Wadi Bin Hammad" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo2.png"/>
+<img decoding="async" alt="Wadi Bin Hammad" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo2.png') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Wadi Bin Hammad
@@ -136,7 +136,7 @@
 <div class="geoHighlightGrid">
 <article class="geoHighlightCard">
 <figure class="geoPlace geoHighlightPhoto" tabindex="0">
-<img alt="Barqash Forests" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo5.png"/>
+<img decoding="async" alt="Barqash Forests" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo5.png') }}"/>
 <figcaption class="geoOverlay">
 <span class="geoPlaceLocation">
          Barqash, Northern Jordan
@@ -164,7 +164,7 @@
 </article>
 <article class="geoHighlightCard">
 <figure class="geoPlace geoHighlightPhoto" tabindex="0">
-<img alt="Iraq Al-Amir" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo13.png"/>
+<img decoding="async" alt="Iraq Al-Amir" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo13.png') }}"/>
 <figcaption class="geoOverlay">
 <span class="geoPlaceLocation">
          West of Amman, Jordan
@@ -204,7 +204,7 @@
 </div>
 <div class="geoDesertPhotos">
 <article class="geoImageCard" tabindex="0">
-<img alt="Wadi Rum Sand Dunes" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo4.png"/>
+<img decoding="async" alt="Wadi Rum Sand Dunes" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo4.png') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Wadi Rum Dunes
@@ -218,7 +218,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="Petra Desert" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo6.jpg"/>
+<img decoding="async" alt="Petra Desert" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo6.jpg') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Petra Desert
@@ -232,7 +232,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="Glamping dome under the stars in Wadi Rum" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo7.jpg"/>
+<img decoding="async" alt="Glamping dome under the stars in Wadi Rum" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo7.jpg') }}"/>
 <div class="geoImageOverlay">
 <h3>Wadi Rum by Night</h3>
 <p class="geoPlaceLocation">
@@ -256,7 +256,7 @@
 </div>
 <div class="geoWaterCards geoSeasCards">
 <article class="geoImageCard" tabindex="0">
-<img alt="Red Sea in Aqaba" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo3.png"/>
+<img decoding="async" alt="Red Sea in Aqaba" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo3.png') }}"/>
 <div class="geoImageOverlay">
 <h3>
         The Red Sea
@@ -270,7 +270,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="Aqaba waterfront" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo8.jpg"/>
+<img decoding="async" alt="Aqaba waterfront" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo8.jpg') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Aqaba Waterfront
@@ -284,7 +284,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="Coral reefs near Aqaba" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo9.jpg"/>
+<img decoding="async" alt="Coral reefs near Aqaba" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo9.jpg') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Aqaba Coral Reefs
@@ -298,7 +298,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="A campfire on a sandy shore at sunset" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo11.jpg"/>
+<img decoding="async" alt="A campfire on a sandy shore at sunset" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo11.jpg') }}"/>
 <div class="geoImageOverlay"><h3>An Evening by the Water</h3><p class="geoPlaceLocation">Jordan’s shores</p><p>Evenings by the water invite visitors to slow down, enjoy the changing colours of the sky and experience a quieter side of the Kingdom.</p></div>
 </article></div>
 <!-- Natural Wonders -->
@@ -312,7 +312,7 @@
 </div>
 <div class="geoWaterCards">
 <article class="geoImageCard" tabindex="0">
-<img alt="Wadi Mujib waterfall" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo10.jpg"/>
+<img decoding="async" alt="Wadi Mujib waterfall" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo10.jpg') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Wadi Mujib
@@ -326,7 +326,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="The Dead Sea and its white salt shoreline" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/dead.png"/>
+<img decoding="async" alt="The Dead Sea and its white salt shoreline" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/dead.png') }}"/>
 <div class="geoImageOverlay">
 <h3>
         The Dead Sea
@@ -340,7 +340,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="Lion in a managed wildlife setting, not a species living wild in modern Jordan" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo17.png"/>
+<img decoding="async" alt="Lion in a managed wildlife setting, not a species living wild in modern Jordan" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo17.png') }}"/>
 <div class="geoImageOverlay"><h3>Wildlife &amp; Conservation</h3><p class="geoPlaceLocation">Nature and wildlife experiences</p><p>Jordan has important protected ecosystems and opportunities to learn about wildlife. When visiting wildlife facilities, choose responsible operators that put animal welfare first.</p></div>
 </article></div>
 <!-- Historic Places: replaces Coastal Places -->
@@ -350,7 +350,7 @@
 </div>
 <div class="geoCastlesGrid">
 <article class="geoImageCard" tabindex="0">
-<img alt="Qasr Amra" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo12.jpg"/>
+<img decoding="async" alt="Qasr Amra" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo12.jpg') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Qasr Amra
@@ -365,7 +365,7 @@
 </article>
 
 <article class="geoImageCard" tabindex="0">
-<img alt="Qatrana Castle" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo14.png"/>
+<img decoding="async" alt="Qatrana Castle" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo14.png') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Qatrana Castle
@@ -379,7 +379,7 @@
 </div>
 </article>
 <article class="geoImageCard" tabindex="0">
-<img alt="Qasr Kharana" loading="lazy" src="/visit-jordan/pages/about/aboutImage/geographyImage/geo15.jpg"/>
+<img decoding="async" alt="Qasr Kharana" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo15.jpg') }}"/>
 <div class="geoImageOverlay">
 <h3>
         Qasr Kharana
