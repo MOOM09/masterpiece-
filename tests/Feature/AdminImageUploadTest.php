@@ -26,35 +26,35 @@ class AdminImageUploadTest extends TestCase
         $this->actingAs(User::factory()->admin()->create());
 
         $response = $this->post('/api/admin/foods', [
-            'record'=>json_encode(['name'=>['en'=>'Upload test dish'],'images'=>['/images/existing.jpg'],'is_active'=>true]),
-            'image_files'=>[$this->png(),$this->png('second.png')],
-        ], ['Accept'=>'application/json'])->assertCreated();
+            'record' => json_encode(['name' => ['en' => 'Upload test dish'], 'images' => ['/images/existing.jpg'], 'is_active' => true]),
+            'image_files' => [$this->png(), $this->png('second.png')],
+        ], ['Accept' => 'application/json'])->assertCreated();
 
         $id = $response->json('data.id');
         $images = $response->json('data.images');
-        $this->assertCount(3,$images);
-        $this->assertSame('/images/existing.jpg',$images[0]);
-        foreach (array_slice($images,1) as $image) {
-            $this->assertStringStartsWith('/storage/uploads/',$image);
-            Storage::disk('public')->assertExists(substr($image,strlen('/storage/')));
+        $this->assertCount(3, $images);
+        $this->assertSame('/images/existing.jpg', $images[0]);
+        foreach (array_slice($images, 1) as $image) {
+            $this->assertStringStartsWith('/storage/uploads/', $image);
+            Storage::disk('public')->assertExists(substr($image, strlen('/storage/')));
         }
 
         $response = $this->post('/api/admin/foods/'.$id, [
-            '_method'=>'PUT',
-            'record'=>json_encode(['name'=>['en'=>'Upload test dish'],'images'=>[],'is_active'=>true]),
-            'image_files'=>[$this->png('replacement.png')],
-        ], ['Accept'=>'application/json'])->assertOk();
+            '_method' => 'PUT',
+            'record' => json_encode(['name' => ['en' => 'Upload test dish'], 'images' => [], 'is_active' => true]),
+            'image_files' => [$this->png('replacement.png')],
+        ], ['Accept' => 'application/json'])->assertOk();
 
         $replacement = $response->json('data.images.0');
-        $this->assertCount(1,Food::findOrFail($id)->images);
-        $this->assertSame([$replacement],Food::findOrFail($id)->images);
-        Storage::disk('public')->assertExists(substr($replacement,strlen('/storage/')));
+        $this->assertCount(1, Food::findOrFail($id)->images);
+        $this->assertSame([$replacement], Food::findOrFail($id)->images);
+        Storage::disk('public')->assertExists(substr($replacement, strlen('/storage/')));
         $this->get('/about/cuisine?q=Upload+test+dish')->assertOk()->assertSee($replacement);
 
         $this->putJson('/api/admin/foods/'.$id, [
-            'name'=>['en'=>'Upload test dish'],'images'=>[],'is_active'=>true,
+            'name' => ['en' => 'Upload test dish'], 'images' => [], 'is_active' => true,
         ])->assertOk();
-        $this->assertSame([],Food::findOrFail($id)->images);
+        $this->assertSame([], Food::findOrFail($id)->images);
     }
 
     public function test_invalid_image_is_rejected_without_creating_record(): void
@@ -62,11 +62,11 @@ class AdminImageUploadTest extends TestCase
         Storage::fake('public');
         $this->actingAs(User::factory()->admin()->create());
         $this->post('/api/admin/foods', [
-            'record'=>json_encode(['name'=>['en'=>'Invalid upload'],'images'=>[]]),
-            'image_files'=>[UploadedFile::fake()->createWithContent('invalid.png','not an image')],
-        ], ['Accept'=>'application/json'])->assertUnprocessable()->assertJsonValidationErrors('image_files.0');
-        $this->assertFalse(Food::where('name->en','Invalid upload')->exists());
-        $this->assertSame([],Storage::disk('public')->allFiles());
+            'record' => json_encode(['name' => ['en' => 'Invalid upload'], 'images' => []]),
+            'image_files' => [UploadedFile::fake()->createWithContent('invalid.png', 'not an image')],
+        ], ['Accept' => 'application/json'])->assertUnprocessable()->assertJsonValidationErrors('image_files.0');
+        $this->assertFalse(Food::where('name->en', 'Invalid upload')->exists());
+        $this->assertSame([], Storage::disk('public')->allFiles());
     }
 
     public function test_traveler_cannot_upload_admin_images(): void
@@ -74,9 +74,9 @@ class AdminImageUploadTest extends TestCase
         Storage::fake('public');
         $this->actingAs(User::factory()->create());
         $this->post('/api/admin/foods', [
-            'record'=>json_encode(['name'=>['en'=>'Unauthorized'],'images'=>[]]),
-            'image_files'=>[$this->png()],
-        ], ['Accept'=>'application/json'])->assertForbidden();
-        $this->assertSame([],Storage::disk('public')->allFiles());
+            'record' => json_encode(['name' => ['en' => 'Unauthorized'], 'images' => []]),
+            'image_files' => [$this->png()],
+        ], ['Accept' => 'application/json'])->assertForbidden();
+        $this->assertSame([], Storage::disk('public')->allFiles());
     }
 }

@@ -14,7 +14,7 @@ abstract class TestCase extends BaseTestCase
         $connection = $app['db']->connection();
 
         if (
-            !$app->environment('testing') ||
+            ! $app->environment('testing') ||
             $connection->getDriverName() !== 'mysql' ||
             $connection->getDatabaseName() !== 'visit_jordan_testing'
         ) {
@@ -26,7 +26,7 @@ abstract class TestCase extends BaseTestCase
 
         if ($database !== 'visit_jordan_testing') {
             throw new RuntimeException(
-                'Unsafe testing database: ' . $database
+                'Unsafe testing database: '.$database
             );
         }
 

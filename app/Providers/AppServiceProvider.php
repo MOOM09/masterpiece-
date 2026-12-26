@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\TranslationFields;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,8 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        foreach (\App\Support\TranslationFields::MODELS as [$class,$fields]) {
-            $class::saving(fn($model)=>\App\Support\TranslationFields::capture($model));
+        foreach (TranslationFields::MODELS as [$class,$fields]) {
+            $class::saving(fn ($model) => TranslationFields::capture($model));
         }
     }
 }

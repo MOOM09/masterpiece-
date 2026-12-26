@@ -11,26 +11,24 @@ class Payment extends Model
 
     protected $table = 'payments';
 
-    protected $fillable = array (
-  0 => 'booking_id',
-  1 => 'provider',
-  2 => 'amount',
-  3 => 'currency',
-);
+    protected $fillable = [
+        0 => 'booking_id',
+        1 => 'provider',
+        2 => 'amount',
+        3 => 'currency',
+    ];
 
     protected function casts(): array
     {
-        return array (
-  'amount' => 'decimal:3',
-  'refunded_amount' => 'decimal:3',
-  'paid_at' => 'datetime',
-);
+        return [
+            'amount' => 'decimal:3',
+            'refunded_amount' => 'decimal:3',
+            'paid_at' => 'datetime',
+        ];
     }
-
 
     public function booking()
     {
         return $this->belongsTo(Booking::class);
     }
-
 }

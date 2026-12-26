@@ -2,11 +2,17 @@
 
 namespace Tests\Feature\Admin;
 
-use App\Models\{
-    User, Owner, Governorate, Place, PlaceCategory,
-    EventCategory, Company, Hotel, Booking, Payment, Review,
-    TourismProgram
-};
+use App\Models\Booking;
+use App\Models\Company;
+use App\Models\Governorate;
+use App\Models\Hotel;
+use App\Models\Owner;
+use App\Models\Payment;
+use App\Models\Place;
+use App\Models\PlaceCategory;
+use App\Models\Review;
+use App\Models\TourismProgram;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -59,14 +65,14 @@ class AdminDashboardTest extends TestCase
     {
         $this->admin();
 
-        $this->getJson('/api/admin/' . $endpoint)
+        $this->getJson('/api/admin/'.$endpoint)
             ->assertOk();
     }
 
     #[DataProvider('endpoints')]
     public function test_guest_is_blocked(string $endpoint): void
     {
-        $this->getJson('/api/admin/' . $endpoint)
+        $this->getJson('/api/admin/'.$endpoint)
             ->assertUnauthorized();
     }
 
@@ -75,7 +81,7 @@ class AdminDashboardTest extends TestCase
     {
         Sanctum::actingAs(User::factory()->create());
 
-        $this->getJson('/api/admin/' . $endpoint)
+        $this->getJson('/api/admin/'.$endpoint)
             ->assertForbidden();
     }
 
@@ -262,7 +268,7 @@ class AdminDashboardTest extends TestCase
     {
         $this->admin();
 
-        $url = '/api/admin/' . $resource;
+        $url = '/api/admin/'.$resource;
         $payload = $this->payload($resource);
 
         // CREATE
@@ -315,7 +321,7 @@ class AdminDashboardTest extends TestCase
     {
         $this->admin();
 
-        $this->postJson('/api/admin/' . $resource, [])
+        $this->postJson('/api/admin/'.$resource, [])
             ->assertUnprocessable();
     }
 
@@ -375,7 +381,7 @@ class AdminDashboardTest extends TestCase
         $this->patchJson($url, [
             'approval_status' => 'approved',
         ])->assertOk()
-          ->assertJsonPath('data.approval_status', 'approved');
+            ->assertJsonPath('data.approval_status', 'approved');
 
         $this->assertDatabaseHas('owners', [
             'id' => $owner->id,
@@ -411,7 +417,7 @@ class AdminDashboardTest extends TestCase
         $this->patchJson($url, [
             'approval_status' => 'approved',
         ])->assertOk()
-          ->assertJsonPath('data.approval_status', 'approved');
+            ->assertJsonPath('data.approval_status', 'approved');
     }
 
     public function test_user_deactivation_revokes_tokens(): void
@@ -474,7 +480,7 @@ class AdminDashboardTest extends TestCase
             "/api/admin/bookings/{$booking->id}/status",
             ['status' => 'cancelled']
         )->assertOk()
-         ->assertJsonPath('data.status', 'cancelled');
+            ->assertJsonPath('data.status', 'cancelled');
 
         $this->assertNotNull($booking->fresh()->cancelled_at);
     }

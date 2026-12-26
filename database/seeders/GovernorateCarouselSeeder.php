@@ -14,12 +14,18 @@ class GovernorateCarouselSeeder extends Seeder
         DB::transaction(function () use ($rows) {
             foreach ($rows as $row) {
                 $governorate = Governorate::where('slug', $row['slug'])->first();
-                if (!$governorate) continue;
+                if (! $governorate) {
+                    continue;
+                }
                 unset($row['slug']);
                 foreach ($row as $field => $value) {
-                    if ($governorate->{$field} === null) $governorate->{$field} = $value;
+                    if ($governorate->{$field} === null) {
+                        $governorate->{$field} = $value;
+                    }
                 }
-                if ($governorate->isDirty()) $governorate->save();
+                if ($governorate->isDirty()) {
+                    $governorate->save();
+                }
             }
         });
     }

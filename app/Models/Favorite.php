@@ -11,19 +11,19 @@ class Favorite extends Model
 
     protected $table = 'favorites';
 
-    protected $fillable = array (
-  0 => 'user_id',
-  1 => 'target_type',
-  2 => 'target_id',
-  3 => 'source',
-  4 => 'target_snapshot',
-);
+    protected $fillable = [
+        0 => 'user_id',
+        1 => 'target_type',
+        2 => 'target_id',
+        3 => 'source',
+        4 => 'target_snapshot',
+    ];
 
     protected function casts(): array
     {
-        return array (
-  'target_snapshot' => 'array',
-);
+        return [
+            'target_snapshot' => 'array',
+        ];
     }
 
     public function localTarget(): ?Model
@@ -44,10 +44,8 @@ class Favorite extends Model
         return $model ? $model::find($this->target_id) : null;
     }
 
-
     public function user()
     {
         return $this->belongsTo(User::class);
     }
-
 }

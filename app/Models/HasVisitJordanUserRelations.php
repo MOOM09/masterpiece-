@@ -4,7 +4,6 @@ namespace App\Models;
 
 trait HasVisitJordanUserRelations
 {
-
     public function owner()
     {
         return $this->hasOne(Owner::class);
@@ -32,7 +31,6 @@ trait HasVisitJordanUserRelations
 
     public function reviewedOwners()
     {
-        return $this->hasMany(Owner::class, "reviewed_by");
+        return $this->hasMany(Owner::class, 'reviewed_by');
     }
-
 }

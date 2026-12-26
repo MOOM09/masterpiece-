@@ -9,9 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('event_event_category', function (Blueprint $table) {
-        $table->foreignId("event_id")->constrained()->cascadeOnDelete();
-        $table->foreignId("event_category_id")->constrained()->cascadeOnDelete();
-        $table->primary(["event_id", "event_category_id"]);
+            $table->foreignId('event_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('event_category_id')->constrained()->cascadeOnDelete();
+            $table->primary(['event_id', 'event_category_id']);
         });
     }
 

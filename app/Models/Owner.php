@@ -11,18 +11,17 @@ class Owner extends Model
 
     protected $table = 'owners';
 
-    protected $fillable = array (
-  0 => 'user_id',
-  1 => 'business_name',
-);
+    protected $fillable = [
+        0 => 'user_id',
+        1 => 'business_name',
+    ];
 
     protected function casts(): array
     {
-        return array (
-  'reviewed_at' => 'datetime',
-);
+        return [
+            'reviewed_at' => 'datetime',
+        ];
     }
-
 
     public function user()
     {
@@ -31,7 +30,7 @@ class Owner extends Model
 
     public function reviewedBy()
     {
-        return $this->belongsTo(User::class, "reviewed_by");
+        return $this->belongsTo(User::class, 'reviewed_by');
     }
 
     public function hotels()
@@ -53,5 +52,4 @@ class Owner extends Model
     {
         return $this->hasMany(TourGuide::class);
     }
-
 }

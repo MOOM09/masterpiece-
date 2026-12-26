@@ -25,6 +25,7 @@ class SiteImage
             && str_starts_with($base, 'https://') && ! str_starts_with($path, 'storage/')) {
             return rtrim($base, '/').'/'.implode('/', array_map('rawurlencode', explode('/', $path)));
         }
+
         return asset($path);
     }
 }

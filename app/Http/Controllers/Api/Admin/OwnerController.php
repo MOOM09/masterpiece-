@@ -19,7 +19,7 @@ class OwnerController extends ReadOnlyController
     {
         $data = $request->validate([
             'approval_status' => 'required|in:approved,rejected,pending',
-            'rejection_reason' => 'nullable|required_if:approval_status,rejected|string|max:2000'
+            'rejection_reason' => 'nullable|required_if:approval_status,rejected|string|max:2000',
         ]);
 
         $owner = Owner::findOrFail($id);
@@ -37,7 +37,7 @@ class OwnerController extends ReadOnlyController
 
         return response()->json([
             'message' => 'Owner approval updated.',
-            'data' => $owner->load('user')
+            'data' => $owner->load('user'),
         ]);
     }
 }

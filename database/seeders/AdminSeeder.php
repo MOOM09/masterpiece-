@@ -11,7 +11,7 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        if (!app()->environment('local', 'testing')) {
+        if (! app()->environment('local', 'testing')) {
             return;
         }
 
@@ -19,7 +19,7 @@ class AdminSeeder extends Seeder
         $password = env('ADMIN_PASSWORD');
         $phone = env('ADMIN_PHONE');
 
-        if (!$email || !$password || !$phone) {
+        if (! $email || ! $password || ! $phone) {
             throw new RuntimeException('Missing admin credentials.');
         }
 
@@ -27,7 +27,7 @@ class AdminSeeder extends Seeder
             return;
         }
 
-        $admin = new User();
+        $admin = new User;
 
         $admin->first_name = 'Super';
         $admin->last_name = 'Admin';

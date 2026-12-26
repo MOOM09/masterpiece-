@@ -9,11 +9,11 @@ class PaymentController extends ReadOnlyController
     protected string $model = Payment::class;
 
     protected array $searchable = [
-        'provider_payment_id', 'provider'
+        'provider_payment_id', 'provider',
     ];
 
     protected array $filterable = [
-        'status', 'provider', 'currency', 'booking_id'
+        'status', 'provider', 'currency', 'booking_id',
     ];
 
     protected array $relations = ['booking'];

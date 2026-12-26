@@ -9,12 +9,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('reviews', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId("booking_id")->unique()->constrained();
-        $table->unsignedTinyInteger("rating");
-        $table->text("comment")->nullable();
-        $table->boolean("is_active")->default(true);
-        $table->timestamps();
+            $table->id();
+            $table->foreignId('booking_id')->unique()->constrained();
+            $table->unsignedTinyInteger('rating');
+            $table->text('comment')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
         });
     }
 

@@ -9,14 +9,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('owners', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId("user_id")->unique()->constrained();
-        $table->string("business_name")->nullable();
-        $table->enum("approval_status", ["pending", "approved", "rejected"])->default("pending");
-        $table->foreignId("reviewed_by")->nullable()->constrained("users")->nullOnDelete();
-        $table->timestamp("reviewed_at")->nullable();
-        $table->text("rejection_reason")->nullable();
-        $table->timestamps();
+            $table->id();
+            $table->foreignId('user_id')->unique()->constrained();
+            $table->string('business_name')->nullable();
+            $table->enum('approval_status', ['pending', 'approved', 'rejected'])->default('pending');
+            $table->foreignId('reviewed_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamp('reviewed_at')->nullable();
+            $table->text('rejection_reason')->nullable();
+            $table->timestamps();
         });
     }
 

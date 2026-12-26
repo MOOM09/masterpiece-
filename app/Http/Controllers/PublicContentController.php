@@ -41,20 +41,29 @@ class PublicContentController extends Controller
         $month = Content::searchTerm($request->query('month'));
         $sort = Content::searchTerm($request->query('sort', 'soonest'));
         $query = Content::searchName(Content::events(), $q);
-        if ($category !== '') $query->whereHas('categories', fn (Builder $c) => $c->where('event_categories.is_active', true)->where('slug', $category));
-        if ($governorate !== '') $query->whereHas('governorate', fn (Builder $g) => $g->where('slug', $governorate));
+        if ($category !== '') {
+            $query->whereHas('categories', fn (Builder $c) => $c->where('event_categories.is_active', true)->where('slug', $category));
+        }
+        if ($governorate !== '') {
+            $query->whereHas('governorate', fn (Builder $g) => $g->where('slug', $governorate));
+        }
         if (preg_match('/^[0-9]{4}-(0[1-9]|1[0-2])$/', $month)) {
             [$year,$m] = explode('-', $month);
             $query->whereYear('start_date', $year)->whereMonth('start_date', $m);
         }
-        if ($sort === 'latest') $query->orderByDesc('start_date');
-        elseif ($sort === 'az') $query->orderBy('name->en');
-        else $query->orderBy('start_date');
+        if ($sort === 'latest') {
+            $query->orderByDesc('start_date');
+        } elseif ($sort === 'az') {
+            $query->orderBy('name->en');
+        } else {
+            $query->orderBy('start_date');
+        }
         $events = $query->orderBy('id')->paginate(12)->withQueryString();
         $categories = EventCategory::where('is_active', true)->orderBy('id')->get();
         $governorates = Governorate::where('is_active', true)->orderBy('id')->get();
         $eventDirectory = Content::events()->orderBy('start_date')->orderBy('id')->get();
-        return view('public.pages.events', compact('events','categories','governorates','q','category','governorate','month','sort','eventDirectory'));
+
+        return view('public.pages.events', compact('events', 'categories', 'governorates', 'q', 'category', 'governorate', 'month', 'sort', 'eventDirectory'));
     }
 
     public function event(Request $request)
@@ -67,26 +76,30 @@ class PublicContentController extends Controller
         }
         $related = $event ? Content::events()->where('id', '!=', $event->id)->orderBy('start_date')->limit(3)->get() : collect();
         $eventDirectory = $event ? collect([$event])->concat($related) : collect();
-        return view('public.pages.events-details', compact('event','related','eventDirectory'));
+
+        return view('public.pages.events-details', compact('event', 'related', 'eventDirectory'));
     }
 
     public function governorates()
     {
         $governorates = Governorate::where('is_active', true)->orderBy('id')
             ->with(['places' => fn ($q) => $q->where('places.is_active', true)->orderBy('id')])->get();
+
         return view('public.pages.about-governorates', compact('governorates'));
     }
 
     public function cuisine(Request $request)
     {
         $q = Content::searchTerm($request->query('q'));
-        $foods = Content::searchName(Food::where('is_active',true),$q)->orderBy('id')->get();
-        return view('public.pages.about-cuisine', compact('foods','q'));
+        $foods = Content::searchName(Food::where('is_active', true), $q)->orderBy('id')->get();
+
+        return view('public.pages.about-cuisine', compact('foods', 'q'));
     }
 
     public function traditions(Request $request)
     {
         $traditions = Tradition::where('is_active', true)->orderBy('id')->paginate(12);
+
         return view('public.pages.about-traditions', compact('traditions'));
     }
 
@@ -97,7 +110,8 @@ class PublicContentController extends Controller
 
     public function gettingAround()
     {
-        $companies = Content::approved(Company::query())->where('type','transportation')->orderBy('id')->get();
+        $companies = Content::approved(Company::query())->where('type', 'transportation')->orderBy('id')->get();
+
         return view('public.pages.plan-getting-around', compact('companies'));
     }
 }

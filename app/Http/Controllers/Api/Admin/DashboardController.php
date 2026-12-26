@@ -3,19 +3,19 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\Owner;
-use App\Models\Governorate;
-use App\Models\Place;
-use App\Models\Event;
-use App\Models\Hotel;
-use App\Models\Restaurant;
+use App\Models\Booking;
 use App\Models\Company;
+use App\Models\Event;
+use App\Models\Governorate;
+use App\Models\Hotel;
+use App\Models\Owner;
+use App\Models\Payment;
+use App\Models\Place;
+use App\Models\Restaurant;
+use App\Models\Review;
 use App\Models\TourGuide;
 use App\Models\TourismProgram;
-use App\Models\Booking;
-use App\Models\Payment;
-use App\Models\Review;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
@@ -43,7 +43,7 @@ class DashboardController extends Controller
                 'reviews' => Review::count(),
 
                 'revenue' => Payment::whereIn('status', [
-                    'paid', 'partially_refunded', 'refunded'
+                    'paid', 'partially_refunded', 'refunded',
                 ])
                     ->selectRaw(
                         'currency, SUM(amount - refunded_amount) as total'

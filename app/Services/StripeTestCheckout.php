@@ -11,16 +11,17 @@ class StripeTestCheckout
     public function minorUnits(string $amount, string $currency): int
     {
         $currency = strtoupper($currency);
-        $zero = ['JPY','KRW','VND','CLP','XAF','XOF','XPF','RWF','UGX','BIF','DJF','GNF','KMF','PYG','VUV','MGA'];
-        $three = ['BHD','JOD','KWD','OMR','TND'];
-        $two = ['USD','EUR','GBP','AED','SAR','CAD','AUD','NZD','CHF','SEK','NOK','DKK','PLN','TRY','EGP','QAR','INR','CNY','HKD','SGD','MYR','THB','ZAR','MXN','BRL','ILS'];
-        abort_unless(in_array($currency, array_merge($zero,$three,$two), true), 422, 'This currency is not enabled for test checkout.');
-        $digits = in_array($currency,$zero,true) ? 0 : (in_array($currency,$three,true) ? 3 : 2);
+        $zero = ['JPY', 'KRW', 'VND', 'CLP', 'XAF', 'XOF', 'XPF', 'RWF', 'UGX', 'BIF', 'DJF', 'GNF', 'KMF', 'PYG', 'VUV', 'MGA'];
+        $three = ['BHD', 'JOD', 'KWD', 'OMR', 'TND'];
+        $two = ['USD', 'EUR', 'GBP', 'AED', 'SAR', 'CAD', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'TRY', 'EGP', 'QAR', 'INR', 'CNY', 'HKD', 'SGD', 'MYR', 'THB', 'ZAR', 'MXN', 'BRL', 'ILS'];
+        abort_unless(in_array($currency, array_merge($zero, $three, $two), true), 422, 'This currency is not enabled for test checkout.');
+        $digits = in_array($currency, $zero, true) ? 0 : (in_array($currency, $three, true) ? 3 : 2);
         abort_unless(preg_match('/^([0-9]{1,9})(?:\.([0-9]{1,3}))?$/D', $amount, $m), 422, 'Invalid offer price.');
         $fraction = $m[2] ?? '';
-        abort_unless(strlen(rtrim($fraction,'0')) <= $digits, 422, 'Unsupported price precision.');
-        $units = (int)$m[1] * (10 ** $digits) + (int)str_pad(substr($fraction,0,$digits),$digits,'0');
+        abort_unless(strlen(rtrim($fraction, '0')) <= $digits, 422, 'Unsupported price precision.');
+        $units = (int) $m[1] * (10 ** $digits) + (int) str_pad(substr($fraction, 0, $digits), $digits, '0');
         abort_unless($units > 0 && $units <= 99999999 && ($digits !== 3 || $units % 10 === 0), 422, 'This price cannot be processed by Stripe test checkout.');
+
         return $units;
     }
 
@@ -28,6 +29,7 @@ class StripeTestCheckout
     {
         $secret = config('services.stripe.secret');
         abort_unless(is_string($secret) && str_starts_with($secret, 'sk_test_'), 503, 'Stripe test checkout is not configured. Add a test secret key.');
+
         return $secret;
     }
 
@@ -36,21 +38,24 @@ class StripeTestCheckout
         return $this->request('POST', '/v1/checkout/sessions', $parameters, $key);
     }
 
-    public function refund(string $intent,int $units,string $key): array
+    public function refund(string $intent, int $units, string $key): array
     {
-        abort_unless(preg_match('/^pi_[A-Za-z0-9_]+$/D',$intent) && $units>0,422);
-        return $this->request('POST','/v1/refunds',['payment_intent'=>$intent,'amount'=>$units],$key);
+        abort_unless(preg_match('/^pi_[A-Za-z0-9_]+$/D', $intent) && $units > 0, 422);
+
+        return $this->request('POST', '/v1/refunds', ['payment_intent' => $intent, 'amount' => $units], $key);
     }
 
     public function expire(string $session): array
     {
-        abort_unless(preg_match('/^cs_test_[A-Za-z0-9_]+$/D',$session),404);
-        return $this->request('POST','/v1/checkout/sessions/'.$session.'/expire');
+        abort_unless(preg_match('/^cs_test_[A-Za-z0-9_]+$/D', $session), 404);
+
+        return $this->request('POST', '/v1/checkout/sessions/'.$session.'/expire');
     }
 
     public function retrieve(string $session): array
     {
         abort_unless(preg_match('/^cs_test_[A-Za-z0-9_]+$/D', $session), 404);
+
         return $this->request('GET', '/v1/checkout/sessions/'.$session);
     }
 
@@ -59,30 +64,46 @@ class StripeTestCheckout
         $secret = $this->ensureConfigured();
         try {
             $client = Http::baseUrl('https://api.stripe.com')->withToken($secret)->acceptJson()->asForm()->connectTimeout(8)->timeout(25);
-            if ($key) $client = $client->withHeaders(['Idempotency-Key' => $key]);
-            $response = $method === 'POST' ? $client->post($path,$data) : $client->get($path);
+            if ($key) {
+                $client = $client->withHeaders(['Idempotency-Key' => $key]);
+            }
+            $response = $method === 'POST' ? $client->post($path, $data) : $client->get($path);
         } catch (ConnectionException $e) {
             throw new HttpException(503, 'Stripe is temporarily unavailable. Please try again.');
         }
         $result = $response->json();
-        abort_unless($response->successful() && is_array($result) && (($result['livemode'] ?? null) === false || ($path === '/v1/refunds' && !array_key_exists('livemode',$result) && ($result['object']??'')==='refund')), 503, 'Stripe test checkout could not be completed.');
+        abort_unless($response->successful() && is_array($result) && (($result['livemode'] ?? null) === false || ($path === '/v1/refunds' && ! array_key_exists('livemode', $result) && ($result['object'] ?? '') === 'refund')), 503, 'Stripe test checkout could not be completed.');
+
         return $result;
     }
 
     public function validWebhook(string $body, string $signature, bool $hotel = false, bool $program = false, bool $guide = false, bool $localFlight = false): bool
     {
         $secret = $localFlight ? (config('services.stripe.local_flight_webhook_secret') ?: config('services.stripe.webhook_secret')) : ($guide ? (config('services.stripe.guide_webhook_secret') ?: config('services.stripe.webhook_secret')) : ($program ? (config('services.stripe.program_webhook_secret') ?: config('services.stripe.webhook_secret')) : ($hotel ? (config('services.stripe.hotel_webhook_secret') ?: config('services.stripe.webhook_secret')) : config('services.stripe.webhook_secret'))));
-        if (!is_string($secret) || !str_starts_with($secret,'whsec_')) return false;
+        if (! is_string($secret) || ! str_starts_with($secret, 'whsec_')) {
+            return false;
+        }
         $timestamp = null;
         $signatures = [];
         foreach (explode(',', $signature) as $part) {
-            [$key,$value] = array_pad(explode('=',trim($part),2),2,'');
-            if ($key === 't' && ctype_digit($value)) $timestamp = (int)$value;
-            if ($key === 'v1') $signatures[] = $value;
+            [$key,$value] = array_pad(explode('=', trim($part), 2), 2, '');
+            if ($key === 't' && ctype_digit($value)) {
+                $timestamp = (int) $value;
+            }
+            if ($key === 'v1') {
+                $signatures[] = $value;
+            }
         }
-        if (!$timestamp || abs(time()-$timestamp)>300) return false;
-        $expected = hash_hmac('sha256',$timestamp.'.'.$body,$secret);
-        foreach ($signatures as $value) if (hash_equals($expected,$value)) return true;
+        if (! $timestamp || abs(time() - $timestamp) > 300) {
+            return false;
+        }
+        $expected = hash_hmac('sha256', $timestamp.'.'.$body, $secret);
+        foreach ($signatures as $value) {
+            if (hash_equals($expected,$value)) {
+                return true;
+            }
+        }
+
         return false;
     }
 }

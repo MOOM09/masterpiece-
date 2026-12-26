@@ -19,44 +19,46 @@ class AdminImageUploads
 
     public function __construct(Request $request, bool $enabled)
     {
-        if (!$request->has('record') && !$request->has('image_files') && !$request->hasFile('image_files')) {
+        if (! $request->has('record') && ! $request->has('image_files') && ! $request->hasFile('image_files')) {
             return;
         }
 
-        if (!$enabled) {
-            throw ValidationException::withMessages(['image_files'=>'This resource does not support image uploads.']);
+        if (! $enabled) {
+            throw ValidationException::withMessages(['image_files' => 'This resource does not support image uploads.']);
         }
 
         $request->validate([
-            'record' => ['required','string','json','max:200000'],
-            'image_files' => ['required','array','min:1','max:20'],
-            'image_files.*' => ['required','file','image','mimes:jpg,jpeg,png,webp','max:2048','dimensions:max_width=6000,max_height=6000'],
+            'record' => ['required', 'string', 'json', 'max:200000'],
+            'image_files' => ['required', 'array', 'min:1', 'max:20'],
+            'image_files.*' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048', 'dimensions:max_width=6000,max_height=6000'],
         ]);
         $record = json_decode($request->input('record'), true, 512, JSON_THROW_ON_ERROR);
-        if (!is_array($record) || array_is_list($record)) {
-            throw ValidationException::withMessages(['record'=>'The record must be a JSON object.']);
+        if (! is_array($record) || array_is_list($record)) {
+            throw ValidationException::withMessages(['record' => 'The record must be a JSON object.']);
         }
 
         // Reserved transport fields must never be overridden by record JSON.
-        foreach (['record','image_files','_method','_token'] as $reserved) {
+        foreach (['record', 'image_files', '_method', '_token'] as $reserved) {
             unset($record[$reserved]);
         }
         $request->merge($record);
         $this->files = $request->file('image_files', []);
 
         $existing = $record['images'] ?? null;
-        if (!is_array($existing) || count($existing) + count($this->files) > 20) {
-            throw ValidationException::withMessages(['images'=>'A record may contain at most 20 images.']);
+        if (! is_array($existing) || count($existing) + count($this->files) > 20) {
+            throw ValidationException::withMessages(['images' => 'A record may contain at most 20 images.']);
         }
 
         if (array_sum(array_map(fn ($file) => $file->getSize(), $this->files)) > 6 * 1024 * 1024) {
-            throw ValidationException::withMessages(['image_files'=>'Upload at most 6 MB of images at once.']);
+            throw ValidationException::withMessages(['image_files' => 'Upload at most 6 MB of images at once.']);
         }
     }
 
     public function persist(array $data, callable $save): mixed
     {
-        if (!$this->files) return $save($data);
+        if (! $this->files) {
+            return $save($data);
+        }
 
         $written = [];
         try {
@@ -65,10 +67,12 @@ class AdminImageUploads
                     'image/jpeg' => 'jpg',
                     'image/png' => 'png',
                     'image/webp' => 'webp',
-                    default => throw ValidationException::withMessages(['image_files'=>'Unsupported image format.']),
+                    default => throw ValidationException::withMessages(['image_files' => 'Unsupported image format.']),
                 };
                 $path = $file->storeAs('uploads', Str::uuid().'.'.$extension, 'public');
-                if (!$path) throw new RuntimeException('Image storage failed.');
+                if (! $path) {
+                    throw new RuntimeException('Image storage failed.');
+                }
                 $written[] = $path;
                 $data['images'][] = '/storage/'.$path;
             }

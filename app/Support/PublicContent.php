@@ -14,6 +14,7 @@ class PublicContent
         if (is_array($value)) {
             $value = $value[app()->getLocale()] ?? $value['en'] ?? $value['ar'] ?? $value['fr'] ?? '';
         }
+
         return is_string($value) ? $value : '';
     }
 
@@ -26,14 +27,21 @@ class PublicContent
     public static function image(mixed $images, string $fallback = 'images/petra.webp'): string
     {
         foreach (is_array($images) ? $images : [] as $image) {
-            if ($url = self::url($image)) return $url;
-            if (!is_string($image)) continue;
+            if ($url = self::url($image)) {
+                return $url;
+            }
+            if (! is_string($image)) {
+                continue;
+            }
             $path = ltrim($image, '/');
-            if (str_starts_with($path, 'public/')) $path = substr($path, 7);
-            if (!str_contains($path, '..') && preg_match('~^(images|storage|visit-jordan)/[A-Za-z0-9_ ./-]+$~', $path)) {
+            if (str_starts_with($path, 'public/')) {
+                $path = substr($path, 7);
+            }
+            if (! str_contains($path, '..') && preg_match('~^(images|storage|visit-jordan)/[A-Za-z0-9_ ./-]+$~', $path)) {
                 return SiteImage::url($path);
             }
         }
+
         return SiteImage::url($fallback);
     }
 
@@ -65,7 +73,10 @@ class PublicContent
     public static function dateRange(Event $event): string
     {
         $date = $event->start_date?->format('j M Y') ?? '';
-        if ($event->end_date && $event->end_date->ne($event->start_date)) $date .= ' – '.$event->end_date->format('j M Y');
+        if ($event->end_date && $event->end_date->ne($event->start_date)) {
+            $date .= ' – '.$event->end_date->format('j M Y');
+        }
+
         return $date;
     }
 
@@ -76,9 +87,14 @@ class PublicContent
 
     public static function searchName(Builder $q, string $search): Builder
     {
-        if ($search !== '') $q->where(function (Builder $query) use ($search) {
-            foreach (['en','ar','fr'] as $lang) $query->orWhere('name->'.$lang, 'like', '%'.$search.'%');
-        });
+        if ($search !== '') {
+            $q->where(function (Builder $query) use ($search) {
+                foreach (['en', 'ar', 'fr'] as $lang) {
+                    $query->orWhere('name->'.$lang, 'like', '%'.$search.'%');
+                }
+            });
+        }
+
         return $q;
     }
 }

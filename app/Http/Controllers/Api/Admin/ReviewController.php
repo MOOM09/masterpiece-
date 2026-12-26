@@ -18,7 +18,7 @@ class ReviewController extends ReadOnlyController
     public function status(Request $request, $id)
     {
         $data = $request->validate([
-            'is_active' => 'required|boolean'
+            'is_active' => 'required|boolean',
         ]);
 
         $review = Review::findOrFail($id);
@@ -28,7 +28,7 @@ class ReviewController extends ReadOnlyController
 
         return response()->json([
             'message' => 'Review visibility updated.',
-            'data' => $review
+            'data' => $review,
         ]);
     }
 }

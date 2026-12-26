@@ -11,24 +11,22 @@ class Tradition extends Model
 
     protected $table = 'traditions';
 
-    protected $fillable = array (
-  0 => 'name',
-  1 => 'description',
-  2 => 'occasion',
-  3 => 'images',
-  4 => 'is_active',
-);
+    protected $fillable = [
+        0 => 'name',
+        1 => 'description',
+        2 => 'occasion',
+        3 => 'images',
+        4 => 'is_active',
+    ];
 
     protected function casts(): array
     {
-        return array (
-  'name' => 'array',
-  'description' => 'array',
-  'occasion' => 'array',
-  'images' => 'array',
-  'is_active' => 'boolean',
-);
+        return [
+            'name' => 'array',
+            'description' => 'array',
+            'occasion' => 'array',
+            'images' => 'array',
+            'is_active' => 'boolean',
+        ];
     }
-
-
 }

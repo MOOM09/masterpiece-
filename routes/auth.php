@@ -1,10 +1,10 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\TravelerVerificationController;
-use App\Http\Controllers\Auth\PasswordResetLinkController;
-use App\Http\Controllers\Auth\NewPasswordController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -19,7 +19,7 @@ Route::middleware('guest')->group(function () {
     Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
     Route::post('reset-password', [NewPasswordController::class, 'store'])->middleware('throttle:5,1')->name('password.store');
     Route::get('verify-account', [TravelerVerificationController::class, 'show'])->name('traveler.verify');
-    Route::post('verify-account/{channel}/send', [TravelerVerificationController::class, 'send'])->whereIn('channel', ['email','phone'])->middleware('throttle:5,10')->name('traveler.verify.send');
-    Route::post('verify-account/{channel}', [TravelerVerificationController::class, 'verify'])->whereIn('channel', ['email','phone'])->middleware('throttle:15,10')->name('traveler.verify.check');
+    Route::post('verify-account/{channel}/send', [TravelerVerificationController::class, 'send'])->whereIn('channel', ['email', 'phone'])->middleware('throttle:5,10')->name('traveler.verify.send');
+    Route::post('verify-account/{channel}', [TravelerVerificationController::class, 'verify'])->whereIn('channel', ['email', 'phone'])->middleware('throttle:15,10')->name('traveler.verify.check');
 });
 Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->middleware('auth')->name('logout');

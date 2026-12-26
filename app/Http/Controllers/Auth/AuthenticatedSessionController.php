@@ -26,7 +26,7 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect()->route('traveler.verify');
         }
 
@@ -34,6 +34,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         $request->session()->forget('url.intended');
+
         return redirect()->route('home');
     }
 

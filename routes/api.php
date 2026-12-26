@@ -1,9 +1,14 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\FlightController;
+use App\Http\Controllers\FlightCheckoutController;
+use App\Http\Controllers\GuideBookingController;
+use App\Http\Controllers\HotelBookingController;
+use App\Http\Controllers\LocalFlightController;
+use App\Http\Controllers\ProgramBookingController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 // Public Routes
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
@@ -14,7 +19,7 @@ Route::get('/flights/offers/{id}', [FlightController::class, 'show'])->where('id
 
 // Protected Routes
 Route::middleware('auth:sanctum')->group(function () {
-   
+
     Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::get('/user', function (Request $request) {
@@ -36,13 +41,13 @@ Route::middleware(['auth:sanctum', 'admin'])
 
     });
 
-    require __DIR__.'/admin-api.php';
-Route::post('/stripe/flight-webhook', [\App\Http\Controllers\FlightCheckoutController::class,'webhook']);
+require __DIR__.'/admin-api.php';
+Route::post('/stripe/flight-webhook', [FlightCheckoutController::class, 'webhook']);
 
-Route::post('/stripe/hotel-webhook',[\App\Http\Controllers\HotelBookingController::class,'webhook']);
+Route::post('/stripe/hotel-webhook', [HotelBookingController::class, 'webhook']);
 
-Route::post('/stripe/program-webhook',[\App\Http\Controllers\ProgramBookingController::class,'webhook']);
+Route::post('/stripe/program-webhook', [ProgramBookingController::class, 'webhook']);
 
-Route::post('/stripe/guide-webhook',[\App\Http\Controllers\GuideBookingController::class,'webhook']);
+Route::post('/stripe/guide-webhook', [GuideBookingController::class, 'webhook']);
 
-Route::post('/stripe/local-flight-webhook',[\App\Http\Controllers\LocalFlightController::class,'webhook']);
+Route::post('/stripe/local-flight-webhook', [LocalFlightController::class, 'webhook']);

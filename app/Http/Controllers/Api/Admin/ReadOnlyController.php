@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers\Api\Admin;
 
+use Illuminate\Http\Request;
+
 abstract class ReadOnlyController extends BaseCrudController
 {
-    public function store(\Illuminate\Http\Request $request)
+    public function store(Request $request)
     {
         abort(405);
     }
 
-    public function update(\Illuminate\Http\Request $request, $id)
+    public function update(Request $request, $id)
     {
         abort(405);
     }

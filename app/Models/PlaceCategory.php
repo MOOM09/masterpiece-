@@ -11,24 +11,22 @@ class PlaceCategory extends Model
 
     protected $table = 'place_categories';
 
-    protected $fillable = array (
-  0 => 'name',
-  1 => 'slug',
-  2 => 'is_active',
-);
+    protected $fillable = [
+        0 => 'name',
+        1 => 'slug',
+        2 => 'is_active',
+    ];
 
     protected function casts(): array
     {
-        return array (
-  'name' => 'array',
-  'is_active' => 'boolean',
-);
+        return [
+            'name' => 'array',
+            'is_active' => 'boolean',
+        ];
     }
-
 
     public function places()
     {
-        return $this->belongsToMany(Place::class, "place_place_category");
+        return $this->belongsToMany(Place::class, 'place_place_category');
     }
-
 }

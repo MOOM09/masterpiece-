@@ -11,28 +11,26 @@ class VerificationCode extends Model
 
     protected $table = 'verification_codes';
 
-    protected $fillable = array (
-  0 => 'user_id',
-  1 => 'channel',
-  2 => 'destination',
-  3 => 'expires_at',
-);
+    protected $fillable = [
+        0 => 'user_id',
+        1 => 'channel',
+        2 => 'destination',
+        3 => 'expires_at',
+    ];
 
     protected function casts(): array
     {
-        return array (
-  'attempts' => 'integer',
-  'expires_at' => 'datetime',
-  'consumed_at' => 'datetime',
-);
+        return [
+            'attempts' => 'integer',
+            'expires_at' => 'datetime',
+            'consumed_at' => 'datetime',
+        ];
     }
 
     protected $hidden = ['code_hash'];
-
 
     public function user()
     {
         return $this->belongsTo(User::class);
     }
-
 }

@@ -12,7 +12,7 @@ class BladeSyntaxTest extends TestCase
     {
         $errors = [];
         foreach (File::allFiles(resource_path('views')) as $file) {
-            if (!str_ends_with($file->getFilename(), '.blade.php')) {
+            if (! str_ends_with($file->getFilename(), '.blade.php')) {
                 continue;
             }
 

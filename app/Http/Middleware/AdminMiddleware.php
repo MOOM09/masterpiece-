@@ -12,7 +12,7 @@ class AdminMiddleware
     {
         $user = $request->user();
 
-        if (!$user || !$user->isAdmin()  || !$user->is_active|| !$user->isFullyVerified()
+        if (! $user || ! $user->isAdmin() || ! $user->is_active || ! $user->isFullyVerified()
         ) {
             abort(403, 'Unauthorized access.');
         }

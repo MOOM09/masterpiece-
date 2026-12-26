@@ -4,7 +4,6 @@ namespace App\Models;
 
 trait HasVisitJordanGovernorateRelations
 {
-
     public function places()
     {
         return $this->hasMany(Place::class);
@@ -24,5 +23,4 @@ trait HasVisitJordanGovernorateRelations
     {
         return $this->hasMany(Restaurant::class);
     }
-
 }

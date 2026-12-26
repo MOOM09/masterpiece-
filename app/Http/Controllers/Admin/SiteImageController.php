@@ -27,6 +27,7 @@ class SiteImageController extends Controller
             Storage::disk('public')->delete($path);
             throw $exception;
         }
+
         return redirect()->route('admin.site-images.index')->with('status', 'Image updated.');
     }
 }

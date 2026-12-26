@@ -11,23 +11,21 @@ class Food extends Model
 
     protected $table = 'foods';
 
-    protected $fillable = array (
-  0 => 'name',
-  1 => 'description',
-  2 => 'youtube_url',
-  3 => 'images',
-  4 => 'is_active',
-);
+    protected $fillable = [
+        0 => 'name',
+        1 => 'description',
+        2 => 'youtube_url',
+        3 => 'images',
+        4 => 'is_active',
+    ];
 
     protected function casts(): array
     {
-        return array (
-  'name' => 'array',
-  'description' => 'array',
-  'images' => 'array',
-  'is_active' => 'boolean',
-);
+        return [
+            'name' => 'array',
+            'description' => 'array',
+            'images' => 'array',
+            'is_active' => 'boolean',
+        ];
     }
-
-
 }

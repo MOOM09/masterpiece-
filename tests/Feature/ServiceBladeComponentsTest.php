@@ -57,7 +57,7 @@ class ServiceBladeComponentsTest extends TestCase
 
     public function test_service_notice_displays_errors_and_session_status(): void
     {
-        $errors = new ViewErrorBag();
+        $errors = new ViewErrorBag;
         $errors->put('default', new MessageBag(['field' => ['Invalid <value>']]));
         session()->put('status', 'Saved & ready');
 
@@ -68,7 +68,7 @@ class ServiceBladeComponentsTest extends TestCase
 
         $this->assertMatchesRegularExpression('~Saved &amp; ready.*Invalid &lt;value&gt;~s', $html);
         session()->forget('status');
-        $errors = new ViewErrorBag();
+        $errors = new ViewErrorBag;
         $html = Blade::render(
             '<x-public.service-notice type="status" /><x-public.service-notice type="error" :error-bag="$errors" />',
             compact('errors')

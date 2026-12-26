@@ -52,7 +52,7 @@ class DuffelService
         $token = config('services.duffel.token');
 
         // This project only supports simulated bookings and test offers.
-        if (!is_string($token) || !str_starts_with($token, 'duffel_test_')) {
+        if (! is_string($token) || ! str_starts_with($token, 'duffel_test_')) {
             throw new HttpException(503, 'Flight search is not configured. A Duffel test token is required.');
         }
 
@@ -71,12 +71,12 @@ class DuffelService
             throw new HttpException(503, 'Flight service is temporarily unavailable. Please try again.');
         }
 
-        if (!$response->successful()) {
+        if (! $response->successful()) {
             $this->fail($response, $method);
         }
 
         $data = $response->json('data');
-        if (!is_array($data)) {
+        if (! is_array($data)) {
             throw new HttpException(502, 'Unexpected response from the flight service.');
         }
 
@@ -119,8 +119,8 @@ class DuffelService
                 'segments' => collect($slice['segments'] ?? [])->map(fn ($segment) => [
                     'origin' => data_get($segment, 'origin.iata_code'),
                     'destination' => data_get($segment, 'destination.iata_code'),
-                    'origin_timezone' => data_get($segment,'origin.time_zone'),
-                    'destination_timezone' => data_get($segment,'destination.time_zone'),
+                    'origin_timezone' => data_get($segment, 'origin.time_zone'),
+                    'destination_timezone' => data_get($segment, 'destination.time_zone'),
                     'departing_at' => $segment['departing_at'] ?? null,
                     'arriving_at' => $segment['arriving_at'] ?? null,
                     'carrier' => data_get($segment, 'marketing_carrier.name'),

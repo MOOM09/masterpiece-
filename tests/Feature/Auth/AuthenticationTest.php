@@ -64,7 +64,7 @@ class AuthenticationTest extends TestCase
     public function test_traveler_cannot_use_admin_login(): void
     {
         $user = User::factory()->create();
-        $this->post('/admin/login', ['email'=>$user->email, 'password'=>'password'])
+        $this->post('/admin/login', ['email' => $user->email, 'password' => 'password'])
             ->assertSessionHasErrors('email');
         $this->assertGuest();
     }
@@ -72,7 +72,7 @@ class AuthenticationTest extends TestCase
     public function test_admin_cannot_use_traveler_login(): void
     {
         $user = User::factory()->admin()->create();
-        $this->post('/login', ['email'=>$user->email, 'password'=>'password'])
+        $this->post('/login', ['email' => $user->email, 'password' => 'password'])
             ->assertSessionHasErrors('email');
         $this->assertGuest();
     }
@@ -80,7 +80,7 @@ class AuthenticationTest extends TestCase
     public function test_inactive_or_unverified_admin_cannot_log_in(): void
     {
         foreach ([User::factory()->admin()->inactive()->create(), User::factory()->admin()->unverified()->create()] as $user) {
-            $this->post('/admin/login', ['email'=>$user->email, 'password'=>'password'])
+            $this->post('/admin/login', ['email' => $user->email, 'password' => 'password'])
                 ->assertSessionHasErrors('email');
             $this->assertGuest();
         }

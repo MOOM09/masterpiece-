@@ -11,26 +11,25 @@ class ProgramActivity extends Model
 
     protected $table = 'program_activities';
 
-    protected $fillable = array (
-  0 => 'tourism_program_id',
-  1 => 'place_id',
-  2 => 'day_number',
-  3 => 'activity_order',
-  4 => 'name',
-  5 => 'description',
-  6 => 'destination',
-);
+    protected $fillable = [
+        0 => 'tourism_program_id',
+        1 => 'place_id',
+        2 => 'day_number',
+        3 => 'activity_order',
+        4 => 'name',
+        5 => 'description',
+        6 => 'destination',
+    ];
 
     protected function casts(): array
     {
-        return array (
-  'day_number' => 'integer',
-  'activity_order' => 'integer',
-  'name' => 'array',
-  'description' => 'array',
-);
+        return [
+            'day_number' => 'integer',
+            'activity_order' => 'integer',
+            'name' => 'array',
+            'description' => 'array',
+        ];
     }
-
 
     public function tourismProgram()
     {
@@ -41,5 +40,4 @@ class ProgramActivity extends Model
     {
         return $this->belongsTo(Place::class);
     }
-
 }

@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -31,7 +31,6 @@ class AuthController extends Controller
         ], 201);
     }
 
-
     // Login
     public function login(Request $request)
     {
@@ -42,19 +41,19 @@ class AuthController extends Controller
 
         $user = User::where('email', $data['email'])->first();
 
-        if (!$user || !Hash::check($data['password'], $user->password)) {
+        if (! $user || ! Hash::check($data['password'], $user->password)) {
             return response()->json([
                 'message' => 'Invalid email or password.',
             ], 401);
         }
 
-        if (!$user->is_active) {
+        if (! $user->is_active) {
             return response()->json([
                 'message' => 'Your account is disabled.',
             ], 403);
         }
 
-        if (!$user->email_verified_at || !$user->phone_verified_at) {
+        if (! $user->email_verified_at || ! $user->phone_verified_at) {
             return response()->json([
                 'message' => 'Please verify your email and phone.',
             ], 403);
@@ -74,13 +73,12 @@ class AuthController extends Controller
         ], 200);
     }
 
-
     // Logout
     public function logout(Request $request)
     {
         $token = $request->user()?->currentAccessToken();
 
-        if (!$token instanceof PersonalAccessToken) {
+        if (! $token instanceof PersonalAccessToken) {
             return response()->json([
                 'message' => 'API token required.',
             ], 401);

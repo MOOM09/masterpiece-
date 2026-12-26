@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Route;
 require __DIR__.'/web/public.php';
 
 Route::get('/admin/dashboard', fn () => view('dashboard'))
-    ->middleware(['auth','admin'])->name('dashboard');
+    ->middleware(['auth', 'admin'])->name('dashboard');
 Route::get('/dashboard', fn () => redirect()->route('dashboard'))
-    ->middleware(['auth','admin']);
+    ->middleware(['auth', 'admin']);
 
 require __DIR__.'/auth.php';
 require __DIR__.'/admin-auth.php';

@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
-use Illuminate\Database\QueryException;
 use App\Support\AdminImageUploads;
+use Illuminate\Database\QueryException;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 abstract class BaseCrudController extends Controller
 {
@@ -47,7 +48,7 @@ abstract class BaseCrudController extends Controller
         foreach ($this->filterable as $field) {
             if ($request->filled($field)) {
                 $request->validate([
-                    $field => 'string|max:100'
+                    $field => 'string|max:100',
                 ]);
 
                 $query->where($field, $request->input($field));
@@ -65,7 +66,7 @@ abstract class BaseCrudController extends Controller
     {
         return response()->json([
             'data' => ($this->model)::with($this->relations)
-                ->findOrFail($id)
+                ->findOrFail($id),
         ]);
     }
 
@@ -103,22 +104,22 @@ abstract class BaseCrudController extends Controller
         $data = $this->validatedData($request);
 
         $record = $uploads->persist($data, function (array $data) {
-            return \Illuminate\Support\Facades\DB::transaction(
-            function () use ($data) {
-                $record = ($this->model)::create(
-                    array_diff_key($data, $this->categoryFields)
-                );
+            return DB::transaction(
+                function () use ($data) {
+                    $record = ($this->model)::create(
+                        array_diff_key($data, $this->categoryFields)
+                    );
 
-                $this->syncRelations($record, $data);
+                    $this->syncRelations($record, $data);
 
-                return $record;
-            }
+                    return $record;
+                }
             );
         });
 
         return response()->json([
             'message' => 'Record created successfully.',
-            'data' => $record->load($this->relations)
+            'data' => $record->load($this->relations),
         ], 201);
     }
 
@@ -130,20 +131,20 @@ abstract class BaseCrudController extends Controller
         $data = $this->validatedData($request, $record);
 
         $uploads->persist($data, function (array $data) use ($record) {
-            return \Illuminate\Support\Facades\DB::transaction(
-            function () use ($record, $data) {
-                $record->update(
-                    array_diff_key($data, $this->categoryFields)
-                );
+            return DB::transaction(
+                function () use ($record, $data) {
+                    $record->update(
+                        array_diff_key($data, $this->categoryFields)
+                    );
 
-                $this->syncRelations($record, $data);
-            }
+                    $this->syncRelations($record, $data);
+                }
             );
         });
 
         return response()->json([
             'message' => 'Record updated successfully.',
-            'data' => $record->refresh()->load($this->relations)
+            'data' => $record->refresh()->load($this->relations),
         ]);
     }
 
@@ -165,7 +166,7 @@ abstract class BaseCrudController extends Controller
         } catch (QueryException $exception) {
             if (($exception->errorInfo[0] ?? null) === '23000') {
                 return response()->json([
-                    'message' => 'Cannot delete a record with related data.'
+                    'message' => 'Cannot delete a record with related data.',
                 ], 409);
             }
 
@@ -173,7 +174,7 @@ abstract class BaseCrudController extends Controller
         }
 
         return response()->json([
-            'message' => 'Record deleted successfully.'
+            'message' => 'Record deleted successfully.',
         ]);
     }
 }

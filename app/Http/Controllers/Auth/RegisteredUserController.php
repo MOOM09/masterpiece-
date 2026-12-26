@@ -4,13 +4,16 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
-    public function create(): View { return view('auth.register'); }
+    public function create(): View
+    {
+        return view('auth.register');
+    }
 
     public function store(Request $request): RedirectResponse
     {
@@ -28,6 +31,7 @@ class RegisteredUserController extends Controller
         $user = User::create($data);
         $request->session()->regenerate();
         $request->session()->put('pending_verification', $user->id);
+
         return redirect()->route('traveler.verify');
     }
 }
