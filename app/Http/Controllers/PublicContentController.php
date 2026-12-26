@@ -19,13 +19,18 @@ class PublicContentController extends Controller
             $q->whereDate('start_date', '>=', today())
                 ->orWhereDate('end_date', '>=', today());
         })->orderBy('start_date');
-        return view('home', [
-            'events' => (clone $upcoming)->limit(8)->get(),
-            // Keep the original seven-card coverflow: prioritize admin-selected events,
-            // then fill remaining slots with active upcoming events.
-            'trending' => (clone $upcoming)->reorder('is_trending', 'desc')
-                ->orderBy('start_date')->orderBy('id')->limit(7)->get(),
-        ]);
+        $relations = $upcoming->getEagerLoads();
+        $upcoming->withoutEagerLoads();
+
+        $events = (clone $upcoming)->limit(8)->get();
+        // Prioritize admin-selected events in the original seven-card coverflow.
+        $trending = (clone $upcoming)->reorder('is_trending', 'desc')
+            ->orderBy('start_date')->orderBy('id')->limit(7)->get();
+
+        // Load shared relations once for both homepage sections.
+        $events->concat($trending)->load($relations);
+
+        return view('home', compact('events', 'trending'));
     }
 
     public function events(Request $request)
