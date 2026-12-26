@@ -30,3 +30,5 @@ Route::delete('/ai-chat', [TouristChatController::class, 'clear'])->middleware('
 require __DIR__.'/web/owner-site-studio.php';
 
 require __DIR__.'/web/owner-site-admin.php';
+
+require __DIR__.'/web/owner-ai.php';
