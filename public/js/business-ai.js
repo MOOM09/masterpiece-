@@ -1,7 +1,7 @@
 'use strict';
 
 (() => {
-    const root = document.getElementById('owner-ai');
+    const root = document.getElementById('business-ai');
 
     if (!root) return;
 
@@ -69,7 +69,7 @@
         if (!message || busy) return;
 
         setBusy(true);
-        status.textContent = 'Analyzing your business...';
+        status.textContent = 'Analyzing statistics...';
 
         addMessage('You', message);
         input.value = '';
@@ -95,6 +95,27 @@
     function renderStatistics(data) {
         statsOutput.replaceChildren();
 
+        for (const [key, label] of [
+            ['accounts', 'Accounts'],
+            ['websites', 'AI websites']
+        ]) {
+            if (!data[key]) continue;
+
+            const section = document.createElement('section');
+            const title = document.createElement('h3');
+
+            title.textContent = label;
+            section.appendChild(title);
+
+            for (const [name, value] of Object.entries(data[key])) {
+                const line = document.createElement('p');
+                line.textContent = `${name.replaceAll('_', ' ')}: ${value}`;
+                section.appendChild(line);
+            }
+
+            statsOutput.appendChild(section);
+        }
+
         const periods = {
             today: 'Today',
             current_month: 'Current month',
@@ -117,7 +138,7 @@
             section.append(title, bookings);
 
             const revenues = Object.entries(
-                period.revenue_by_currency || {}
+                period.revenue_by_currency || period.all_payments_by_currency || {}
             );
 
             if (!revenues.length) {
@@ -134,6 +155,25 @@
                         `${name}: ${Number(amount).toFixed(3)} ${currency}`;
 
                     section.appendChild(line);
+                }
+            }
+
+            if (typeof period !== 'undefined' && period.local_partner_finances_by_currency) {
+                const heading = document.createElement('h4');
+                heading.textContent = 'Local partner finances';
+                section.appendChild(heading);
+
+                for (const [currency, totals] of Object.entries(
+                    period.local_partner_finances_by_currency
+                )) {
+                    for (const [name, amount] of Object.entries(totals)) {
+                        const line = document.createElement('p');
+
+                        line.textContent =
+                            `${name.replaceAll('_', ' ')}: ${Number(amount).toFixed(3)} ${currency}`;
+
+                        section.appendChild(line);
+                    }
                 }
             }
 

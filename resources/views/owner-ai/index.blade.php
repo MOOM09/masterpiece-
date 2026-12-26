@@ -12,7 +12,7 @@
     <h1>AI Business Assistant</h1>
     <p>{{ $owner->business_name }}</p>
 
-    <main id="owner-ai"
+    <main id="business-ai"
         data-send="{{ route('owner.ai.send') }}"
         data-clear="{{ route('owner.ai.clear') }}"
         data-statistics="{{ route('owner.ai.statistics') }}">
@@ -71,6 +71,6 @@
         <p id="chat-status" role="status"></p>
     </main>
 
-    <script src="{{ asset('js/owner-ai.js') }}" defer></script>
+    <script src="{{ asset('js/business-ai.js') }}" defer></script>
 </body>
 </html>

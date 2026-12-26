@@ -13,6 +13,7 @@ Route::get('/dashboard', fn () => redirect()->route('dashboard'))
 
 require __DIR__.'/auth.php';
 require __DIR__.'/admin-auth.php';
+require __DIR__.'/web/admin-ai.php';
 require __DIR__.'/admin-web.php';
 
 require __DIR__.'/web/traveler-flights.php';
