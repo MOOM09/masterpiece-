@@ -10,6 +10,8 @@ return [
         explode(',', env('GEMINI_FALLBACK_MODELS', 'gemini-3.6-flash,gemini-3.1-flash-lite'))
     ))),
 
+    'daily_attempt_limit' => (int) env('GEMINI_DAILY_ATTEMPT_LIMIT', 100),
+
     'base_url' => 'https://generativelanguage.googleapis.com/v1beta',
     'timeout' => (int) env('GEMINI_TIMEOUT', 15),
     'max_output_tokens' => (int) env('GEMINI_MAX_OUTPUT_TOKENS', 4096),

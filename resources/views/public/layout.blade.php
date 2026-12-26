@@ -19,6 +19,7 @@
 @yield('content')
 @include('public.partials.travel-info')
 @include('public.partials.footer')
+<a href="{{ route('ai.chat') }}" style="position:fixed;bottom:24px;inset-inline-end:24px;z-index:1000;background:#176b52;color:white;padding:12px 18px;border-radius:24px;text-decoration:none">Visit Jordan AI</a>
 @stack('scripts')
 </body>
 </html>

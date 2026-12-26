@@ -10,7 +10,8 @@ use RuntimeException;
 class GeminiService
 {
     public function __construct(
-        private readonly GeminiClient $client
+        private readonly GeminiClient $client,
+        private readonly GeminiUsageBudget $budget
     ) {}
 
     public function generate(
@@ -60,6 +61,8 @@ class GeminiService
                 $beforeAttempt();
             }
 
+            $this->budget->reserve();
+
             try {
                 $response = $this->client->generate($model, $payload);
             } catch (ConnectionException) {
@@ -71,6 +74,10 @@ class GeminiService
             }
 
             if ($response->successful()) {
+                if ($response->json('promptFeedback.blockReason') || in_array($response->json('candidates.0.finishReason'), ['SAFETY', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII', 'RECITATION'], true)) {
+                    throw new RuntimeException('AI response was blocked.');
+                }
+
                 $parts = $response->json('candidates.0.content.parts', []);
 
                 $text = collect($parts)

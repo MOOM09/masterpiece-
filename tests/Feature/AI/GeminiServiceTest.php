@@ -14,6 +14,8 @@ class GeminiServiceTest extends TestCase
         parent::setUp();
 
         config([
+            'cache.default' => 'array',
+            'gemini.daily_attempt_limit' => 100,
             'gemini.enabled' => true,
             'gemini.api_key' => 'test-key',
             'gemini.model' => 'gemini-3.5-flash-lite',
@@ -181,5 +183,39 @@ class GeminiServiceTest extends TestCase
 
         $this->assertSame('OK', $result['text']);
         $this->assertSame('gemini-3.6-flash', $result['model']);
+    }
+
+    public function test_shared_budget_counts_fallback_and_blocks_next_request(): void
+    {
+        config(['gemini.daily_attempt_limit' => 2]);
+
+        Http::fakeSequence()
+            ->push([], 429)
+            ->push($this->reply('OK'));
+
+        app(GeminiService::class)->generate('First request');
+
+        try {
+            app(GeminiService::class)->generate('Second request');
+            $this->fail('Expected daily limit.');
+        } catch (RuntimeException $e) {
+            $this->assertSame('AI daily usage limit reached.', $e->getMessage());
+        }
+
+        Http::assertSentCount(2);
+    }
+
+    public function test_safety_block_does_not_trigger_fallback(): void
+    {
+        Http::fakeSequence()->push(['promptFeedback' => ['blockReason' => 'SAFETY']]);
+
+        try {
+            app(GeminiService::class)->generate('Hello');
+            $this->fail('Expected blocked response.');
+        } catch (RuntimeException $e) {
+            $this->assertSame('AI response was blocked.', $e->getMessage());
+        }
+
+        Http::assertSentCount(1);
     }
 }
