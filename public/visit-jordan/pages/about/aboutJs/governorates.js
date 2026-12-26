@@ -5,6 +5,7 @@ const carouselCards = [...document.querySelectorAll(".cityCarouselCard")];
 if (carouselStage && carouselCards.length > 0) {
     let activeIndex = 0;
     let touchStartX = 0;
+    let resizeFrame = null;
 
     function updateCarousel() {
         const totalCards = carouselCards.length;
@@ -104,7 +105,14 @@ cityNextBtn.addEventListener("click", () => {
         }
     }, { passive: true });
 
-    window.addEventListener("resize", updateCarousel);
+    window.addEventListener("resize", () => {
+        if (resizeFrame !== null) return;
+
+        resizeFrame = window.requestAnimationFrame(() => {
+            resizeFrame = null;
+            updateCarousel();
+        });
+    });
 
     updateCarousel();
 }

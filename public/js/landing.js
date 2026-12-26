@@ -10,6 +10,7 @@ const carouselCounter = document.getElementById("trendingCounter");
 if (carousel && carouselStage && previousButton && nextButton && carouselCounter) {
     const cards = Array.from(carouselStage.querySelectorAll(".glassCard"));
     let activeIndex = 0;
+    let resizeFrame = null;
     let swipeStartX = null;
     let lastSwipeAt = 0;
 
@@ -64,6 +65,10 @@ if (carousel && carouselStage && previousButton && nextButton && carouselCounter
     }
 
     function navigateBy(amount) {
+        if (cards.length === 0) {
+            return;
+        }
+
         activeIndex = (activeIndex + amount + cards.length) % cards.length;
         renderCarousel();
     }
@@ -117,7 +122,17 @@ if (carousel && carouselStage && previousButton && nextButton && carouselCounter
         }
     }, { passive: true });
 
-    window.addEventListener("resize", renderCarousel);
+    // Coalesce resize events into one render per animation frame.
+    window.addEventListener("resize", function () {
+        if (resizeFrame !== null || cards.length === 0) {
+            return;
+        }
+
+        resizeFrame = window.requestAnimationFrame(function () {
+            resizeFrame = null;
+            renderCarousel();
+        });
+    });
 
     if (cards.length > 0) {
         renderCarousel();
