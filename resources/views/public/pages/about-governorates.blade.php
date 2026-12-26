@@ -130,26 +130,20 @@ $content = \App\Support\PublicContent::class;
 $localPlaces = $g->places;
 @endphp
 @foreach($localPlaces as $place)
-<article class="cityPlaceCard" tabindex="0" aria-label="{{ $content::text($place->name) }}: {{ $content::text($place->description) }}">
-<img class="cityPlaceImage" src="{{ $content::image($place->images) }}" alt="{{ $content::text($place->name) }}" loading="lazy" decoding="async">
-<div class="cityPlaceShade" aria-hidden="true"></div><div class="cityPlaceCaption"><span class="cityPlaceLocation">{{ $content::text($g->name) }}</span><h3>{{ $content::text($place->name) }}</h3><p>{{ $content::text($place->description) }}</p><a href="{{ route('public.catalog-detail',['kind'=>'place','id'=>$place->id]) }}" style="color:inherit;text-decoration:underline">Explore place →</a></div></article>
+@include('public.partials.governorate-place-card', ['place' => $place, 'governorate' => $g])
 @endforeach</div></div>
 @else
 <div class="cityContainer"><div class="cityProvinceEditorialGrid"><div class="cityProvinceEditorialText"><span class="cityEyebrow">GOVERNORATE {{ $loop->iteration }} / {{ $governorates->count() }}</span><h2 id="city-title-{{ $g->slug }}">{{ $content::text($g->name) }}</h2>@foreach($paragraphs as $paragraph)<p>{{ $paragraph }}</p>@endforeach<a class="cityTextLink" href="#city-gallery-{{ $g->slug }}">Discover local highlights →</a></div><div class="cityProvinceEditorialPhotos">@php
 $localPlaces = $g->places->take(2);
 @endphp
 @foreach($localPlaces as $place)
-<article class="cityPlaceCard" tabindex="0" aria-label="{{ $content::text($place->name) }}: {{ $content::text($place->description) }}">
-<img class="cityPlaceImage" src="{{ $content::image($place->images) }}" alt="{{ $content::text($place->name) }}" loading="lazy" decoding="async">
-<div class="cityPlaceShade" aria-hidden="true"></div><div class="cityPlaceCaption"><span class="cityPlaceLocation">{{ $content::text($g->name) }}</span><h3>{{ $content::text($place->name) }}</h3><p>{{ $content::text($place->description) }}</p><a href="{{ route('public.catalog-detail',['kind'=>'place','id'=>$place->id]) }}" style="color:inherit;text-decoration:underline">Explore place →</a></div></article>
+@include('public.partials.governorate-place-card', ['place' => $place, 'governorate' => $g])
 @endforeach</div></div>
 <div class="cityProvinceGalleryHeading" id="city-gallery-{{ $g->slug }}"><h3>More to explore in {{ $content::text($g->name) }}</h3><span>Hover over a photo to learn more</span></div><div class="cityPlaceGallery cityPlaceGallery--extra">@php
 $localPlaces = $g->places->skip(2);
 @endphp
 @foreach($localPlaces as $place)
-<article class="cityPlaceCard" tabindex="0" aria-label="{{ $content::text($place->name) }}: {{ $content::text($place->description) }}">
-<img class="cityPlaceImage" src="{{ $content::image($place->images) }}" alt="{{ $content::text($place->name) }}" loading="lazy" decoding="async">
-<div class="cityPlaceShade" aria-hidden="true"></div><div class="cityPlaceCaption"><span class="cityPlaceLocation">{{ $content::text($g->name) }}</span><h3>{{ $content::text($place->name) }}</h3><p>{{ $content::text($place->description) }}</p><a href="{{ route('public.catalog-detail',['kind'=>'place','id'=>$place->id]) }}" style="color:inherit;text-decoration:underline">Explore place →</a></div></article>
+@include('public.partials.governorate-place-card', ['place' => $place, 'governorate' => $g])
 @endforeach</div></div>
 @endif
 </section>

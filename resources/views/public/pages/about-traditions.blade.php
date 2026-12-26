@@ -103,7 +103,8 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
                 </div>
             </div>
         </div>
-    @if(count($paragraphs)>4)<div class="cultureContainer">@foreach(array_slice($paragraphs,4) as $paragraph)<p>{{ $paragraph }}</p>@endforeach</div>@endif</section>
+    @include('public.partials.culture-extra-paragraphs', ['paragraphs' => $paragraphs])
+</section>
 @endif
 
     <!-- 03 Weddings -->
@@ -128,7 +129,8 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
                 </div>
             </div>
         </div>
-    @if(count($paragraphs)>4)<div class="cultureContainer">@foreach(array_slice($paragraphs,4) as $paragraph)<p>{{ $paragraph }}</p>@endforeach</div>@endif</section>
+    @include('public.partials.culture-extra-paragraphs', ['paragraphs' => $paragraphs])
+</section>
 @endif
 
     <!-- 04 Clothing -->
@@ -153,7 +155,8 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
                 <div class="cultureClothingDetail"><span class="cultureDetailIcon">✦</span><div><h3>The Bisht & Traditional Robes</h3><p>{{ $paragraphs[3] ?? '' }}</p></div></div>
             </div>
         </div>
-    @if(count($paragraphs)>4)<div class="cultureContainer">@foreach(array_slice($paragraphs,4) as $paragraph)<p>{{ $paragraph }}</p>@endforeach</div>@endif</section>
+    @include('public.partials.culture-extra-paragraphs', ['paragraphs' => $paragraphs])
+</section>
 @endif
 
     <!-- 05 Music -->
@@ -174,7 +177,8 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
                 <div class="cultureMusicTypes"><div><span>01</span><h3>Dabke</h3><p>{{ $paragraphs[1] ?? '' }}</p></div><div><span>02</span><h3>Al-Samer</h3><p>{{ $paragraphs[2] ?? '' }}</p></div><div><span>03</span><h3>Rababa & Desert Songs</h3><p>{{ $paragraphs[3] ?? '' }}</p></div></div>
             </div>
         </div>
-    @if(count($paragraphs)>4)<div class="cultureContainer">@foreach(array_slice($paragraphs,4) as $paragraph)<p>{{ $paragraph }}</p>@endforeach</div>@endif</section>
+    @include('public.partials.culture-extra-paragraphs', ['paragraphs' => $paragraphs])
+</section>
 @endif
 
     <!-- 06 Crafts -->
@@ -195,7 +199,8 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
                 <article class="cultureCraftItem"><img class="culturePhotoFill" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/cultureImage/heroFsefsa.png') }}" alt="An intricate historical mosaic design from Jordan" loading="lazy" decoding="async"><div><span>COLOURS OF THE PAST</span><h3>Stories in Stone</h3><p>{{ $paragraphs[3] ?? '' }}</p></div></article>
             </div>
         </div>
-    @if(count($paragraphs)>4)<div class="cultureContainer">@foreach(array_slice($paragraphs,4) as $paragraph)<p>{{ $paragraph }}</p>@endforeach</div>@endif</section>
+    @include('public.partials.culture-extra-paragraphs', ['paragraphs' => $paragraphs])
+</section>
 @endif
 
     <!-- 07 National celebrations -->
@@ -238,7 +243,8 @@ $paragraphs=preg_split('/\r?\n\s*\r?\n/', $content::text($tradition->description
             </div>
             <div class="cultureDiningPhoto"><img class="culturePhotoFill" src="{{ $content::image($tradition->images) }}" alt="Traditional Jordanian mansaf shared as a family meal" loading="lazy" decoding="async"><div class="cultureDiningPhotoLabel">THE TABLE IS ALWAYS BIG ENOUGH FOR ONE MORE</div></div>
         </div>
-    @if(count($paragraphs)>4)<div class="cultureContainer">@foreach(array_slice($paragraphs,4) as $paragraph)<p>{{ $paragraph }}</p>@endforeach</div>@endif</section>
+    @include('public.partials.culture-extra-paragraphs', ['paragraphs' => $paragraphs])
+</section>
 @endif
 
     <!-- Visitor etiquette -->
