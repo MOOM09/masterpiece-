@@ -26,3 +26,7 @@ require __DIR__.'/web/bookings.php';
 Route::get('/ai-chat', [TouristChatController::class, 'index'])->name('ai.chat');
 Route::post('/ai-chat', [TouristChatController::class, 'send'])->middleware('throttle:5,1')->block(120, 5)->name('ai.chat.send');
 Route::delete('/ai-chat', [TouristChatController::class, 'clear'])->middleware('throttle:10,1')->block(120, 5)->name('ai.chat.clear');
+
+require __DIR__.'/web/owner-site-studio.php';
+
+require __DIR__.'/web/owner-site-admin.php';
