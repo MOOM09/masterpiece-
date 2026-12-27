@@ -109,6 +109,12 @@ class FlightCheckoutController extends Controller
     public function webhook(Request $request, StripeTestCheckout $stripe)
     {
         abort_unless($stripe->validWebhook($request->getContent(), (string) $request->header('Stripe-Signature')), 400);
+
+        return $this->handleVerifiedWebhook($request, $stripe);
+    }
+
+    public function handleVerifiedWebhook(Request $request, StripeTestCheckout $stripe)
+    {
         $event = $request->json()->all();
         if (($event['livemode'] ?? null) === false && ($event['type'] ?? '') === 'checkout.session.completed'
             && data_get($event, 'data.object.metadata.visit_jordan_test') === '1') {

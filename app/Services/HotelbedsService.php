@@ -72,9 +72,21 @@ class HotelbedsService
         if (! $facilities) {
             return [];
         }
-        $labels = collect($facilities)->map(fn ($f) => data_get($f, 'description.content') ?? (is_string($f['description'] ?? null) ? $f['description'] : null))->filter()->values()->all();
-        if (count($labels) > 0) {
-            return array_slice(array_values(array_unique($labels)), 0, 30);
+        $labels = [];
+        $unresolved = [];
+        foreach ($facilities as $facility) {
+            if (($facility['indYesOrNo'] ?? null) === false) {
+                continue;
+            }
+            $label = data_get($facility, 'description.content') ?? ($facility['description'] ?? null);
+            if (is_string($label) && trim($label) !== '') {
+                $labels[] = trim($label);
+            } else {
+                $unresolved[] = $facility;
+            }
+        }
+        if (! $unresolved) {
+            return array_slice(array_values(array_unique($labels)), 0, 60);
         }
         try {
             $dictionary = Cache::remember('hb-test-facility-dictionary', now()->addDay(), function () {
@@ -91,10 +103,7 @@ class HotelbedsService
 
                 return $map;
             });
-            foreach ($facilities as $f) {
-                if (array_key_exists('indYesOrNo', $f) && $f['indYesOrNo'] === false) {
-                    continue;
-                }
+            foreach ($unresolved as $f) {
                 $label = $dictionary[($f['facilityGroupCode'] ?? '').':'.($f['facilityCode'] ?? '')] ?? null;
                 if ($label) {
                     $labels[] = $label;
@@ -104,7 +113,7 @@ class HotelbedsService
             // Facility descriptions are optional; availability and reservations still work.
         }
 
-        return array_slice(array_values(array_unique($labels)), 0, 30);
+        return array_slice(array_values(array_unique($labels)), 0, 60);
     }
 
     public function images(array $content): array

@@ -16,5 +16,5 @@
     </form>
 </section>
 @endforeach
-{{ $images->links() }}
+@include('public.partials.pagination',['paginator'=>$images])
 @endsection

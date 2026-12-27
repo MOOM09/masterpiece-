@@ -17,7 +17,7 @@ class PartnerNotifications
         if (! $u || ! $u->is_active || str_ends_with($u->email, '@example.invalid')) {
             return;
         }
-        $channel = $u->booking_notification_channel;
+        $channel = $u->isOwner() ? 'sms' : $u->booking_notification_channel;
         if (! in_array($channel, ['email', 'sms'], true)) {
             $channel = 'none';
         }
@@ -72,7 +72,7 @@ class PartnerNotifications
             $status = 'failed';
             try {
                 $u = User::find($n->user_id);
-                if (! $u || ! $u->is_active || ! $u->isFullyVerified() || $u->booking_notification_channel !== $n->channel || str_ends_with($u->email, '@example.invalid')) {
+                if (! $u || ! $u->is_active || ! $u->isFullyVerified() || ($u->isOwner() ? 'sms' : $u->booking_notification_channel) !== $n->channel || str_ends_with($u->email, '@example.invalid')) {
                     $status = 'skipped';
                 } elseif ($n->channel === 'email') {
                     if (! in_array(config('mail.default'), ['log', 'array'], true)) {

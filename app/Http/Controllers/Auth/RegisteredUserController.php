@@ -3,16 +3,22 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\OwnerEstablishmentController;
+use App\Models\Governorate;
+use App\Models\Owner;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
     public function create(): View
     {
-        return view('auth.register');
+        $partner = request()->routeIs('owner.register');
+
+        return view('auth.register', ['partner' => $partner, 'applicationGovernorates' => $partner ? Governorate::where('is_active', true)->orderBy('slug')->get() : collect()]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -28,7 +34,22 @@ class RegisteredUserController extends Controller
             'preferred_language' => 'sometimes|in:en,ar,fr',
         ]);
         $data['preferred_language'] ??= app()->getLocale();
-        $user = User::create($data);
+        $partner = $request->routeIs('owner.register.store');
+        $business = $partner ? $request->validate(OwnerEstablishmentController::rules()) : [];
+        if ($partner) {
+            OwnerEstablishmentController::validateDestination($business);
+        }
+        $user = DB::transaction(function () use ($data, $business, $partner) {
+            $user = User::create($data);
+            if ($partner) {
+                $user->forceFill(['role' => 'owner'])->save();
+                $owner = new Owner(['user_id' => $user->id, 'business_name' => $business['name']]);
+                $owner->forceFill(['approval_status' => 'pending'])->save();
+                $owner->establishmentApplications()->create($business + ['locale' => app()->getLocale(), 'initial' => true]);
+            }
+
+            return $user;
+        });
         $request->session()->regenerate();
         $request->session()->put('pending_verification', $user->id);
 

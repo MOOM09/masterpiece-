@@ -31,7 +31,7 @@ class TourGuideWorkflowTest extends TestCase
         $g = new TourGuide;
         $g->forceFill(['owner_id' => $o->id, 'first_name' => 'Guide', 'last_name' => 'Example', 'languages' => ['English'],
             'specialties' => ['History'], 'governorate_ids' => [$gov->id], 'hourly_price' => 20, 'daily_price' => 100,
-            'price' => 100, 'price_unit' => 'day', 'max_guests' => 6, 'is_active' => true, 'license_path' => 'guide-licenses/test.pdf',
+            'images' => ['images/petra.webp'], 'price' => 100, 'price_unit' => 'day', 'max_guests' => 6, 'is_active' => true, 'license_path' => 'guide-licenses/test.pdf',
             'license_reviewed_at' => $approved ? now() : null, 'approval_status' => $approved ? 'approved' : 'pending'])->save();
 
         return $g;
@@ -39,7 +39,7 @@ class TourGuideWorkflowTest extends TestCase
 
     private function input(TourGuide $g): array
     {
-        return ['starts_at' => now('Asia/Amman')->addDays(7)->format('Y-m-d\TH:i'), 'unit' => 'hour', 'hours' => 2,
+        return ['starts_at' => now('Asia/Amman')->addDays(7)->format('Y-m-d\TH:i'), 'unit' => 'day',
             'party_size' => 3, 'governorate_id' => $g->governorate_ids[0], 'language' => 'English', 'checkout_key' => (string) Str::uuid(), 'accept' => '1'];
     }
 
@@ -54,6 +54,15 @@ class TourGuideWorkflowTest extends TestCase
         $this->get('/plan/tour-guides/details?id='.$g->id)->assertOk()->assertSee('Guide Example');
     }
 
+    public function test_approved_guide_without_photo_is_hidden_and_cannot_receive_requests(): void
+    {
+        $g = $this->guide();
+        $g->forceFill(['images' => []])->save();
+        $this->get('/plan/tour-guides/details?id='.$g->id)->assertNotFound();
+        $this->actingAs(User::factory()->create())->post('/guides/'.$g->id.'/request', $this->input($g))->assertNotFound();
+        $this->assertDatabaseMissing('bookings', ['tour_guide_id' => $g->id]);
+    }
+
     public function test_approval_precedes_payment_and_overlapping_approval_is_rejected(): void
     {
         config(['services.stripe.secret' => 'sk_test_example']);
@@ -65,7 +74,7 @@ class TourGuideWorkflowTest extends TestCase
         $this->actingAs($a)->post('/guides/'.$g->id.'/request', $input)->assertRedirect();
         $first = Booking::where('user_id', $a->id)->firstOrFail();
         $this->assertSame('requested', $first->guide_request_status);
-        $this->assertSame('40.000', $first->total_amount);
+        $this->assertSame('100.000', $first->total_amount);
         $this->post('/my/guides/'.$first->id.'/pay')->assertStatus(409);
         $this->actingAs($b)->post('/guides/'.$g->id.'/request', array_replace($input, ['checkout_key' => (string) Str::uuid()]))->assertRedirect();
         $second = Booking::where('user_id', $b->id)->firstOrFail();
@@ -87,11 +96,11 @@ class TourGuideWorkflowTest extends TestCase
         Http::preventStrayRequests();
         Http::fake([
             'https://api.stripe.com/v1/checkout/sessions' => Http::response(['id' => 'cs_test_guide', 'livemode' => false, 'status' => 'open', 'url' => 'https://checkout.stripe.com/c/pay/cs_test_guide']),
-            'https://api.stripe.com/v1/refunds' => Http::response(['object' => 'refund', 'id' => 're_demo', 'status' => 'succeeded', 'amount' => 40000, 'currency' => 'jod', 'payment_intent' => 'pi_demo']),
+            'https://api.stripe.com/v1/refunds' => Http::response(['object' => 'refund', 'id' => 're_demo', 'status' => 'succeeded', 'amount' => 100000, 'currency' => 'jod', 'payment_intent' => 'pi_demo']),
         ]);
         $this->actingAs($u)->post('/my/guides/'.$b->id.'/pay')->assertRedirect('https://checkout.stripe.com/c/pay/cs_test_guide');
         $s = ['id' => 'cs_test_guide', 'livemode' => false, 'mode' => 'payment', 'status' => 'complete', 'payment_status' => 'paid',
-            'client_reference_id' => (string) $b->id, 'amount_total' => 40000, 'currency' => 'jod', 'payment_intent' => 'pi_demo', 'metadata' => ['visit_jordan_guide_test' => '1']];
+            'client_reference_id' => (string) $b->id, 'amount_total' => 100000, 'currency' => 'jod', 'payment_intent' => 'pi_demo', 'metadata' => ['visit_jordan_guide_test' => '1']];
         app(GuideBookingController::class)->reconcile($b->id, $s, app(StripeTestCheckout::class));
         $this->assertSame('confirmed', $b->fresh()->status);
         $this->post('/my/guides/'.$b->id.'/cancel', ['accept' => '1'])->assertRedirect();

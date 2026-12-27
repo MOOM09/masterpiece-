@@ -1,4 +1,5 @@
 "use strict";
+const gaT = (key,params={}) => Object.entries(params).reduce((text,[name,value])=>text.replace(':'+name,String(value)),window.vjRentalTranslations?.[key] || key);
 // Visit Jordan — Getting Around. Image assets already exist in planImage/gettingAround/.
 const tabs = [...document.querySelectorAll('[data-ga-tab]')];
 const panels = [...document.querySelectorAll('[data-ga-panel]')];
@@ -24,8 +25,9 @@ tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => activateTab(tab.dataset.gaTab));
     tab.addEventListener('keydown', event => {
         let nextIndex;
-        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        const direction = getComputedStyle(tab).direction === 'rtl' ? -1 : 1;
+        if (event.key === 'ArrowRight') nextIndex = (index + direction + tabs.length) % tabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - direction + tabs.length) % tabs.length;
         else if (event.key === 'Home') nextIndex = 0;
         else if (event.key === 'End') nextIndex = tabs.length - 1;
         else return;
@@ -58,7 +60,7 @@ function gaMakeRentalCard(provider) {
     logoBox.className = 'gaRentalLogo';
     const img = document.createElement('img');
     img.src = provider.image;
-    img.alt = provider.name + ' logo';
+    img.alt = gaT(':company logo',{company:provider.name});
     img.loading = 'lazy';
     logoBox.append(img);
     const title = document.createElement('h5');
@@ -68,12 +70,12 @@ function gaMakeRentalCard(provider) {
     provider.cities.forEach(city => {
         const tag = document.createElement('span');
         tag.className = 'gaRentalCityTag';
-        tag.textContent = gaRentalCityLabels[city];
+        tag.textContent = gaT(gaRentalCityLabels[city]);
         locations.append(tag);
     });
     const kind = document.createElement('p');
     kind.className = 'gaRentalKind';
-    kind.textContent = provider.kind || 'Car rental company';
+    kind.textContent = provider.kind || gaT('Car rental company');
     const footer = document.createElement('div');
     footer.className = 'gaRentalCardFooter';
     const link = document.createElement('a');
@@ -81,11 +83,11 @@ function gaMakeRentalCard(provider) {
         link.href = provider.url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.textContent = provider.directoryOnly ? 'Business listing ↗' : 'Official website ↗';
+        link.textContent = gaT(provider.directoryOnly ? 'Business listing ↗' : 'Official website ↗');
         footer.append(link);
     } else {
         const text = document.createElement('span');
-        text.textContent = 'Official site not verified';
+        text.textContent = gaT('Official site not verified');
         footer.append(text);
     }
     card.append(logoBox,title,locations,kind,footer);

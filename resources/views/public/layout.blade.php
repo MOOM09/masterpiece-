@@ -5,21 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="theme-color" content="#171717">
-<title>@yield('title', 'Visit Jordan')</title>
+<title>@yield('title', __('Visit Jordan'))</title>
 <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
 <link rel="stylesheet" href="{{ asset('css/landing-patch.css') }}">
 @yield('page_head')
 <link rel="stylesheet" href="{{ asset('css/public-site.css') }}">
-<script defer src="{{ asset('js/public-site.js') }}"></script>
+<script defer src="{{ asset('js/public-site.js') }}?v=19n3"></script>
 <link rel="stylesheet" href="{{ asset('css/localization.css') }}">
 @include('public.partials.site-image-assets')
+<link rel="stylesheet" href="{{ asset('css/visit-identity.css') }}">
+<link rel="stylesheet" href="{{ asset('css/visit-design.css') }}?v=19n15">
+<script defer src="{{ asset('js/visit-design.js') }}"></script>
 </head>
-<body>
+<body class="vj-public">
 @include('public.partials.header')
 @yield('content')
 @include('public.partials.travel-info')
 @include('public.partials.footer')
-<a href="{{ route('ai.chat') }}" style="position:fixed;bottom:24px;inset-inline-end:24px;z-index:1000;background:#176b52;color:white;padding:12px 18px;border-radius:24px;text-decoration:none">Visit Jordan AI</a>
+@unless(request()->routeIs('ai.chat', 'owner.*', 'admin.*'))
+@include('public.partials.petra-assistant')
+@endunless
 @stack('scripts')
 </body>
 </html>

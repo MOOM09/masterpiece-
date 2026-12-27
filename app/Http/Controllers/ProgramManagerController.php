@@ -38,9 +38,13 @@ class ProgramManagerController extends Controller
 
     public function index(Request $r)
     {
+        $this->authorizeManager($r);
+        if (! $r->user()->isAdmin()) {
+            abort_unless($r->user()->owner->portalCapabilities()['programs'], 403);
+        }
         $companies = $this->companies($r)->get();
-        $programs = TourismProgram::whereIn('company_id', $companies->pluck('id'))->with(['company', 'activities', 'departures'])->latest()->paginate(10);
-        $bookings = Booking::where('booking_type', 'tourism_program')->whereHas('tourismProgram', fn ($q) => $q->whereIn('company_id', $companies->pluck('id')))->with('tourismProgram')->latest()->limit(50)->get();
+        $programs = TourismProgram::whereIn('company_id', $companies->pluck('id'))->with(['company', 'activities', 'departures'])->latest()->paginate(10)->withQueryString();
+        $bookings = Booking::where('booking_type', 'tourism_program')->whereHas('tourismProgram', fn ($q) => $q->whereIn('company_id', $companies->pluck('id')))->with('tourismProgram')->latest()->paginate(15, ['*'], 'booking_page')->withQueryString();
 
         return view('public.pages.program-manager', compact('companies', 'programs', 'bookings'));
     }
@@ -48,6 +52,7 @@ class ProgramManagerController extends Controller
     public function company(Request $r)
     {
         $this->authorizeManager($r);
+        abort_unless($r->user()->isAdmin(), 403);
         $d = $r->validate(['name' => 'required|string|max:255', 'email' => 'nullable|email|max:255', 'website' => 'nullable|url:http,https|max:500']);
         $c = new Company(['name' => ['en' => $d['name']], 'type' => 'tourism', 'email' => $d['email'] ?? null, 'website_url' => $d['website'] ?? null, 'is_active' => true]);
         $c->forceFill(['owner_id' => $r->user()->isAdmin() ? null : $r->user()->owner->id, 'approval_status' => 'approved'])->save();
@@ -62,7 +67,7 @@ class ProgramManagerController extends Controller
             'duration_days' => 'required|integer|min:1|max:14', 'price_per_person' => 'required|numeric|min:1|max:10000|decimal:0,2',
             'capacity' => 'required|integer|min:1|max:100', 'destinations' => 'required|array|min:1|max:3',
             'destinations.*' => 'distinct|in:amman,maan,aqaba', 'inclusions' => 'nullable|array|max:5',
-            'inclusions.*' => 'distinct|in:transport,hotel,meals,guide,activities', 'image' => 'nullable|url:http,https|max:2048',
+            'inclusions.*' => 'distinct|in:transport,hotel,meals,guide,activities', 'image' => 'nullable|url:http,https|max:2048', 'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'itinerary' => 'required|string|max:20000', 'is_active' => 'required|boolean',
         ]);
         abort_unless($this->companies($r)->whereKey($d['company_id'])->exists(), 403);
@@ -102,6 +107,9 @@ class ProgramManagerController extends Controller
                 abort_if(! $r->user()->isAdmin() && $p->approval_status === 'rejected', 409, 'Contact admin before republishing a rejected program.');
                 abort_if($p->departures()->exists() && ((int) $p->company_id !== (int) $d['company_id'] || (int) $p->duration_days !== (int) $d['duration_days']), 409, 'Company and duration cannot change once departures exist.');
                 abort_if($p->bookings()->whereIn('status', ['pending', 'confirmed'])->where('ends_at', '>', now())->exists(), 409, 'Active reservations exist. Keep the promised itinerary and inclusions unchanged.');
+            }
+            if ($r->hasFile('photo')) {
+                $d['image'] = 'storage/'.$r->file('photo')->store('facility-photos', 'public');
             }
             $p->forceFill(['company_id' => $d['company_id'], 'name' => array_replace($p->name ?? [], ['en' => $d['name']]),
                 'description' => array_replace($p->description ?? [], ['en' => $d['description']]),

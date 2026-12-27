@@ -17,13 +17,13 @@ class GuideBookingController extends Controller
 {
     public function requestBooking(Request $r, TourGuide $guide, StripeTestCheckout $stripe)
     {
-        $d = $r->validate(['starts_at' => 'required|date_format:Y-m-d\TH:i', 'unit' => 'required|in:hour,day',
+        $d = $r->validate(['starts_at' => 'required|date_format:Y-m-d\TH:i', 'unit' => 'required|in:day',
             'hours' => 'nullable|required_if:unit,hour|integer|min:1|max:8', 'party_size' => 'required|integer|min:1|max:30',
             'governorate_id' => 'required|integer|exists:governorates,id', 'language' => 'required|string|max:30',
             'notes' => 'nullable|string|max:1000', 'checkout_key' => 'required|uuid', 'accept' => 'accepted']);
         $start = Carbon::createFromFormat('Y-m-d\TH:i', $d['starts_at'], 'Asia/Amman')->setSecond(0)->setTimezone(config('app.timezone'));
         abort_unless($start->gt(now()->addHours(2)) && $start->lt(now()->addYear()), 422, 'Choose a date at least two hours in the future and within one year.');
-        $hours = $d['unit'] === 'day' ? 8 : (int) $d['hours'];
+        $hours = 8;
         $end = $start->copy()->addHours($hours);
         $b = DB::transaction(function () use ($r, $guide, $d, $start, $end, $hours, $stripe) {
             User::lockForUpdate()->findOrFail($r->user()->id);
@@ -38,8 +38,8 @@ class GuideBookingController extends Controller
             abort_unless(in_array((int) $d['governorate_id'], $g->governorate_ids ?? [], true) && Governorate::whereKey($d['governorate_id'])->where('is_active', true)->exists()
                 && in_array($d['language'], $g->languages ?? [], true) && $d['party_size'] <= $g->max_guests, 422, 'Choose a supported location, language and group size.');
             abort_if(Catalog::overlaps($g->id, $start, $end, null, true), 409, 'The guide already has an overlapping booking.');
-            $price = $d['unit'] === 'day' ? $g->daily_price : $g->hourly_price;
-            $total = number_format((float) $price * ($d['unit'] === 'day' ? 1 : $hours), 3, '.', '');
+            $price = $g->daily_price;
+            $total = number_format((float) $price, 3, '.', '');
             $stripe->minorUnits($total, 'JOD');
             $b = new Booking;
             $b->forceFill(['user_id' => $r->user()->id, 'booking_type' => 'tour_guide', 'booking_source' => 'local', 'tour_guide_id' => $g->id,
@@ -227,6 +227,12 @@ class GuideBookingController extends Controller
     public function webhook(Request $r, StripeTestCheckout $stripe)
     {
         abort_unless($stripe->validWebhook($r->getContent(), (string) $r->header('Stripe-Signature'), false, false, true), 400);
+
+        return $this->handleVerifiedWebhook($r, $stripe);
+    }
+
+    public function handleVerifiedWebhook(Request $r, StripeTestCheckout $stripe)
+    {
         $e = $r->json()->all();
         if (($e['livemode'] ?? null) === false && in_array($e['type'] ?? '', ['checkout.session.completed', 'checkout.session.expired'], true)
             && data_get($e, 'data.object.metadata.visit_jordan_guide_test') === '1') {

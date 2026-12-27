@@ -11,16 +11,16 @@ Route::middleware(['auth', 'traveler.verified'])
         Route::get('/', 'index')->name('index');
 
         Route::get('/statistics', 'statistics')
-            ->middleware('throttle:15,1')
+            ->middleware('throttle:ai-statistics')
             ->name('statistics');
 
         Route::post('/', 'send')
-            ->middleware('throttle:5,1')
+            ->middleware('throttle:ai-send')
             ->block(120, 5)
             ->name('send');
 
         Route::delete('/', 'clear')
-            ->middleware('throttle:10,1')
+            ->middleware('throttle:ai-clear')
             ->block(120, 5)
             ->name('clear');
     });

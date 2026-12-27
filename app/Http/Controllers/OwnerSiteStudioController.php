@@ -24,7 +24,7 @@ class OwnerSiteStudioController extends Controller
             ->where('user_id', $request->user()->id)
             ->firstOrFail();
 
-        abort_unless($this->catalog->eligible($owner), 403);
+        abort_unless($this->catalog->eligible($owner) && $owner->portalCapabilities()['studio'], 403);
 
         return $owner;
     }
@@ -59,6 +59,7 @@ class OwnerSiteStudioController extends Controller
             'name' => 'required|string|max:120',
             'tagline' => 'nullable|string|max:180',
             'intro' => 'nullable|string|max:1600',
+            'template' => ['sometimes', 'required', Rule::in(array_keys(config('site_studio.templates')))],
             'theme' => [
                 'required',
                 Rule::in(config('site_studio.themes')),

@@ -46,8 +46,10 @@ class PublicWebsiteTest extends TestCase
                 'is_active' => $active,
             ]);
             $hotel->forceFill(['approval_status' => $status])->save();
+            $hotel->rooms()->create(['name'=>'Double','max_adults'=>2,'stock'=>2,'nightly_price'=>55,'currency'=>'JOD','board'=>'ROOM ONLY','is_active'=>true]);
         }
-        $this->get('/plan/hotels')->assertOk()
+        $this->get('/plan/hotels')->assertOk()->assertDontSee('Visible Hotel');
+        $this->get('/plan/hotels?'.http_build_query(['city'=>'amman','source'=>'local','check_in'=>today()->addDay()->toDateString(),'check_out'=>today()->addDays(3)->toDateString(),'adults'=>2]))->assertOk()
             ->assertSee('Visible Hotel')
             ->assertDontSee('Hidden Hotel Pending')
             ->assertDontSee('Hidden Hotel Inactive');
@@ -118,7 +120,7 @@ class PublicWebsiteTest extends TestCase
         $this->get('/events/details?id='.$event->id)->assertNotFound();
     }
 
-    public function test_home_coverflow_prioritizes_featured_events_and_fills_seven_slots(): void
+    public function test_home_coverflow_prioritizes_featured_events_and_fills_five_slots(): void
     {
         $gov = Governorate::create(['name' => ['en' => 'Amman'], 'slug' => 'amman', 'is_active' => true]);
         $ids = [];
@@ -140,8 +142,8 @@ class PublicWebsiteTest extends TestCase
             'end_date' => today()->subDay(), 'is_active' => true, 'is_trending' => true,
         ]);
 
-        $this->get('/')->assertOk()->assertViewHas('trending', fn ($events) => $events->pluck('id')->all() === [$ids[6], $ids[7], $ids[8], $ids[9], $ids[1], $ids[2], $ids[3]]
-        );
+        $this->get('/')->assertOk()->assertViewHas('trending', fn ($events) => $events->pluck('id')->all() === [$ids[6], $ids[7], $ids[8], $ids[9], $ids[1]]
+        )->assertViewHas('events', fn ($events) => $events->pluck('id')->all() === [$ids[2], $ids[3], $ids[4], $ids[5]]);
     }
 
     public function test_governorate_carousel_uses_original_content_without_overwriting_edits(): void

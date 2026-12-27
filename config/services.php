@@ -26,6 +26,7 @@ return [
         'local_flight_webhook_secret' => env('STRIPE_LOCAL_FLIGHT_WEBHOOK_SECRET', env('STRIPE_WEBHOOK_SECRET')),
         'guide_webhook_secret' => env('STRIPE_GUIDE_WEBHOOK_SECRET', env('STRIPE_WEBHOOK_SECRET')),
         'program_webhook_secret' => env('STRIPE_PROGRAM_WEBHOOK_SECRET', env('STRIPE_WEBHOOK_SECRET')),
+        'restaurant_webhook_secret' => env('STRIPE_RESTAURANT_WEBHOOK_SECRET', env('STRIPE_WEBHOOK_SECRET')),
         'hotel_webhook_secret' => env('STRIPE_HOTEL_WEBHOOK_SECRET', env('STRIPE_WEBHOOK_SECRET')),
     ],
 

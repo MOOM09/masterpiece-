@@ -6,6 +6,9 @@ use App\Models\Company;
 use App\Models\EventCategory;
 use App\Models\Food;
 use App\Models\Governorate;
+use App\Models\Hotel;
+use App\Models\Restaurant;
+use App\Support\GuideCatalog;
 use App\Models\Tradition;
 use App\Support\PublicContent as Content;
 use Illuminate\Database\Eloquent\Builder;
@@ -22,15 +25,39 @@ class PublicContentController extends Controller
         $relations = $upcoming->getEagerLoads();
         $upcoming->withoutEagerLoads();
 
-        $events = (clone $upcoming)->limit(8)->get();
-        // Prioritize admin-selected events in the original seven-card coverflow.
+        // Prioritize admin-selected events in the five-card coverflow.
         $trending = (clone $upcoming)->reorder('is_trending', 'desc')
-            ->orderBy('start_date')->orderBy('id')->limit(7)->get();
+            ->orderBy('start_date')->orderBy('id')->limit(5)->get();
+
+        // Do not duplicate any of the five coverflow events.
+        $events = (clone $upcoming)->whereNotIn('id', $trending->modelKeys())->orderBy('id')->limit(4)->get();
+        if ($events->count() < 4) {
+            $archive = Content::events()->withoutEagerLoads()
+                ->whereNotIn('id', $trending->modelKeys())->whereNotIn('id', $events->modelKeys())
+                ->whereDate('start_date', '<', today())
+                ->where(fn (Builder $q) => $q->whereNull('end_date')->orWhereDate('end_date', '<', today()))
+                ->orderByDesc('start_date')->orderBy('id')->limit(4 - $events->count())->get();
+            $events = $events->concat($archive);
+        }
 
         // Load shared relations once for both homepage sections.
         $events->concat($trending)->load($relations);
 
-        return view('home', compact('events', 'trending'));
+        $airlines = Content::approved(Company::query())->where('type', 'airline')->orderBy('id')->limit(4)->get();
+        $bookableHotels = Content::approved(Hotel::query())
+            ->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true)->whereIn('slug', ['amman', 'aqaba', 'maan']))
+            ->whereHas('rooms', fn (Builder $q) => $q->where('is_active', true)->where('stock', '>', 0))
+            ->with('governorate')->orderBy('id')->limit(3)->get();
+
+        $bookableRestaurants = Content::approved(Restaurant::query())
+            ->whereNotNull('owner_id')->whereNull('external_provider')->whereNull('external_id')
+            ->where('reservation_price', '>', 0)->where('reservation_capacity', '>', 0)
+            ->whereJsonLength('reservation_slots', '>', 0)
+            ->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true))
+            ->orderBy('id')->limit(3)->get();
+        $bookableGuides = GuideCatalog::published()->withoutEagerLoads()->orderBy('id')->limit(3)->get();
+
+        return view('home', compact('events', 'trending', 'airlines', 'bookableHotels', 'bookableRestaurants', 'bookableGuides'));
     }
 
     public function events(Request $request)

@@ -190,6 +190,12 @@ class HotelBookingController extends Controller
     public function webhook(Request $request, StripeTestCheckout $stripe, HotelbedsService $hotelbeds)
     {
         abort_unless($stripe->validWebhook($request->getContent(), (string) $request->header('Stripe-Signature'), true), 400);
+
+        return $this->handleVerifiedWebhook($request, $stripe, $hotelbeds);
+    }
+
+    public function handleVerifiedWebhook(Request $request, StripeTestCheckout $stripe, HotelbedsService $hotelbeds)
+    {
         $event = $request->json()->all();
         if (($event['livemode'] ?? null) === false && in_array($event['type'] ?? '', ['checkout.session.completed', 'checkout.session.expired'], true)
             && data_get($event, 'data.object.metadata.visit_jordan_hotel_test') === '1') {

@@ -7,6 +7,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/plan/local-flights', [LocalFlightController::class, 'index'])->name('local-flights.index');
 Route::middleware(['auth', 'traveler.verified'])->group(function () {
+    Route::post('/owner/establishments', [\App\Http\Controllers\OwnerEstablishmentController::class, 'store'])->middleware('throttle:10,1')->name('owner.establishments.store');
+    Route::post('/owner/workspace', [OwnerDashboardController::class, 'workspace'])->name('owner.workspace');
+    Route::post('/owner/account', [\App\Http\Controllers\OwnerAccountController::class, 'update'])->middleware('throttle:10,1')->name('owner.account.update');
+    Route::post('/owner/account/password', [\App\Http\Controllers\OwnerAccountController::class, 'password'])->middleware('throttle:5,1')->name('owner.account.password');
     Route::get('/owner/dashboard', [OwnerDashboardController::class, 'index'])->name('owner.dashboard');
     Route::get('/owner/report', [OwnerDashboardController::class, 'report'])->name('owner.report');
     Route::post('/owner/bookings/{booking}/complete', [OwnerDashboardController::class, 'complete'])->name('owner.booking.complete');

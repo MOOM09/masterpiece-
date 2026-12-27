@@ -1,33 +1,22 @@
-<footer class="siteFooter">
+<footer class="siteFooter" id="site-footer">
 <div class="footerContainer">
 <div class="footerTop">
 <div class="footerBrand">
-<a aria-label="Visit Jordan Home" class="footerLogo" href="{{ url('/') }}">
+<a aria-label="{{ __('Visit Jordan Home') }}" class="footerLogo" href="{{ url('/') }}">
 <span>
-        visit
+        {{ __('visit') }}
        </span>
 <strong>
-        JORDAN
+        {{ __('JORDAN') }}
        </strong>
 </a>
 <p class="footerDescription">
        {{ __('Discover the beauty, history and culture of Jordan.') }}
       </p>
 </div>
-<div aria-label="Social media" class="footerSocial">
-<!-- Replace these platform links with Visit Jordan's official profiles when available. -->
-<a aria-label="Instagram" href="https://www.instagram.com/" rel="noopener noreferrer" target="_blank">
-       Instagram
-      </a>
-<a aria-label="Facebook" href="https://www.facebook.com/" rel="noopener noreferrer" target="_blank">
-       Facebook
-      </a>
-<a aria-label="YouTube" href="https://www.youtube.com/" rel="noopener noreferrer" target="_blank">
-       YouTube
-      </a>
+<div class="footerSocial"><a href="{{ route('ai.chat') }}">{{ __('Plan with Visit Jordan AI') }} ↗</a></div>
 </div>
-</div>
-<nav aria-label="Footer navigation" class="footerNavigation">
+<nav aria-label="{{ __('Footer navigation') }}" class="footerNavigation">
 <div class="footerColumn">
 <h3>
        {{ __('Explore') }}
@@ -63,17 +52,13 @@
 <a href="/about">
        {{ __('About Jordan') }}
       </a>
-<span class="footerPending">
-       {{ __('Contact Us') }}
-      </span>
-<span class="footerPending">
-       {{ __('Privacy Policy') }}
-      </span>
+<a href="{{ route('public.plan-getting-here') }}">{{ __('Getting Here') }}</a><a href="{{ route('public.currency-converter') }}">{{ __('Currency Converter') }}</a>
 </div>
+<div class="footerColumn"><h3>{{ __("Business owners") }}</h3><a href="{{ auth()->user()?->isOwner() ? route('owner.dashboard') : route('owner.login') }}">{{ __("Business owner? Log in or create an account") }}</a></div>
 </nav>
 <div class="footerBottom">
 <p class="footerCopyright">
-      © 2026 Visit Jordan. All Rights Reserved.
+      © {{ date('Y') }} {{ __('Visit Jordan') }}. {{ __('All Rights Reserved.') }}
      </p>
 </div>
 </div>

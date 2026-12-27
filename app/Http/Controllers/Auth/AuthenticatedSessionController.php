@@ -16,7 +16,29 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        return view('auth.login');
+        return view('auth.login', ['partner' => false]);
+    }
+
+    public function ownerLogin(Request $request)
+    {
+        if ($request->user()?->isOwner()) {
+            return redirect()->route('owner.dashboard');
+        }
+        if ($request->user()) {
+            return view('auth.owner-switch', ['partner' => true]);
+        }
+
+        return view('auth.login', ['partner' => true]);
+    }
+
+    public function switchToOwner(Request $request): RedirectResponse
+    {
+        abort_if($request->user()?->isAdmin(), 403);
+        Auth::guard('web')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('owner.login');
     }
 
     /**
@@ -35,7 +57,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->forget('url.intended');
 
-        return redirect()->route('home');
+        return redirect()->route($request->user()->isOwner() ? 'owner.dashboard' : 'home');
     }
 
     /**

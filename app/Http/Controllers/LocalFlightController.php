@@ -193,6 +193,12 @@ class LocalFlightController extends Controller
     public function webhook(Request $r, StripeTestCheckout $stripe)
     {
         abort_unless($stripe->validWebhook($r->getContent(), (string) $r->header('Stripe-Signature'), false, false, false, true), 400);
+
+        return $this->handleVerifiedWebhook($r, $stripe);
+    }
+
+    public function handleVerifiedWebhook(Request $r, StripeTestCheckout $stripe)
+    {
         $e = $r->json()->all();
         if (($e['livemode'] ?? null) === false && in_array($e['type'] ?? '', ['checkout.session.completed', 'checkout.session.expired'], true)
             && data_get($e, 'data.object.metadata.visit_jordan_local_flight_test') === '1') {

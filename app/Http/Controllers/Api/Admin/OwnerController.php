@@ -22,22 +22,26 @@ class OwnerController extends ReadOnlyController
             'rejection_reason' => 'nullable|required_if:approval_status,rejected|string|max:2000',
         ]);
 
-        $owner = Owner::findOrFail($id);
+        return \Illuminate\Support\Facades\DB::transaction(function () use ($id, $data, $request) {
+            $owner = Owner::whereKey($id)->lockForUpdate()->firstOrFail();
+            $initial = $owner->establishmentApplications()->where('initial', true);
+            abort_if((clone $initial)->where('status', 'pending')->exists() || ((clone $initial)->exists() && ! (clone $initial)->where('status', 'approved')->exists()), 409, 'Review the establishment application in the admin portal.');
 
-        $owner->approval_status = $data['approval_status'];
-        $owner->reviewed_by = $request->user()->id;
-        $owner->reviewed_at = now();
+            $owner->approval_status = $data['approval_status'];
+            $owner->reviewed_by = $request->user()->id;
+            $owner->reviewed_at = now();
 
-        $owner->rejection_reason =
-            $data['approval_status'] === 'rejected'
-                ? $data['rejection_reason']
-                : null;
+            $owner->rejection_reason =
+                $data['approval_status'] === 'rejected'
+                    ? $data['rejection_reason']
+                    : null;
 
-        $owner->save();
+            $owner->save();
 
-        return response()->json([
-            'message' => 'Owner approval updated.',
-            'data' => $owner->load('user'),
-        ]);
+            return response()->json([
+                'message' => 'Owner approval updated.',
+                'data' => $owner->load('user'),
+            ]);
+        });
     }
 }

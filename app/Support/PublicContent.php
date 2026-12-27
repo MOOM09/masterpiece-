@@ -72,9 +72,9 @@ class PublicContent
 
     public static function dateRange(Event $event): string
     {
-        $date = $event->start_date?->format('j M Y') ?? '';
+        $date = $event->start_date?->copy()->locale(app()->getLocale())->translatedFormat('j M Y') ?? '';
         if ($event->end_date && $event->end_date->ne($event->start_date)) {
-            $date .= ' – '.$event->end_date->format('j M Y');
+            $date .= ' – '.$event->end_date->copy()->locale(app()->getLocale())->translatedFormat('j M Y');
         }
 
         return $date;

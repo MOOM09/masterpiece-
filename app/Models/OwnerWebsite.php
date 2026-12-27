@@ -15,6 +15,7 @@ class OwnerWebsite extends Model
         'tagline',
         'intro',
         'theme',
+        'template',
         'logo_path',
         'hero_image_path',
         'maps_url',

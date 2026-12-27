@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Governorate;
+use App\Services\AI\ConversationHistory;
 use App\Services\AI\TouristChatService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -15,10 +16,11 @@ class TouristChatController extends Controller
         return view('public.pages.ai-chat', ['governorates' => Governorate::where('is_active', true)->orderBy('id')->get(['id', 'name'])]);
     }
 
-    public function send(Request $request, TouristChatService $chat)
+    public function send(Request $request, TouristChatService $chat, ConversationHistory $conversations)
     {
         $data = $request->validate([
             'message' => 'required|string|max:2000',
+            'conversation_id' => 'nullable|uuid',
             'budget' => 'nullable|numeric|min:0|max:1000000',
             'governorate_id' => 'nullable|integer|exists:governorates,id',
             'city' => 'nullable|in:amman,aqaba,maan',
@@ -29,11 +31,19 @@ class TouristChatController extends Controller
         if (! empty($data['check_in']) && Carbon::parse($data['check_in'])->diffInDays(Carbon::parse($data['check_out'])) > 30) {
             return response()->json(['message' => 'Maximum stay is 30 nights.'], 422);
         }
-        $history = $request->session()->get('tourist_ai_history', []);
+        abort_if($request->user() && ! $request->user()->is_active, 403);
+        $id = $data['conversation_id'] ?? null;
+        unset($data['conversation_id']);
+        $history = $id ? $conversations->context($request, 'tourist', $id) : $request->session()->get('tourist_ai_history', []);
         try {
             $result = $chat->reply($data, $history);
         } catch (RuntimeException) {
-            return response()->json(['message' => 'AI temporarily unavailable. Please try again later.'], 503);
+            return response()->json(['message' => __('AI temporarily unavailable. Please try again later.')], 503);
+        }
+        if ($id) {
+            $conversations->append($request, 'tourist', $id, $data['message'], $result);
+
+            return response()->json($result)->header('Cache-Control', 'private, no-store');
         }
         $history[] = ['user' => $data['message'], 'assistant' => mb_substr($result['reply'], 0, 3000)];
         $request->session()->put('tourist_ai_history', array_slice($history, -6));

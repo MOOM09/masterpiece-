@@ -11,6 +11,21 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+    public function avatar(Request $request): RedirectResponse
+    {
+        abort_unless($request->user()->isUser(), 403);
+        $request->validate(['photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120']]);
+        $user = $request->user();
+        $old = $user->avatar;
+        $user->avatar = $request->file('photo')->store('traveler-avatars', 'public');
+        $user->save();
+        if (is_string($old) && str_starts_with($old, 'traveler-avatars/') && ! str_contains($old, '..')) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($old);
+        }
+
+        return Redirect::route('traveler.profile');
+    }
+
     /**
      * Display the user's profile form.
      */

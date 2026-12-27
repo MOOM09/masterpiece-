@@ -18,7 +18,7 @@ class OwnerStatisticsService
         return [
             'timezone' => 'Asia/Amman',
             'generated_at' => $now->toIso8601String(),
-            'business_name' => $owner->business_name,
+            'business_name' => \App\Support\OwnerWorkspace::current($owner)['name'] ?? $owner->business_name,
             'today' => $this->period(
                 $owner,
                 $now->copy()->startOfDay(),

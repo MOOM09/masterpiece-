@@ -38,9 +38,9 @@ class HotelSearchController extends Controller
         $nights = (int) Carbon::parse($input['check_in'])->diffInDays(Carbon::parse($input['check_out']));
         abort_unless($nights >= 1 && $nights <= 30, 422, 'Please choose a stay of 1 to 30 nights.');
         $warning = null;
-        $local = Content::approved(Hotel::query())->with(['governorate', 'rooms'])
+        $local = $searched ? Content::approved(Hotel::query())->with(['governorate', 'rooms'])
             ->whereHas('governorate', fn ($q) => $q->where('is_active', true)->where('slug', $input['city']))
-            ->get()->map(fn (Hotel $h) => $this->localCard($h, $input, $nights, $searched))->all();
+            ->get()->map(fn (Hotel $h) => $this->localCard($h, $input, $nights, $searched))->filter(fn ($h) => count($h['rates']) > 0)->values()->all() : [];
         $external = [];
         if ($searched && $input['source'] !== 'local') {
             try {

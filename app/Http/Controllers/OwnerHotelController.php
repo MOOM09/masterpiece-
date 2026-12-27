@@ -17,13 +17,24 @@ class OwnerHotelController extends Controller
     public function index(Request $request)
     {
         $owner = $request->user()->owner;
+        if ($request->user()->isOwner() && $owner?->approval_status === 'approved') {
+            abort_unless($owner->portalCapabilities()['hotels'], 403);
+        }
         $governorates = Governorate::where('is_active', true)->whereIn('slug', array_keys(HotelbedsService::LOCATIONS))->orderBy('slug')->get();
         $hotels = $owner && $owner->approval_status === 'approved' && $request->user()->isOwner()
             ? Hotel::where('owner_id', $owner->id)->with(['rooms', 'governorate'])->get() : collect();
+        if ($owner && ($workspace = \App\Support\OwnerWorkspace::current($owner))) {
+            abort_unless($workspace['type'] === 'hotel', 403);
+            $hotels = $hotels->where('id', $workspace['id']);
+        }
+        $selectedHotel = $request->filled('hotel') ? $hotels->firstWhere('id', (int) $request->query('hotel')) : $hotels->first();
+        abort_if($request->filled('hotel') && ! $selectedHotel, 404);
         $bookings = Booking::where('booking_type', 'hotel')->where('booking_source', 'local')
-            ->whereIn('hotel_id', $hotels->pluck('id'))->with('hotel')->latest()->paginate(15);
+            ->whereIn('hotel_id', $selectedHotel ? [$selectedHotel->id] : [])->with('hotel')->latest()->paginate(15)->withQueryString();
 
-        return view('public.pages.owner-hotels', compact('owner', 'hotels', 'governorates', 'bookings'));
+        $activityReviews = \App\Models\Review::where('is_active', true)->whereHas('booking', fn ($q) => $q->where('partner_owner_id', $owner?->id ?? 0)->where('booking_source', 'local')->where('booking_type', 'hotel')->where('hotel_id', $selectedHotel?->id ?? 0)->where('status', 'completed'))->latest()->paginate(10, ['*'], 'review_page')->withQueryString();
+
+        return view('public.pages.owner-hotels', compact('owner', 'hotels', 'governorates', 'bookings', 'selectedHotel', 'activityReviews'));
     }
 
     public function apply(Request $request)
@@ -33,6 +44,7 @@ class OwnerHotelController extends Controller
             $user = User::lockForUpdate()->findOrFail($request->user()->id);
             abort_unless(in_array($user->role, ['user', 'owner'], true), 403);
             $owner = Owner::where('user_id', $user->id)->lockForUpdate()->first();
+            abort_if($owner && $owner->establishmentApplications()->exists(), 403);
             if ($owner && $owner->approval_status !== 'rejected') {
                 return;
             }
@@ -56,6 +68,9 @@ class OwnerHotelController extends Controller
     {
         $owner = $this->owner($request);
         abort_unless((int) $hotel->owner_id === (int) $owner->id, 404);
+        if ($workspace = \App\Support\OwnerWorkspace::current($owner)) {
+            abort_unless($workspace['type'] === 'hotel' && (int) $workspace['id'] === (int) $hotel->id, 404);
+        }
 
         return $owner;
     }
@@ -65,11 +80,15 @@ class OwnerHotelController extends Controller
         $d = $request->validate([
             'name' => 'required|string|max:255', 'description' => 'nullable|string|max:10000', 'address' => 'nullable|string|max:500',
             'governorate_id' => 'required|integer|exists:governorates,id', 'stars' => 'nullable|integer|min:1|max:5',
-            'image' => 'nullable|url:http,https|max:2048', 'website_url' => 'nullable|url:http,https|max:500',
+            'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120', 'image' => 'nullable|url:http,https|max:2048', 'website_url' => 'nullable|url:http,https|max:500',
             'is_active' => 'required|boolean',
         ]);
         abort_unless(Governorate::whereKey($d['governorate_id'])->where('is_active', true)
             ->whereIn('slug', array_keys(HotelbedsService::LOCATIONS))->exists(), 422, 'Unsupported destination.');
+
+        if ($request->hasFile('photo')) {
+            $d['image'] = 'storage/'.$request->file('photo')->store('facility-photos', 'public');
+        }
 
         return ['name' => ['en' => $d['name']], 'description' => ['en' => $d['description'] ?? ''], 'address' => ['en' => $d['address'] ?? ''],
             'governorate_id' => $d['governorate_id'], 'stars' => $d['stars'] ?? null, 'images' => empty($d['image']) ? [] : [$d['image']],
@@ -79,6 +98,7 @@ class OwnerHotelController extends Controller
     public function store(Request $request)
     {
         $owner = $this->owner($request);
+        abort_if($owner->establishmentApplications()->exists(), 403);
         $hotel = new Hotel($this->hotelData($request));
         $hotel->forceFill(['owner_id' => $owner->id, 'approval_status' => 'approved'])->save();
 
@@ -97,7 +117,7 @@ class OwnerHotelController extends Controller
             $data['images'] = $hotel->images;
         }
         abort_if($hotel->approval_status === 'rejected', 409, 'Contact admin before republishing a rejected listing.');
-        $hotel->fill($data)->forceFill(['approval_status' => 'approved'])->save();
+        $hotel->fill($data)->save();
 
         return back()->with('status', 'Hotel updated.');
     }

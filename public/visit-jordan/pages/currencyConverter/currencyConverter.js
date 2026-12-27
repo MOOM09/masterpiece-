@@ -1,4 +1,7 @@
 "use strict";
+const curLocale = document.documentElement.lang || 'en';
+const curT = (key, params = {}) => Object.entries(params).reduce((text,[name,value]) => text.replace(':'+name,String(value)),window.vjCurrencyTranslations?.[key] || key);
+const curCurrencyNames = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames([curLocale], {type:'currency'}) : null;
 
 
 const imageStems = [
@@ -104,28 +107,28 @@ function describePiece(stem) {
     const isPalestine = stem.includes("Palestine");
     const isCoin = !isPalestine && /(Fils|Qirsh|QuarterDinar|Coin)/.test(stem);
     const group = isPalestine ? "palestine" : isCoin ? "coins" : year >= 2022 ? "current" : "notes";
-    const denomination = valueTerms.find(([prefix])=>stem.startsWith(prefix))?.[1] ?? stem.replace(/\d{4}$/,'');
+    const denomination = curT(valueTerms.find(([prefix])=>stem.startsWith(prefix))?.[1] ?? stem.replace(/\d{4}$/,''));
     const type = isCoin ? "Coin" : "Banknote";
-    const yearTag = `${year} catalog issue`;
+
     const currentStory = officialFaces[stem];
     let storyTitle, story, source;
     if (currentStory) {
-        storyTitle = currentStory[0]; story = currentStory[1]; source = officialFifthIssueUrl;
+        storyTitle = curT(currentStory[0]); story = curT(currentStory[1]); source = officialFifthIssueUrl;
     } else if (isPalestine) {
-        storyTitle = "Before Jordan introduced its own dinar";
-        story = `This ${denomination} belongs to the Palestine pound period in the supplied image archive (dated ${year}). The Palestine pound was used in Transjordan before Jordan’s national currency was introduced on 1 July 1950; its use in the Kingdom ended on 30 September 1950. The year here follows the image filename and is not independently authenticated.`;
+        storyTitle = curT("Before Jordan introduced its own dinar");
+        story = curT("This :denomination belongs to the Palestine pound period in the supplied image archive (dated :year). The Palestine pound was used in Transjordan before Jordan’s national currency was introduced on 1 July 1950; its use in the Kingdom ended on 30 September 1950. The year here follows the image filename and is not independently authenticated.", {denomination,year});
         source = officialHistoryUrl;
     } else if (isCoin) {
-        storyTitle = "A piece of Jordan’s metallic currency heritage";
-        story = `This ${denomination} coin is identified by the ${year} date in the supplied image archive. Its two photographed faces preserve the design of that particular issue. Coins show the evolution of everyday payments and changing official imagery in Jordan. The year shown here is based on the supplied filename; the precise mintage and legal-tender status have not been independently checked.`;
+        storyTitle = curT("A piece of Jordan’s metallic currency heritage");
+        story = curT("This :denomination coin is identified by the :year date in the supplied image archive. Its two photographed faces preserve the design of that particular issue. Coins show the evolution of everyday payments and changing official imagery in Jordan. The year shown here is based on the supplied filename; the precise mintage and legal-tender status have not been independently checked.", {denomination,year});
         source = officialHistoryUrl;
     } else if (year < 1965) {
-        storyTitle = "The early years of Jordan’s national currency";
-        story = `This ${denomination} banknote is catalogued in the supplied images under ${year}. Jordan’s currency law of 1949 established the Jordan Currency Board, and the dinar entered circulation on 1 July 1950. Early dinars were issued under the Currency Board, before Central Bank of Jordan notes appeared in 1965. The image filename year has not been independently authenticated.`;
+        storyTitle = curT("The early years of Jordan’s national currency");
+        story = curT("This :denomination banknote is catalogued in the supplied images under :year. Jordan’s currency law of 1949 established the Jordan Currency Board, and the dinar entered circulation on 1 July 1950. Early dinars were issued under the Currency Board, before Central Bank of Jordan notes appeared in 1965. The image filename year has not been independently authenticated.", {denomination,year});
         source = officialHistoryUrl;
     } else {
-        storyTitle = "Jordan’s evolving banknote designs";
-        story = `This ${denomination} banknote is catalogued in the supplied images under ${year}. Jordan’s banknote designs have changed across several issues, capturing royal portraits, monuments, national motifs and advances in currency protection. The archive date follows the supplied image filename; individual design details and exact issue dates have not been independently authenticated.`;
+        storyTitle = curT("Jordan’s evolving banknote designs");
+        story = curT("This :denomination banknote is catalogued in the supplied images under :year. Jordan’s banknote designs have changed across several issues, capturing royal portraits, monuments, national motifs and advances in currency protection. The archive date follows the supplied image filename; individual design details and exact issue dates have not been independently authenticated.", {denomination,year});
         source = officialHistoryUrl;
     }
     const label = denomination.replace(/^1 /, 'One ').replace(/^5 /,'Five ').replace(/^10 /,'Ten ').replace(/^20 /,'Twenty ').replace(/^50 /,'Fifty ');
@@ -137,6 +140,10 @@ function currencyImage(file) {
     return window.vjCurrencyImages?.[key] || `/${key}`;
 }
 const pieces = imageStems.map(describePiece);
+function collectionPieces(group) {
+    const items = pieces.filter(item => item.group === group);
+    return ['coins', 'palestine'].includes(group) ? items.sort((a, b) => b.year - a.year) : items;
+}
 let activeGroup = "current", selectedPiece = pieces.find(item=>item.stem==="OneDinar2022") || pieces[0];
 let rotationX = -8, rotationY = -13, dragStart = null, dragMoved = false;
 const el = id => document.getElementById(id);
@@ -150,15 +157,15 @@ function escapeText(value) {
 }
 function renderPieceList() {
     const query = el("collectionSearchInput").value.trim().toLowerCase();
-    const inGroup = pieces.filter(item=>item.group===activeGroup);
+    const inGroup = collectionPieces(activeGroup);
     const matches = inGroup.filter(item=>(item.denomination+" "+item.year+" "+item.type).toLowerCase().includes(query));
     const groupInfo = groupNames[activeGroup];
-    el("collectionTitle").textContent = groupInfo[0];
-    el("collectionSubtitle").textContent = groupInfo[1];
+    el("collectionTitle").textContent = curT(groupInfo[0]);
+    el("collectionSubtitle").textContent = curT(groupInfo[1]);
     el("collectionCount").textContent = String(inGroup.length).padStart(2,"0");
     el("currencyGrid").innerHTML = matches.length ? matches.map(item=>
-        `<button type="button" class="currencyThumb ${selectedPiece.stem===item.stem ? 'isSelected':''}" data-piece="${escapeText(item.stem)}" aria-pressed="${selectedPiece.stem===item.stem}"><span class="thumbImage"><img src="${escapeText(item.front)}" loading="lazy" alt="Front of ${escapeText(item.denomination)}"></span><strong>${escapeText(item.denomination)}</strong><small>${item.year} · ${item.type}</small></button>`
-    ).join("") : '<p class="emptySearch">No matching pieces in this collection.</p>';
+        `<button type="button" class="currencyThumb ${selectedPiece.stem===item.stem ? 'isSelected':''}" data-piece="${escapeText(item.stem)}" aria-pressed="${selectedPiece.stem===item.stem}"><span class="thumbImage"><img src="${escapeText(item.front)}" loading="lazy" alt="${escapeText(curT('Front of :denomination',{denomination:item.denomination}))}"></span><strong>${escapeText(item.denomination)}</strong><small>${item.year} · ${escapeText(curT(item.type))}</small></button>`
+    ).join("") : `<p class="emptySearch">${escapeText(curT("No matching pieces in this collection."))}</p>`;
     for (const button of el("currencyGrid").querySelectorAll("[data-piece]")) {
         button.addEventListener("click",()=>selectPiece(pieces.find(item=>item.stem===button.dataset.piece)));
     }
@@ -201,12 +208,12 @@ function selectPiece(item) {
     const coin=item.type==="Coin";
     threeDRoot.classList.toggle("isCoin",coin);
     const front=el("currencyFront"),back=el("currencyBack");
-    front.src=item.front;front.alt=`Front of ${item.denomination}, ${item.year}`;
-    back.src=item.back;back.alt=`Back of ${item.denomination}, ${item.year}`;
+    front.src=item.front;front.alt=curT("Front of :denomination",{denomination:item.denomination}) + ", " + item.year;
+    back.src=item.back;back.alt=curT("Back of :denomination",{denomination:item.denomination}) + ", " + item.year;
     buildRim(coin);
     el("exhibitTitle").textContent=item.denomination.replace(/(^\w)/,m=>m.toUpperCase());
-    el("exhibitCategory").textContent=`${item.group==="current"?"FIFTH ISSUE":item.group==="palestine"?"BEFORE 1950":item.group==="coins"?"COIN ARCHIVE":"HISTORIC SERIES"} · ${item.type.toUpperCase()}`;
-    el("exhibitYear").textContent=`${item.year} · year on archive image`;
+    el("exhibitCategory").textContent=`${curT(item.group==="current"?"FIFTH ISSUE":item.group==="palestine"?"BEFORE 1950":item.group==="coins"?"COIN ARCHIVE":"HISTORIC SERIES")} · ${curT(item.type)}`;
+    el("exhibitYear").textContent=curT(":year · year on archive image",{year:item.year});
     el("exhibitStoryTitle").textContent=item.storyTitle;
     el("exhibitStoryText").textContent=item.story;
    setRotation(0, 0);
@@ -219,7 +226,7 @@ for(const tab of document.querySelectorAll(".museumTab")) {
             const active=other===tab;other.classList.toggle("activeMuseumTab",active);other.setAttribute("aria-selected",String(active));
         }
         el("collectionSearchInput").value="";
-        selectPiece(pieces.filter(item=>item.group===activeGroup).sort((a,b)=>b.year-a.year)[0]);
+        selectPiece(collectionPieces(activeGroup).sort((a,b)=>b.year-a.year)[0]);
     });
 }
 el("collectionSearchInput").addEventListener("input",renderPieceList);
@@ -254,11 +261,11 @@ el("turnLeft").addEventListener("click",()=>setRotation(rotationX,rotationY-45))
 el("turnRight").addEventListener("click",()=>setRotation(rotationX,rotationY+45));
 function openStoryDialog() {
     const item=selectedPiece;
-    el("dialogKicker").textContent=item.group==="current"?"JORDAN'S FIFTH ISSUE":"HISTORY THROUGH CURRENCY";
+    el("dialogKicker").textContent=curT(item.group==="current"?"JORDAN'S FIFTH ISSUE":"HISTORY THROUGH CURRENCY");
     el("dialogTitle").textContent=item.storyTitle;
     el("dialogCurrency").textContent=item.denomination;
     el("dialogYear").textContent=item.year;
-    el("dialogType").textContent=item.type;
+    el("dialogType").textContent=curT(item.type);
     el("dialogStory").textContent=item.story;
     el("dialogImage").src=item.front;el("dialogImage").alt=`${item.denomination}, ${item.year}`;
     el("dialogSource").href=item.source;
@@ -276,20 +283,20 @@ let activePickerSide="from", fromCurrency="USD",toCurrency="JOD";
 let lastUpdate=null,nextUpdate=null;
 const symbolByCode={JOD:"د.أ",USD:"$",EUR:"€",GBP:"£",SAR:"﷼",AED:"د.إ",KWD:"د.ك",CAD:"$",AUD:"$",JPY:"¥",CNY:"¥"};
 const fallbackCodes=[["JOD","Jordanian Dinar"],["USD","US Dollar"],["EUR","Euro"],["GBP","Pound Sterling"],["SAR","Saudi Riyal"],["AED","UAE Dirham"],["KWD","Kuwaiti Dinar"],["QAR","Qatari Riyal"],["EGP","Egyptian Pound"],["TRY","Turkish Lira"]];
-function getName(code){return currencyNames.get(code)||code;}
+function getName(code){return curCurrencyNames?.of(code) || code;}
 function setRateStatus(text,type="loading"){
     el("rateStatusText").textContent=text;
     el("rateStatus").classList.toggle("isReady",type==="ready");
     el("rateStatus").classList.toggle("isError",type==="error");
 }
 function formatNumber(amount,currency){
-    return new Intl.NumberFormat("en-US",{maximumFractionDigits:currency==="JOD"?3:4}).format(amount);
+    return new Intl.NumberFormat(curLocale,{maximumFractionDigits:currency==="JOD"?3:4}).format(amount);
 }
-function formatRate(amount){return new Intl.NumberFormat("en-US",{maximumSignificantDigits:7}).format(amount);}
+function formatRate(amount){return new Intl.NumberFormat(curLocale,{maximumSignificantDigits:7}).format(amount);}
 function formatStamp(value){
-    if(!value)return "Update time unavailable";
+    if(!value)return curT("Update time unavailable");
     const date=new Date(value);
-    return Number.isNaN(date.getTime())?value:new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"short"}).format(date);
+    return Number.isNaN(date.getTime())?value:new Intl.DateTimeFormat(curLocale,{dateStyle:"medium",timeStyle:"short"}).format(date);
 }
 function renderConversion(){
     el("fromCode").textContent=fromCurrency;el("toCode").textContent=toCurrency;
@@ -299,14 +306,14 @@ el("toSelect").disabled = toCurrency === "JOD";
     el("fromSymbol").textContent=symbolByCode[fromCurrency]||"¤";
     el("toSymbol").textContent=symbolByCode[toCurrency]||"¤";
     const amount=el("fromAmount").value.trim();
-    if(!amount || !Number.isFinite(Number(amount)) || Number(amount)<0){el("toAmount").value="—";el("exchangeRate").textContent="Enter a valid non-negative amount";return;}
-    if(!rates){el("toAmount").value="—";el("exchangeRate").textContent = "Loading exchange rates...";return;}
+    if(!amount || !Number.isFinite(Number(amount)) || Number(amount)<0){el("toAmount").value="—";el("exchangeRate").textContent=curT("Enter a valid non-negative amount");return;}
+    if(!rates){el("toAmount").value="—";el("exchangeRate").textContent = curT("Loading exchange rates...");return;}
     const fromRate=rates[fromCurrency],toRate=rates[toCurrency];
-    if(!fromRate||!toRate){el("toAmount").value="—";el("exchangeRate").textContent="No rate available for this pair";return;}
+    if(!fromRate||!toRate){el("toAmount").value="—";el("exchangeRate").textContent=curT("No rate available for this pair");return;}
     const multiplier=toRate/fromRate;
     el("toAmount").value=formatNumber(Number(amount)*multiplier,toCurrency);
     el("exchangeRate").textContent=`1 ${fromCurrency} = ${formatRate(multiplier)} ${toCurrency}`;
-    el("exchangeMeta").textContent=`Last rate update: ${formatStamp(lastUpdate)} · Next expected: ${formatStamp(nextUpdate)}`;
+    el("exchangeMeta").textContent=curT("Last rate update: :last · Next expected: :next",{last:formatStamp(lastUpdate),next:formatStamp(nextUpdate)});
 }
 function selectCurrency(code){
     if(code==="JOD") {
@@ -325,8 +332,8 @@ function selectCurrency(code){
 }
 function renderPicker(query=""){
     const target=query.trim().toLowerCase();
-    const matches=codes.filter(([code,name])=>(code+" "+name).toLowerCase().includes(target));
-    el("pickerList").innerHTML=matches.length?matches.map(([code,name])=>`<button class="pickerOption ${(activePickerSide==="from"?fromCurrency:toCurrency)===code?'isActive':''}" type="button" data-code="${escapeText(code)}"><span class="currencyFull"><strong>${escapeText(name)}</strong><small>${escapeText(code)}</small></span><span class="pickerCode">${escapeText(code)} →</span></button>`).join(""):'<p class="pickerEmpty">No matching currencies found.</p>';
+    const matches=codes.filter(([code,name])=>(code+" "+getName(code)).toLowerCase().includes(target));
+    el("pickerList").innerHTML=matches.length?matches.map(([code,name])=>`<button class="pickerOption ${(activePickerSide==="from"?fromCurrency:toCurrency)===code?'isActive':''}" type="button" data-code="${escapeText(code)}"><span class="currencyFull"><strong>${escapeText(getName(code))}</strong><small>${escapeText(code)}</small></span><span class="pickerCode">${escapeText(code)} →</span></button>`).join(""):`<p class="pickerEmpty">${escapeText(curT("No matching currencies found."))}</p>`;
     for(const option of el("pickerList").querySelectorAll("[data-code]"))option.addEventListener("click",()=>selectCurrency(option.dataset.code));
 }
 function openPicker(side) {
@@ -368,7 +375,7 @@ async function fetchExchange(resource) {
 let fetching=false;
 async function loadRates(refresh=false){
     if(fetching)return;
-    fetching=true;setRateStatus("Updating exchange rates…");el("refreshRates").disabled=true;
+    fetching=true;setRateStatus(curT("Updating exchange rates…"));el("refreshRates").disabled=true;
     try {
         const requests=await Promise.allSettled([fetchExchange("rates"),fetchExchange("codes")]);
         if(requests[0].status!=="fulfilled")throw requests[0].reason;
@@ -382,18 +389,18 @@ async function loadRates(refresh=false){
             codes=Object.keys(rates).map(code=>[code,currencyNames.get(code)||code]);
         }
         currencyNames=new Map([...fallbackCodes,...codes]);
-        codes=codes.filter(pair=>rates[pair[0]]!==undefined).sort((a,b)=>a[1].localeCompare(b[1]));
-        setRateStatus("Rates connected","ready");
-        el("converterNotice").textContent="The Jordanian dinar remains on one side. Exchange rates are indicative and may differ from bank or card rates.";
+        codes=codes.filter(pair=>rates[pair[0]]!==undefined).sort((a,b)=>getName(a[0]).localeCompare(getName(b[0]),curLocale));
+        setRateStatus(curT("Rates connected"),"ready");
+        el("converterNotice").textContent=curT("The Jordanian dinar remains on one side. Exchange rates are indicative and may differ from bank or card rates.");
         
         renderConversion();
     } catch(error) {
-        setRateStatus("Connection needed","error");
+        setRateStatus(curT("Connection needed"),"error");
         codes=fallbackCodes;
         currencyNames=new Map(codes);
         rates=null;
-        el("converterNotice").textContent=`Connect ExchangeRate-API to calculate with actual rates. ${error.message||"Connection failed."}`;
-        el("exchangeMeta").textContent="The page never substitutes invented or outdated exchange rates.";
+        el("converterNotice").textContent=curT("Exchange rates could not be loaded. Try again later.");
+        el("exchangeMeta").textContent=curT("The page never substitutes invented or outdated exchange rates.");
         renderConversion();
     } finally {fetching=false;el("refreshRates").disabled=false;}
 }
@@ -429,7 +436,7 @@ document.addEventListener("click",event=>{
 });
 const themeButton=document.querySelector(".themeToggleBtn");
 try {document.body.classList.toggle("darkTheme",localStorage.getItem("visitJordanTheme")==="dark");}catch(_e){}
-function updateThemeLabel(){if(themeButton)themeButton.textContent=document.body.classList.contains("darkTheme")?"Light Theme":"Dark Theme";}
+function updateThemeLabel(){if(themeButton)themeButton.textContent=document.body.classList.contains("darkTheme")?curT("Light Theme"):curT("Dark Theme");}
 updateThemeLabel();
 themeButton?.addEventListener("click",()=>{
     const dark=document.body.classList.toggle("darkTheme");updateThemeLabel();

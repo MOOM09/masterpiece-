@@ -12,7 +12,9 @@
 .vj-hotel-btn{display:inline-block;background:#9b1b30;color:#fff!important;border:0;border-radius:5px;padding:12px 19px;text-decoration:none;font-weight:600;cursor:pointer;text-align:center;font-size:13px}
 .vj-hotel-btn:hover{background:#68182e}
 .vj-hotel-btn:disabled{opacity:.55;cursor:default}
-.vj-hotel-link{color:#9b1b30;text-decoration:underline;font-size:13px}
+.vj-hotel-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border:1px solid #9b1b30;border-radius:8px;background:#fff;color:#9b1b30;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
+.vj-hotel-link:hover,.vj-hotel-link:focus-visible{background:#f5e8eb;color:#782336;text-decoration:none}
+.vj-service-actions{display:flex;flex-wrap:wrap;gap:12px;margin-block:24px}
 .vj-hotel-meta{font-size:12px;color:#756d68;line-height:1.5}
 .vj-hotel-alert{padding:13px 16px;background:#fff3ef;border-left:3px solid #9b1b30;margin:12px 0;line-height:1.5}
 .vj-hotel-results{display:grid;gap:17px}
@@ -38,3 +40,58 @@
 .vj-hotel-table td,.vj-hotel-table th{padding:10px;text-align:left;border-bottom:1px solid #eee}
 .vj-hotel-table-wrap{overflow:auto}
 @media(max-width:760px){.vj-hotel-card{grid-template-columns:1fr;gap:0}.vj-hotel-card-photo{height:210px}.vj-hotel-card-body{padding:18px}.vj-hotel-card-price{text-align:left;padding:0 18px 18px}.vj-hotel-gallery{grid-template-columns:1fr 1fr}.vj-hotel-gallery img:first-child{grid-column:span 2;grid-row:auto;height:240px}.vj-hotel-gallery img{height:150px}.vj-hotel-panel{padding:16px}.vj-hotel-rate{grid-template-columns:auto 1fr}.vj-hotel-rate>strong{grid-column:2}}
+
+.vj-number-pages{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:24px 0}.vj-number-pages a,.vj-number-pages .vj-page-current{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:5px 9px;border-radius:7px;text-decoration:none;border:1px solid #e5e2de;color:#9b1b30}.vj-number-pages .vj-page-current{background:#9b1b30;color:white;border-color:#9b1b30}.vj-number-pages a:hover{background:#f5e8eb}.vj-number-pages .vj-page-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Hotel detail content and price choices in either reading direction. */
+.vj-hotel-about,.vj-hotel-room-panel{padding:clamp(18px,3vw,32px);border-radius:16px}
+.vj-hotel-description{max-width:85ch;line-height:1.8;text-align:start}
+.vj-hotel-address{color:#69635f;line-height:1.6}
+.vj-hotel-about h3{margin-top:24px}
+.vj-hotel-facility-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0}
+.vj-hotel-facility-list li,.vj-hotel-rate-badges span{border:1px solid #e5ddd7;background:#f8f6f2;border-radius:7px;padding:6px 10px;font-size:.85rem;line-height:1.4}
+.vj-hotel-original{font-size:.85rem;color:#6b605c;margin:12px 0}
+.vj-hotel-original summary{cursor:pointer;color:#8b1b34;font-weight:600}
+.vj-hotel-original p{margin:8px 0;line-height:1.6}
+.vj-hotel-stay-summary{display:grid;grid-template-columns:repeat(2,minmax(0,2fr)) repeat(3,minmax(0,1fr));gap:1px;background:#e6dfda;border:1px solid #e6dfda;border-radius:10px;overflow:hidden;margin:16px 0 22px}
+.vj-hotel-stay-summary>div{background:#faf8f5;padding:13px;display:grid;gap:5px}
+.vj-hotel-stay-summary span,.vj-hotel-rate-price small{font-size:.78rem;color:#776e69}
+.vj-hotel-stay-summary strong{font-size:.95rem}
+.vj-hotel-rate-option{border:1px solid #e4dcd6;border-radius:12px;overflow:hidden}
+.vj-hotel-rate-option:has(input:checked){border-color:#9b1b30;background:#fff8f8;box-shadow:0 0 0 1px #9b1b30}
+.vj-hotel-rate-option .vj-hotel-rate{border:0;background:transparent;padding:20px;cursor:pointer;grid-template-columns:auto minmax(0,1fr) auto}
+.vj-hotel-rate-info h4{margin:0 0 10px;color:#68182e;font-size:1.08rem}
+.vj-hotel-rate-info p{font-size:.84rem;line-height:1.6;margin:8px 0 0}
+.vj-hotel-rate-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.vj-hotel-rate-price{display:grid;gap:6px;text-align:end;white-space:nowrap}
+.vj-hotel-rate-price strong{font-size:1.18rem;unicode-bidi:isolate}
+.vj-hotel-rate-original{margin:0;padding:0 20px 16px}
+@media(max-width:650px){.vj-hotel-stay-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.vj-hotel-rate-option .vj-hotel-rate{grid-template-columns:auto minmax(0,1fr);padding:14px;gap:10px}.vj-hotel-rate-price{grid-column:2;text-align:start}}
+
+/* Compact room budget controls and grouped hotel-provided information. */
+.vj-hotel-price-filter{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.vj-hotel-price-filter-fields{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vj-hotel-price-filter label{font-size:.8rem;font-weight:600;color:#625951}
+.vj-hotel-price-filter input,.vj-hotel-price-filter select{box-sizing:border-box;width:110px;height:36px;border:1px solid #e0d8d0;border-radius:7px;padding:6px 9px;background:#fff;color:#27231e;font:inherit;font-size:.8rem}
+.vj-hotel-price-filter select{width:auto;max-width:150px}
+.vj-hotel-price-filter-currency{font-size:.76rem;font-weight:700;color:#68182e;background:#f7eef0;border-radius:5px;padding:6px 8px}
+.vj-hotel-price-filter button{border:0;background:none;color:#9b1b30;text-decoration:underline;text-underline-offset:3px;padding:7px;font:inherit;font-size:.8rem;cursor:pointer}
+.vj-hotel-price-filter output{font-size:.8rem;color:#766f68;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.vj-hotel-price-empty{padding:14px;background:#faf7f4;border:1px dashed #ddd3cc;border-radius:8px;color:#685951;text-align:center}
+.vj-hotel-room-panel [hidden]{display:none!important}
+#hotelCheckout button[type=submit]:disabled{opacity:.5;cursor:not-allowed}
+.vj-hotel-facilities{border-top:1px solid #ede5df;margin-top:24px;padding-top:20px}
+.vj-hotel-facilities-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.vj-hotel-about .vj-hotel-facilities-heading h3{margin:0}
+.vj-hotel-facilities-heading>span{font-size:.75rem;color:#776e69}
+.vj-hotel-facility-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}
+.vj-hotel-facility-group{min-width:0;background:#faf8f5;border:1px solid #e9e1d9;border-radius:10px;padding:14px 16px}
+.vj-hotel-facility-group h4{font-size:.9rem;font-weight:700;color:#68182e;margin:0 0 10px}
+.vj-hotel-facility-group ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.vj-hotel-facility-group li{display:flex;align-items:flex-start;gap:8px;font-size:.82rem;line-height:1.5;color:#4d4742}
+.vj-hotel-facility-group li svg{flex:none;width:16px;height:16px;margin-top:2px;color:#245b49}
+.vj-hotel-facility-pending{margin-top:14px}
+.vj-hotel-facility-pending ul{font-size:.8rem;padding-inline-start:20px}
+@media(max-width:520px){.vj-hotel-price-filter-fields{gap:6px}.vj-hotel-price-filter input{width:100px}.vj-hotel-price-filter{gap:8px}}
+
+.vj-hotel-other-facilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;list-style:none;padding:12px 0;margin:0}.vj-hotel-other-facilities li{padding:10px 14px;background:#f6f5f2;border-radius:8px;text-align:start}

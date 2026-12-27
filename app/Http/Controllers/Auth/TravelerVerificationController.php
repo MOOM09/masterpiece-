@@ -116,7 +116,7 @@ class TravelerVerificationController extends Controller
         if ($user->fresh()->isFullyVerified()) {
             $request->session()->forget('pending_verification');
 
-            return redirect()->route('login')->with('status', 'Email and phone verified. You can now log in.');
+            return redirect()->route($user->isOwner() ? 'owner.login' : 'login')->with('status', 'Email and phone verified. You can now log in.');
         }
 
         return back()->with('status', 'Contact verified successfully.');

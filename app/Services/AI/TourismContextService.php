@@ -70,7 +70,7 @@ class TourismContextService
             'guides' => GuideCatalog::published()->without('places')
                 ->when($governorateId !== null, fn ($query) => $query->whereJsonContains('governorate_ids', $governorateId))
                 ->orderBy('id')->limit(10)
-                ->get(['id', 'first_name', 'last_name', 'languages', 'governorate_ids', 'hourly_price', 'daily_price', 'max_guests'])->toArray(),
+                ->get(['id', 'first_name', 'last_name', 'languages', 'governorate_ids', 'daily_price', 'max_guests'])->toArray(),
 
             'programs' => ProgramCatalog::published()
                 ->when($governorateId !== null, fn ($query) => $query->whereHas('activities.place', fn ($places) => $places->where('places.is_active', true)->where('places.governorate_id', $governorateId)))

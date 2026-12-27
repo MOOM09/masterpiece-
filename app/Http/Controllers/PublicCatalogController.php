@@ -22,13 +22,13 @@ class PublicCatalogController extends Controller
             'hotels' => ['Hotels', 'Find your next stay in Jordan.'],
             'companies' => ['Tourism Companies', 'Discover local travel specialists and tourism companies.'],
             'programs' => ['Tourism Programs', 'Explore programs offered by Jordanian tourism companies.'],
-            'art' => ['Art & Culture', 'Explore Jordanian creativity, heritage and cultural experiences.'],
-            'beaches' => ['Beaches', 'Discover coastal experiences and places by the water.'],
-            'family' => ['Family', 'Find places to enjoy with the whole family.'],
-            'restaurants' => ['Restaurants', 'Discover Jordanian hospitality and local dining.'],
+            'art' => [__('Art & Culture'), __('Explore Jordanian creativity, heritage and cultural experiences.')],
+            'beaches' => [__('Beaches'), __('Discover coastal experiences and places by the water.')],
+            'family' => [__('Family'), __('Find places to enjoy with the whole family.')],
+            'restaurants' => [__('Restaurants'), __('Discover Jordanian hospitality and local dining.')],
             'historical' => ['Historical Sites', 'Step into the stories and heritage of Jordan.'],
-            'shopping' => ['Shopping', 'Discover markets, shops and local crafts.'],
-            'sports' => ['Sports', 'Explore active adventures and outdoor experiences.'],
+            'shopping' => [__('Shopping'), __('Discover markets, shops and local crafts.')],
+            'sports' => [__('Sports'), __('Explore active adventures and outdoor experiences.')],
         ];
         abort_unless(isset($settings[$catalog]), 404);
         [$title, $description] = $settings[$catalog];

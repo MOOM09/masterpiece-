@@ -36,6 +36,13 @@ class UnifiedOwnerDashboardTest extends TestCase
         return LocalFlight::create(['company_id' => $c->id, 'flight_number' => 'VJ100', 'origin' => 'AMM', 'destination' => 'AQJ', 'starts_at' => now()->subHours(3), 'ends_at' => now()->subHour(), 'capacity' => 10, 'price_per_person' => 100, 'is_active' => true]);
     }
 
+    public function test_workspace_rejects_unowned_facility_and_calendar_is_removed(): void
+    {
+        $owner = $this->partner();
+        $this->actingAs($owner->user)->post('/owner/workspace', ['workspace' => 'hotel:999999'])->assertForbidden();
+        $this->get('/owner/calendar')->assertNotFound();
+    }
+
     public function test_commission_and_owner_scoping(): void
     {
         $a = $this->partner();
@@ -60,7 +67,7 @@ class UnifiedOwnerDashboardTest extends TestCase
         $this->actingAs($other->user)->post('/owner/reviews/'.$review->id.'/reply', ['reply' => 'No'])->assertNotFound();
         $this->actingAs($a->user)->post('/owner/reviews/'.$review->id.'/reply', ['reply' => 'Thanks'])->assertRedirect();
         $this->assertSame('Thanks', $review->fresh()->owner_reply);
-        $this->get('/owner/report')->assertOk();
+        $this->get('/owner/report')->assertOk()->assertHeader('Content-Type', 'application/pdf')->assertHeader('Content-Disposition', 'attachment; filename="visit-jordan-earnings.pdf"');
     }
 
     public function test_notification_channel_is_opt_in_and_events_are_deduplicated(): void

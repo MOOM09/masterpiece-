@@ -1,77 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Owner Website Studio</title>
-</head>
-<body>
-    <a href="{{ route('owner.dashboard') }}">Owner Dashboard</a>
-    <h1>AI Website Studio</h1>
+@extends('public.partner-layout')
+@section('title', __('Owner Website Studio'))
+@section('page_head')
+<link rel="stylesheet" href="{{ asset('css/site-studio-public.css') }}?v=19m6b">
+<link rel="stylesheet" href="{{ asset('css/site-studio.css') }}?v=19m6b">
+@endsection
+@section('content')
+<div class="studio-heading"><div><h1>{{ __('AI Website Studio') }}</h1><p>{{ $owner->business_name }}</p></div>@if($website)<a class="studio-button secondary" href="{{ route('owner.site-studio.preview') }}" target="_blank" rel="noopener">{{ __('Preview') }} ↗</a>@endif</div>
+<div class="vj-studio-content studio-dashboard">
 
     @if(session('success'))
-        <p>{{ session('success') }}</p>
+        <p class="studio-notice" role="status">{{ __(session('success')) }}</p>
     @endif
 
     @foreach($errors->all() as $error)
-        <p>{{ $error }}</p>
-    @endforeach
-
-    <h2>Subscription plans</h2>
-    <p>First 3 months free from your first publication.</p>
-
-    @foreach(config('site_studio.plans') as $plan)
-        <p>{{ $plan['name'] }}:
-            {{ $plan['months'] }} month(s) -
-            ${{ $plan['price'] }} USD
-        </p>
+        <p class="studio-error" role="alert">{{ $error }}</p>
     @endforeach
 
     @if($resources->isEmpty())
-        <p>You need at least one approved service to publish a website.</p>
+        <p>{{ __('You need at least one approved service to publish a website.') }}</p>
     @endif
 
-    @if($website)
-        <h2>Website status</h2>
-        <p>{{ $website->is_active ? 'Enabled' : 'Disabled by admin' }}</p>
-        <p>{{ $website->is_published ? 'Published' : 'Unpublished' }}</p>
-        <p>Trial ends: {{ $website->trial_ends_at?->format('Y-m-d') ?? 'Not started' }}</p>
-        <p>Paid until: {{ $website->paid_until?->format('Y-m-d') ?? 'Not renewed' }}</p>
-
-        <a href="{{ route('owner.site-studio.preview') }}" target="_blank" rel="noopener">Preview</a>
-
-        @if($website->hasAccess() && $resources->isNotEmpty())
-            <section>
-                <h2>Your website is live!</h2>
-                <p>Share your website with customers.</p>
-
-                <label for="website-url">Your website URL</label>
-
-                <input
-                    id="website-url"
-                    type="url"
-                    value="{{ route('owner-sites.show', $website->slug) }}"
-                    readonly
-                    size="70"
-                >
-
-                <button type="button" id="copy-website-url">
-                    Copy link
-                </button>
-
-                <a href="{{ route('owner-sites.show', $website->slug) }}"
-                    target="_blank" rel="noopener noreferrer">
-                    Visit website
-                </a>
-
-                <p id="copy-website-status" role="status"></p>
-            </section>
-
-            <script src="{{ asset('js/owner-site-studio.js') }}" defer></script>
-        @endif
-    @endif
-
-    <h2>Website settings</h2>
+    <div class="studio-designer" data-studio-designer>
+        <div class="studio-tools">
+    <section id="studio-settings"><h2>{{ __('Website settings') }}</h2>
 
     <form method="POST"
         enctype="multipart/form-data"
@@ -82,32 +33,33 @@
         @endif
 
         <p>
-            <label>Website name
+            <label>{{ __('Website name') }}
                 <input name="name" required maxlength="120"
                     value="{{ old('name', $website?->name ?? $owner->business_name) }}">
             </label>
         </p>
 
         <p>
-            <label>Tagline
+            <label>{{ __('Tagline') }}
                 <input name="tagline" maxlength="180"
                     value="{{ old('tagline', $website?->tagline) }}">
             </label>
         </p>
 
         <p>
-            <label>Introduction
+            <label>{{ __('Introduction') }}
                 <textarea name="intro" maxlength="1600">{{ old('intro', $website?->intro) }}</textarea>
             </label>
         </p>
 
+        <p><label>{{ __('Template') }}<select name="template">@foreach(config('site_studio.templates') as $key => $label)<option value="{{ $key }}" @selected(old('template', $website?->template ?? 'luxury') === $key)>{{ __($label) }}</option>@endforeach</select></label></p>
         <p>
-            <label>Theme
+            <label>{{ __('Theme') }}
                 <select name="theme">
                     @foreach(config('site_studio.themes') as $theme)
                         <option value="{{ $theme }}"
                             @selected(old('theme', $website?->theme ?? 'sand') === $theme)>
-                            {{ ucfirst($theme) }}
+                            {{ __(ucfirst($theme)) }}
                         </option>
                     @endforeach
                 </select>
@@ -115,45 +67,42 @@
         </p>
 
         @if($website)
-            <p><label>Logo <input type="file" name="logo" accept="image/jpeg,image/png,image/webp"></label></p>
-            <p><label>Hero <input type="file" name="hero" accept="image/jpeg,image/png,image/webp"></label></p>
+            @if($website->logo_path)<img class="studio-image" src="{{ asset('storage/'.$website->logo_path) }}" alt="{{ __('Logo') }}">@endif
+            <p><label>{{ __('Logo') }} <input type="file" name="logo" accept="image/jpeg,image/png,image/webp"></label></p>
+            @if($website->hero_image_path)<img class="studio-image" src="{{ asset('storage/'.$website->hero_image_path) }}" alt="{{ __('Hero') }}">@endif
+            <p><label>{{ __('Hero') }} <input type="file" name="hero" accept="image/jpeg,image/png,image/webp"></label></p>
 
             <p>
-                <label>Google Maps URL
+                <label>{{ __('Google Maps URL') }}
                     <input type="url" name="maps_url" value="{{ old('maps_url', $website->maps_url) }}">
                 </label>
             </p>
             <label>
                 <input type="checkbox" name="confirm_maps" value="1">
-                I confirm this location is correct.
+                {{ __('I confirm this location is correct.') }}
             </label>
         @endif
 
-        <p><button type="submit">{{ $website ? 'Save settings' : 'Create website' }}</button></p>
+        <p><button type="submit" @disabled(!$website && $resources->isEmpty())>{{ $website ? __('Save settings') : __('Create website') }}</button></p>
     </form>
 
+    </section>
     @if($website)
-        <form method="POST" action="{{ route('owner.site-studio.generate') }}">
-            @csrf
-            <button type="submit">Generate content with Gemini</button>
-        </form>
-
-        <h2>Website sections</h2>
-
+        <section id="studio-sections"><h2>{{ __('Website sections') }}</h2>
         @foreach($sections as $section)
-            <article>
-                <h3>{{ $section->resource_type }}: {{ $section->title }}</h3>
+            <article data-edit-section="{{ $section->resource_type }}:{{ $section->resource_id }}">
+                <h3>{{ __($section->resource_type) }}: {{ $section->title }}</h3>
 
                 <form method="POST" enctype="multipart/form-data"
                     action="{{ route('owner.site-studio.section', $section->id) }}">
                     @csrf
                     @method('PATCH')
 
-                    <p><label>Title <input name="title" required maxlength="120" value="{{ $section->title }}"></label></p>
-                    <p><label>Description <textarea name="description" maxlength="1600">{{ $section->description }}</textarea></label></p>
-                    <p><label>Order <input type="number" name="sort_order" min="0" max="9999" value="{{ $section->sort_order }}"></label></p>
+                    <p><label>{{ __('Title') }} <input name="title" required maxlength="120" value="{{ $section->title }}"></label></p>
+                    <p><label>{{ __('Description') }} <textarea name="description" maxlength="1600">{{ $section->description }}</textarea></label></p>
+                    <p><label>{{ __('Order') }} <input type="number" name="sort_order" min="0" max="9999" value="{{ $section->sort_order }}"></label></p>
                     <p><input type="file" name="images[]" multiple accept="image/jpeg,image/png,image/webp"></p>
-                    <button type="submit">Save section</button>
+                    <button type="submit">{{ __('Save section') }}</button>
                 </form>
 
                 @foreach($section->images ?? [] as $index => $image)
@@ -162,22 +111,92 @@
                         action="{{ route('owner.site-studio.image.delete', [$section->id, $index]) }}">
                         @csrf
                         @method('DELETE')
-                        <button type="submit">Remove image</button>
+                        <button type="submit">{{ __('Remove image') }}</button>
                     </form>
                 @endforeach
             </article>
             <hr>
         @endforeach
 
-        <form method="POST" action="{{ route('owner.site-studio.publish') }}">
-            @csrf
-            <button type="submit">Publish website</button>
-        </form>
-
-        <form method="POST" action="{{ route('owner.site-studio.unpublish') }}">
-            @csrf
-            <button type="submit">Unpublish website</button>
-        </form>
+        </section>
     @endif
-</body>
-</html>
+        </div>
+        <div class="studio-preview-panel">
+            <div class="studio-preview-toolbar"><strong>{{ __('Preview') }}</strong><button type="button" data-device="desktop" aria-pressed="true">{{ __('Desktop') }}</button><button type="button" data-device="mobile" aria-pressed="false">{{ __('Mobile') }}</button></div>
+            <div class="studio-preview-viewport">
+                @include('site-studio.canvas', ['editing' => true])
+            </div>
+        </div>
+    </div>
+    <script defer src="{{ asset('js/studio-designer.js') }}?v=19m6b"></script>
+    @if($website)
+        <section id="studio-status"><h2>{{ __('Website status') }}</h2>
+        <p>{{ $website->is_active ? __('Enabled') : __('Disabled by admin') }}</p>
+        <p>{{ $website->is_published ? __('Published') : __('Unpublished') }}</p>
+        <p>{{ __('Trial ends') }}: {{ $website->trial_ends_at?->format('Y-m-d') ?? __('Not started') }}</p>
+        <p>{{ __('Paid until') }}: {{ $website->paid_until?->format('Y-m-d') ?? __('Not renewed') }}</p>
+
+        <div class="studio-actions">
+        @if(!$website->is_published || !$website->hasAccess())
+        <form method="POST" action="{{ route('owner.site-studio.publish') }}">@csrf<button type="submit" @disabled(!$website->is_active || $resources->isEmpty())>{{ __('Publish website') }}</button></form>
+        @endif
+        @if($website->is_published)<form method="POST" action="{{ route('owner.site-studio.unpublish') }}">@csrf<button class="secondary" type="submit">{{ __('Unpublish website') }}</button></form>@endif
+        </div></section>
+
+        @if($website->hasAccess() && $resources->isNotEmpty())
+            <section>
+                <h2>{{ __('Your website is live!') }}</h2>
+                <p>{{ __('Share your website with customers.') }}</p>
+
+                <label for="website-url">{{ __('Your website URL') }}</label>
+
+                <input
+                    id="website-url"
+                    type="url"
+                    value="{{ route('owner-sites.show', $website->slug) }}"
+                    readonly
+                    size="70"
+                >
+
+                <button type="button" id="copy-website-url">
+                    {{ __('Copy link') }}
+                </button>
+
+                <a href="{{ route('owner-sites.show', $website->slug) }}"
+                    target="_blank" rel="noopener noreferrer">
+                    {{ __('Visit website') }}
+                </a>
+
+                <p id="copy-website-status" data-copied="{{ __('Website link copied!') }}" data-fallback="{{ __('Press Ctrl+C to copy your link.') }}" role="status"></p>
+            </section>
+
+            <script src="{{ asset('js/owner-site-studio.js') }}" defer></script>
+        @endif
+    @endif
+
+    @if($website)
+    <section id="studio-ai"><h2>{{ __('Generate content with Gemini') }}</h2><p>{{ __('AI can replace existing website text. Review before publishing.') }}</p>
+    <form method="POST" action="{{ route('owner.site-studio.generate') }}">@csrf<button type="submit" @disabled($resources->isEmpty())>{{ __('Generate content with Gemini') }}</button></form></section>
+    @endif
+    <section id="studio-plans">
+    <h2>{{ __('Subscription plans') }}</h2>
+    <p>{{ __('First 3 months free from your first publication.') }}</p>
+    <p>{{ __('One-time renewal; no automatic recurring charge.') }}</p>
+
+    <div class="vj-studio-plans">
+    @foreach(config('site_studio.plans') as $plan)
+        <div><strong>{{ __($plan['name']) }}</strong><p><b>${{ $plan['price'] }}</b> USD / {{ $plan['months'] }} {{ __('month(s)') }}</p>
+        @if($website?->is_active && $website?->trial_started_at)
+        <form action="{{ route('owner.site-studio.payment') }}" method="POST">@csrf
+            <input type="hidden" name="months" value="{{ $plan['months'] }}">
+            <input type="hidden" name="checkout_key" value="{{ \Illuminate\Support\Str::uuid() }}">
+            <button type="submit">{{ __('Renew subscription with Stripe (test)') }}</button>
+        </form>
+        @endif
+        </div>
+    @endforeach
+    </div>
+
+    </section>
+    </div>
+@endsection

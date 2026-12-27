@@ -15,7 +15,10 @@ class GuideCatalog
     {
         return PublicContent::approved(TourGuide::query())->whereNotNull('hourly_price')->whereNotNull('daily_price')
             ->where(function ($q) {
-                $q->whereNotNull('demo_key')->orWhereNotNull('license_reviewed_at');
+                $q->whereNotNull('demo_key')->orWhere(function ($q) {
+                    $q->whereNotNull('license_reviewed_at')->whereJsonLength('images', '>', 0)
+                        ->whereHas('owner.user', fn ($u) => $u->whereNotNull('email')->where('email', '!=', '')->whereNotNull('phone')->where('phone', '!=', ''));
+                });
             })
             ->with(['places' => fn ($q) => $q->where('places.is_active', true)->whereHas('governorate', fn ($g) => $g->where('is_active', true))]);
     }

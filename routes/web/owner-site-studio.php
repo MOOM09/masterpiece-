@@ -22,5 +22,10 @@ Route::middleware(['auth', 'traveler.verified'])
         Route::post('/unpublish', 'unpublish')->name('unpublish');
     });
 
+Route::middleware(['auth', 'traveler.verified'])->group(function () {
+    Route::post('/owner/site-studio/payment', [\App\Http\Controllers\WebsitePaymentController::class, 'checkout'])->middleware('throttle:5,1')->name('owner.site-studio.payment');
+    Route::get('/owner/site-studio/payment/success', [\App\Http\Controllers\WebsitePaymentController::class, 'success'])->name('owner.site-studio.payment.success');
+});
+
 Route::get('/sites/{slug}', [OwnerSiteStudioController::class, 'show'])
     ->name('owner-sites.show');

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Services\AI\AdminChatService;
 use App\Services\AI\AdminStatisticsService;
+use App\Services\AI\ConversationHistory;
 use Illuminate\Http\Request;
 use RuntimeException;
 
@@ -43,16 +44,18 @@ class AdminChatController extends Controller
             ->header('Cache-Control', 'private, no-store');
     }
 
-    public function send(Request $request, AdminChatService $chat)
+    public function send(Request $request, AdminChatService $chat, ConversationHistory $conversations)
     {
         $this->authorizeAdmin($request);
 
         $data = $request->validate([
             'message' => 'required|string|max:2000',
+            'conversation_id' => 'nullable|uuid',
         ]);
 
         $key = $this->historyKey($request);
-        $history = $request->session()->get($key, []);
+        $id = $data['conversation_id'] ?? null;
+        $history = $id ? $conversations->context($request, 'admin', $id) : $request->session()->get($key, []);
 
         try {
             $result = $chat->reply(
@@ -61,10 +64,15 @@ class AdminChatController extends Controller
             );
         } catch (RuntimeException) {
             return response()->json([
-                'message' => 'AI temporarily unavailable. Please try again later.',
+                'message' => __('AI temporarily unavailable. Please try again later.'),
             ], 503);
         }
 
+        if ($id) {
+            $conversations->append($request, 'admin', $id, $data['message'], $result);
+
+            return response()->json($result)->header('Cache-Control', 'private, no-store');
+        }
         $history[] = [
             'user' => $data['message'],
             'assistant' => mb_substr($result['reply'], 0, 3000),

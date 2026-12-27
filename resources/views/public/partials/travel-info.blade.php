@@ -1,7 +1,7 @@
 <!-- ================= TRAVEL INFORMATION ================= -->
 <section class="travelInfoSection" id="travelInformation">
 <h2 class="travelInfoTitle">
-     Things to Know Before Traveling
+     {{ __('Things to Know Before Traveling') }}
     </h2>
 <div class="travelInfoGrid">
 <!-- Getting Here -->
@@ -16,12 +16,10 @@
        {{ __('Getting Here') }}
       </h3>
 <p>
-       Planning your trip to Jordan?
-
-                Discover how to reach our beautiful country.
+       {{ __('Planning your trip to Jordan? Discover how to reach our beautiful country.') }}
       </p>
 <a class="travelInfoLink" href="/plan/getting-here">
-       Read More →
+       {{ __('Read More →') }}
       </a>
 </article>
 <!-- Travel Tips -->
@@ -39,15 +37,13 @@
 </svg>
 </div>
 <h3>
-       Travel Tips
+       {{ __('Travel Tips') }}
       </h3>
 <p>
-       Make the most of your visit with helpful
-
-                travel advice and essential information.
+       {{ __('Make the most of your visit with helpful travel advice and essential information.') }}
       </p>
 <span aria-disabled="true" class="travelInfoLink">
-       Coming Soon
+       {{ __('Coming Soon') }}
       </span>
 </article>
 <!-- Getting Around -->
@@ -64,12 +60,10 @@
        {{ __('Getting Around') }}
       </h3>
 <p>
-       Explore Jordan with ease using
-
-                transportation options across the country.
+       {{ __('Explore Jordan with ease using transportation options across the country.') }}
       </p>
 <a class="travelInfoLink" href="/plan/getting-around">
-       Read More →
+       {{ __('Read More →') }}
       </a>
 </article>
 </div>

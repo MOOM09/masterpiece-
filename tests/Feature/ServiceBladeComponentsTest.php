@@ -17,7 +17,7 @@ class ServiceBladeComponentsTest extends TestCase
             ['heading' => 'Hotels & <places>']
         );
 
-        $this->assertStringContainsString('class="vj-hotel-hero"', $html);
+        $this->assertStringContainsString('class="vj-hotel-hero vj-photo-cover"', $html);
         $this->assertStringContainsString('<span>VISIT JORDAN</span>', $html);
         $this->assertStringContainsString('<h1>Hotels &amp; &lt;places&gt;</h1>', $html);
         $this->assertStringContainsString('<p>Travel details</p>', $html);

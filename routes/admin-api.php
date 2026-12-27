@@ -21,7 +21,7 @@ use App\Http\Controllers\Api\Admin\TraditionController;
 use App\Http\Controllers\Api\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth:sanctum', 'admin'])
+Route::middleware(['auth:sanctum', 'admin', 'throttle:admin-api'])
     ->prefix('admin')
     ->name('api.admin.')
     ->group(function () {

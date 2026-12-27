@@ -17,7 +17,7 @@ class PartnerNotificationController extends Controller
     public function preferences(Request $r)
     {
         $d = $r->validate(['channel' => 'required|in:none,email,sms']);
-        $r->user()->forceFill(['booking_notification_channel' => $d['channel']])->save();
+        $r->user()->forceFill(['booking_notification_channel' => ($r->user()->isOwner() ? 'sms' : $d['channel'])])->save();
 
         return back()->with('status', 'Notification preference saved.');
     }

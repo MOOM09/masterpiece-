@@ -145,7 +145,7 @@ Artisan::command('bookings:backfill-flight-dates', function () {
 });
 
 Artisan::command('bookings:complete-ended', function () {
-    Booking::whereIn('booking_type', ['hotel', 'flight'])->where('status', 'confirmed')
+    Booking::whereIn('booking_type', ['hotel', 'flight', 'restaurant'])->where('status', 'confirmed')
         ->where('booking_details->test_mode', true)->whereNull('booking_details->refund_state')
         ->whereHas('payments', fn ($q) => $q->where('status', 'paid'))->whereNotNull('ends_at')
         ->where('ends_at', '<=', now())->chunkById(100, function ($rows) {
@@ -166,3 +166,46 @@ Artisan::command('bookings:complete-ended', function () {
         });
 })->purpose('Complete ended confirmed test bookings');
 Schedule::command('bookings:complete-ended')->everyTenMinutes()->withoutOverlapping();
+
+Artisan::command('restaurants:reconcile', function () {
+    $stripe = app(StripeTestCheckout::class);
+    $controller = app(\App\Http\Controllers\RestaurantBookingController::class);
+    Booking::where('booking_type', 'restaurant')->where('booking_details->restaurant_checkout', true)
+        ->where('status', 'pending')->where('created_at', '<', now()->subMinutes(5))->with('payments')
+        ->chunkById(50, function ($bookings) use ($stripe, $controller) {
+            foreach ($bookings as $booking) {
+                $payment = $booking->payments->firstWhere('provider', 'stripe');
+                if (! $payment) {
+                    continue;
+                }
+                try {
+                    $controller->reconcile($booking->id, $stripe->retrieve($payment->provider_payment_id), $stripe);
+                } catch (Throwable $e) {
+                    $this->warn('Restaurant payment needs review #'.$booking->id);
+                }
+            }
+        });
+})->purpose('Verify pending restaurant payment sessions');
+Schedule::command('restaurants:reconcile')->everyFiveMinutes()->withoutOverlapping();
+
+Artisan::command('websites:reconcile-payments', function () {
+    $stripe = app(StripeTestCheckout::class);
+    $ctl = app(\App\Http\Controllers\WebsitePaymentController::class);
+    DB::table('website_checkout_payments')->where('status', 'pending')->whereNotNull('session_id')
+        ->where('created_at', '<', now()->subMinutes(5))->chunkById(50, function ($rows) use ($stripe, $ctl) {
+            foreach ($rows as $row) {
+                try {
+                    $ctl->reconcile($stripe->retrieve($row->session_id), $stripe);
+                } catch (Throwable $e) {
+                    $this->warn('Website payment needs review #'.$row->id);
+                }
+            }
+        });
+})->purpose('Verify pending website renewal payments');
+Schedule::command('websites:reconcile-payments')->everyFiveMinutes()->withoutOverlapping();
+
+Artisan::command('hotels:translate {--limit=5}', function () {
+    $count = \App\Support\HotelPresentation::work((int) $this->option('limit'));
+    $this->info('Processed '.$count.' hotel translation entries.');
+})->purpose('Translate queued hotel supplier descriptions and labels');
+Schedule::command('hotels:translate')->everyFiveMinutes()->withoutOverlapping();

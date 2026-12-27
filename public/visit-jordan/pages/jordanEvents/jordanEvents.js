@@ -4,44 +4,47 @@
 const jeEvents = Array.isArray(window.visitJordanEvents) ? window.visitJordanEvents : [];
 const jeTrendingIds = jeEvents.filter(e=>e.trending&&e.isUpcoming).slice(0,8).map(e=>e.id);
 const jeById = new Map(jeEvents.map(event => [event.id, event]));
-const jeProvinceLabels = {Amman: "Amman", Aqaba: "Aqaba", Maan: "Ma'an"};
+const jeLocale = document.documentElement.lang || 'en';
+const jeT = (key, params = {}) => Object.entries(params).reduce((text,[name,value])=>text.replace(':'+name,String(value)),window.vjEventTranslations?.[key] || key);
+const jePlace = event => [event.place,jeT('Jordan')].filter(Boolean).join(jeLocale==='ar'?'، ':', ');
 const jeElement = id => document.getElementById(id);
 const jeDate = value => value ? new Date(value + "T12:00:00") : null;
 const jeEscape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 
 function jeBadge(event) {
- if(!event.start) return '<div class="jeDateBadge jeDateTbd"><span>TBD</span><small>Date</small></div>';
+ if(!event.start) return `<div class="jeDateBadge jeDateTbd"><span>${jeEscape(jeT('TBD'))}</span><small>${jeEscape(jeT('Date'))}</small></div>`;
  const start=jeDate(event.start), end=jeDate(event.end);
- const beginning=`<span>${String(start.getDate()).padStart(2,'0')}</span><small>${start.toLocaleString('en-US',{month:'short'})}</small>`;
+ const beginning=`<span>${String(start.getDate()).padStart(2,'0')}</span><small>${start.toLocaleString(jeLocale,{month:'short'})}</small>`;
  if(event.start===event.end) return `<div class="jeDateBadge">${beginning}</div>`;
- return `<div class="jeDateBadge">${beginning}<em>to</em><span>${String(end.getDate()).padStart(2,'0')}</span><small>${end.toLocaleString('en-US',{month:'short'})}</small></div>`;
+ return `<div class="jeDateBadge">${beginning}<em>${jeEscape(jeT('to'))}</em><span>${String(end.getDate()).padStart(2,'0')}</span><small>${end.toLocaleString(jeLocale,{month:'short'})}</small></div>`;
 }
 function jeEventCard(event) {
- return `<a class="jeEventCard" href="/events/details?id=${encodeURIComponent(event.id)}" aria-label="Explore ${jeEscape(event.title)}">
- <div class="jeCardPicture"><img src="${jeEscape(event.image)}" alt="${jeEscape(event.title)} event poster" loading="lazy" decoding="async">${jeBadge(event)}</div>
- <div class="jeCardInfo"><p class="jeCardPlace"><span aria-hidden="true">⌖</span> ${jeEscape(event.place)}, Jordan</p><h3>${jeEscape(event.title)}</h3><p class="jeCardSummary">${jeEscape(event.summary)}</p><div class="jeCardTags">${event.categories.map(c=>`<span>${jeEscape(c)}</span>`).join("")}</div><span class="jeCardExplore">View event details <span aria-hidden="true">↗</span></span></div>
+ return `<a class="jeEventCard" href="/events/details?id=${encodeURIComponent(event.id)}" aria-label="${jeEscape(jeT('Explore :title',{title:event.title}))}">
+ <div class="jeCardPicture"><img src="${jeEscape(event.image)}" alt="${jeEscape(jeT(':title event poster',{title:event.title}))}" loading="lazy" decoding="async">${jeBadge(event)}</div>
+ <div class="jeCardInfo"><p class="jeCardPlace"><span aria-hidden="true">⌖</span> ${jeEscape(jePlace(event))}</p><h3>${jeEscape(event.title)}</h3><p class="jeCardSummary">${jeEscape(event.summary)}</p><div class="jeCardTags">${event.categories.map(c=>`<span>${jeEscape(c)}</span>`).join("")}</div><span class="jeCardExplore">${jeEscape(jeT('View event details'))} <span aria-hidden="true">↗</span></span></div>
  </a>`;
 }
 
 function jeInitHero(){
  const host=jeElement('jeHeroSlides');if(!host)return;
  const featured=jeTrendingIds.map(id=>jeById.get(id)).filter(Boolean);
- if(!featured.length) {host.innerHTML='<div class="jeHeroSlide isActive"><img alt=""></div>';host.querySelector('img').src=document.documentElement.dataset.vjFallbackImage || '/images/petra.webp';jeElement('jeHeroEdition').textContent='DISCOVER JORDAN';jeElement('jeHeroPrev').disabled=true;jeElement('jeHeroNext').disabled=true;return;}
+ if(!featured.length) {host.innerHTML='<div class="jeHeroSlide isActive"><img alt=""></div>';host.querySelector('img').src=document.documentElement.dataset.vjFallbackImage || '/images/petra.webp';jeElement('jeHeroEdition').textContent=jeT('DISCOVER JORDAN');jeElement('jeHeroPrev').disabled=true;jeElement('jeHeroNext').disabled=true;return;}
  host.innerHTML=featured.map((event,i)=>`<div class="jeHeroSlide ${i===0?'isActive':''}" aria-hidden="${i!==0}"><img src="${jeEscape(event.image)}" alt="" ${i===0?'fetchpriority="high"':''}></div>`).join('');
- const dots=jeElement('jeHeroProgress');dots.innerHTML=featured.map((event,i)=>`<button type="button" class="jeHeroDot ${i===0?'isActive':''}" data-slide="${i}" aria-label="Show ${jeEscape(event.title)}" aria-current="${i===0}"><span></span></button>`).join('');
+ const dots=jeElement('jeHeroProgress');dots.innerHTML=featured.map((event,i)=>`<button type="button" class="jeHeroDot ${i===0?'isActive':''}" data-slide="${i}" aria-label="${jeEscape(jeT('Show :title',{title:event.title}))}" aria-current="${i===0}"><span></span></button>`).join('');
  let active=0,timer=null;
  function showSlide(index){
   active=(index+featured.length)%featured.length;const event=featured[active];
   host.querySelectorAll('.jeHeroSlide').forEach((slide,i)=>{slide.classList.toggle('isActive',i===active);slide.setAttribute('aria-hidden',String(i!==active));});
   dots.querySelectorAll('.jeHeroDot').forEach((dot,i)=>{dot.classList.toggle('isActive',i===active);dot.setAttribute('aria-current',String(i===active));});
-  jeElement('jeHeroEdition').textContent=`${String(active+1).padStart(2,'0')} / ${String(featured.length).padStart(2,'0')}    FEATURED EVENT`;
+  jeElement('jeHeroEdition').textContent=`${String(active+1).padStart(2,'0')} / ${String(featured.length).padStart(2,'0')}    ${jeT('FEATURED EVENT')}`;
   jeElement('jeHeroTitle').textContent=event.title;jeElement('jeHeroText').textContent=event.summary;jeElement('jeHeroDate').textContent='◷  '+event.date;
-  jeElement('jeHeroLocation').textContent='⌖  '+event.place+', Jordan';
+  jeElement('jeHeroLocation').textContent='⌖  '+jePlace(event);
   jeElement('jeHeroLink').href='/events/details?id='+encodeURIComponent(event.id);
  }
  function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
  function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>showSlide(active+1),5000);}
  function move(amount){showSlide(active+amount);start();}
+ jeElement('jeHeroPrev').textContent=jeLocale==='ar'?'→':'←';jeElement('jeHeroNext').textContent=jeLocale==='ar'?'←':'→';
  jeElement('jeHeroPrev').addEventListener('click',()=>move(-1));jeElement('jeHeroNext').addEventListener('click',()=>move(1));
  dots.addEventListener('click',e=>{const btn=e.target.closest('[data-slide]');if(btn){showSlide(Number(btn.dataset.slide));start();}});
  const hero=jeElement('featuredEvents');hero.addEventListener('mouseenter',stop);hero.addEventListener('mouseleave',start);hero.addEventListener('focusin',stop);hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget))start();});
@@ -84,7 +87,7 @@ function jeInitListing(){
   grid.innerHTML=visible.map(jeEventCard).join('');
   jeElement('jeResultsCount').textContent=String(matchesList.length).padStart(2,'0');
   jeElement('jeEmptyState').hidden=matchesList.length>0;
-  const nav=jeElement('jePagination');nav.innerHTML=pages>1?`<button type="button" data-page="prev" ${state.page===1?'disabled':''} aria-label="Previous page">←</button>${Array.from({length:pages},(_,i)=>`<button type="button" data-page="${i+1}" class="${state.page===i+1?'isCurrent':''}" aria-label="Page ${i+1}" aria-current="${state.page===i+1?'page':'false'}">${String(i+1).padStart(2,'0')}</button>`).join('')}<button type="button" data-page="next" ${state.page===pages?'disabled':''} aria-label="Next page">→</button>`:'';
+  const nav=jeElement('jePagination');nav.innerHTML=pages>1?`<button type="button" data-page="prev" ${state.page===1?'disabled':''} aria-label="${jeEscape(jeT('Previous page'))}">←</button>${Array.from({length:pages},(_,i)=>`<button type="button" data-page="${i+1}" class="${state.page===i+1?'isCurrent':''}" aria-label="${jeEscape(jeT('Page :page',{page:i+1}))}" aria-current="${state.page===i+1?'page':'false'}">${String(i+1).padStart(2,'0')}</button>`).join('')}<button type="button" data-page="next" ${state.page===pages?'disabled':''} aria-label="${jeEscape(jeT('Next page'))}">→</button>`:'';
  }
  jeElement('jeSearch').addEventListener('input',e=>{state.search=e.target.value;state.page=1;render();});
  for(const name of ['location','category'])document.querySelectorAll(`[name="${name}"]`).forEach(input=>input.addEventListener('change',()=>{const set=state[name];input.checked?set.add(input.value):set.delete(input.value);state.page=1;render();}));
@@ -100,14 +103,14 @@ function jeInitDetails(){
  if(!jeElement('jeEventDetails'))return;
  const requested=new URLSearchParams(window.location.search).get('id');
  const event=jeById.get(requested);
- if(!event){document.title='Event not found | Visit Jordan';jeElement('jeDetailTitle').textContent='Event not found';jeElement('jeDetailIntro').textContent='This event could not be found. Please return to the full event listing.';jeElement('jeDetailDescription').textContent='Choose a different event from the Jordan Events page.';jeElement('jeDetailHeroImage').hidden=true;jeElement('jeDetailPhoto').hidden=true;document.querySelector('.jeDetailBooking').hidden=true;return;}
- document.title=event.title+' | Visit Jordan';
- const fields={jeDetailTitle:event.title,jeDetailIntro:event.summary,jeDetailCategory:event.category,jeDetailLocationChip:event.place+', Jordan',jeDetailDescription:event.description,jeDetailDate:event.date,jeDetailPlace:event.place+', Jordan',jeDetailGovernorate:event.governorateLabel,jeDetailType:event.categories.join(" · ")};
+ if(!event){document.title=jeT('Event not found')+' | '+jeT('Visit Jordan');jeElement('jeDetailTitle').textContent=jeT('Event not found');jeElement('jeDetailIntro').textContent=jeT('This event could not be found. Please return to the full event listing.');jeElement('jeDetailDescription').textContent=jeT('Choose a different event from the Jordan Events page.');jeElement('jeDetailHeroImage').hidden=true;jeElement('jeDetailPhoto').hidden=true;document.querySelector('.jeDetailBooking').hidden=true;return;}
+ document.title=event.title+' | '+jeT('Visit Jordan');
+ const fields={jeDetailTitle:event.title,jeDetailIntro:event.summary,jeDetailCategory:event.category,jeDetailLocationChip:jePlace(event),jeDetailDescription:event.description,jeDetailDate:event.date,jeDetailPlace:jePlace(event),jeDetailGovernorate:event.governorateLabel,jeDetailType:event.categories.join(" · ")};
  for(const [id,value] of Object.entries(fields))jeElement(id).textContent=value;
  jeElement('jeDetailHeroImage').src=event.image;jeElement('jeDetailHeroImage').alt=event.title;
- jeElement('jeDetailPhoto').src=event.image;jeElement('jeDetailPhoto').alt=event.title+' event image';
- const note=jeElement('jeDetailNotice');note.hidden=!event.notice;if(event.notice)note.textContent='Please note: '+event.notice;
- const official=jeElement('jeOfficialLink');if(event.officialUrl){official.hidden=false;official.href=event.officialUrl;official.textContent=event.officialUrl.includes('andrea')?'Artist’s event page ↗':event.officialUrl.includes('arij')?'Official registration ↗':'Official event information ↗';}
+ jeElement('jeDetailPhoto').src=event.image;jeElement('jeDetailPhoto').alt=jeT(':title event image',{title:event.title});
+ const note=jeElement('jeDetailNotice');note.hidden=!event.notice;if(event.notice)note.textContent=jeT('Please note:')+' '+event.notice;
+ const official=jeElement('jeOfficialLink');if(event.officialUrl){official.hidden=false;official.href=event.officialUrl;official.textContent=event.officialUrl.includes('andrea')?jeT('Artist’s event page ↗'):event.officialUrl.includes('arij')?jeT('Official registration ↗'):jeT('Official event information ↗');}
  const related=jeEvents.filter(item=>item.id!==event.id && item.start && (item.governorate===event.governorate || item.category===event.category)).slice(0,3);jeElement('jeRelatedEvents').innerHTML=related.map(jeEventCard).join('');
 }
 

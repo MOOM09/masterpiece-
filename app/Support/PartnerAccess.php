@@ -35,7 +35,7 @@ class PartnerAccess
 
     public static function bookings(Owner $owner)
     {
-        return Booking::query()->where('booking_source', 'local')->where('partner_owner_id', $owner->id);
+        return OwnerWorkspace::scope(Booking::query()->where('booking_source', 'local')->where('partner_owner_id', $owner->id), $owner);
     }
 
     public static function money($payments): array

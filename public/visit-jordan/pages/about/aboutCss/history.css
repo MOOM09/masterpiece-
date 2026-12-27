@@ -339,7 +339,7 @@
     position: absolute;
     top: 13px;
     bottom: 15px;
-    left: 32%;
+    inset-inline-start: 32%;
     width: 1px;
     background: #bca8a6;
 }
@@ -355,14 +355,15 @@
 .historyTimelineDate {
     font: 500 clamp(18px,2.1vw,28px)/1.35 Georgia,serif;
     color: var(--historyBlue);
-    text-align: right;
-    padding: 0 30px 0 10px;
+    text-align: end;
+    padding-block: 0;
+    padding-inline: 10px 30px;
 }
 
 .historyTimelineDot {
     width: 12px;
     height: 12px;
-    margin-left: -6px;
+    margin-inline-start: -6px;
     margin-top: 9px;
     background: var(--historyCream);
     border: 3px solid var(--historyRed);
@@ -372,7 +373,8 @@
 }
 
 .historyTimelineDetail {
-    padding: 0 0 6px 12px;
+    padding-block: 0 6px;
+    padding-inline-start: 12px;
 }
 
 .historyTimelineDetail h3 {
@@ -1002,7 +1004,7 @@
         margin-top: 45px;
     }
     .historyTimeline:before {
-        left: 7px;
+        inset-inline-start: 7px;
     }
     .historyTimelineItem {
         position: relative;
@@ -1012,7 +1014,7 @@
     }
     .historyTimelineDate {
         grid-column: 2;
-        text-align: left;
+        text-align: start;
         padding: 0;
         margin-bottom: 5px;
         font-size: 18px;
@@ -1020,7 +1022,7 @@
     }
     .historyTimelineDot {
         position: absolute;
-        left: 2px;
+        inset-inline-start: 2px;
         margin: 8px 0 0;
     }
     .historyTimelineDetail {

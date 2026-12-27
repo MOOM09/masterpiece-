@@ -41,9 +41,20 @@ class Restaurant extends Model
             'latitude' => 'decimal:7',
             'longitude' => 'decimal:7',
             'average_meal_price' => 'decimal:3',
+            'reservation_price' => 'decimal:3',
+            'reservation_capacity' => 'integer',
+            'reservation_slots' => 'array',
             'images' => 'array',
             'is_active' => 'boolean',
         ];
+    }
+
+    public const RESERVATION_SLOTS = ['12:00', '14:00', '16:00', '18:00', '20:00'];
+
+    public function acceptsReservations(): bool
+    {
+        return $this->owner_id && ! $this->external_provider && ! $this->external_id && $this->reservation_price > 0
+            && $this->reservation_capacity > 0 && ! empty($this->reservation_slots);
     }
 
     public function owner()

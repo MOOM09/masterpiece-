@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Owner Website Management</title>
-</head>
-<body>
-    <a href="{{ url('/admin') }}">Admin Dashboard</a>
-    <h1>Owner Websites</h1>
-
+@extends('admin.layout', ['section' => 'dashboard'])
+@section('admin_title', __('Website Studio'))
+@section('content')
+<div class="ad-heading"><div><h1>{{ __('Owner Websites') }}</h1><p>{{ __('Owner Website Management') }}</p></div></div>
+<div class="ad-studio">
     @if(session('success'))
         <p>{{ session('success') }}</p>
     @endif
@@ -17,32 +11,32 @@
         <p>{{ $error }}</p>
     @endforeach
 
-    <form method="GET">
-        <input name="search" value="{{ request('search') }}" placeholder="Search websites">
+    <form method="GET" class="ad-studio-filter">
+        <input name="search" value="{{ request('search') }}" placeholder="{{ __('Search websites') }}">
         <select name="status">
-            <option value="">All statuses</option>
+            <option value="">{{ __('All statuses') }}</option>
             @foreach(['active', 'disabled', 'published', 'expired'] as $status)
                 <option value="{{ $status }}" @selected(request('status') === $status)>
-                    {{ ucfirst($status) }}
+                    {{ __(ucfirst($status)) }}
                 </option>
             @endforeach
         </select>
-        <button type="submit">Search</button>
+        <button type="submit">{{ __('Search') }}</button>
     </form>
 
     @forelse($websites as $website)
-        <article>
+        <article class="ad-card ad-site-card">
             <h2>{{ $website->name }}</h2>
-            <p>Owner: {{ $website->owner->business_name }}</p>
-            <p>Status: {{ $website->is_active ? 'Enabled' : 'Disabled' }}</p>
-            <p>Publication: {{ $website->is_published ? 'Published' : 'Unpublished' }}</p>
-            <p>Trial ends: {{ $website->trial_ends_at?->format('Y-m-d') ?? 'Not started' }}</p>
-            <p>Paid until: {{ $website->paid_until?->format('Y-m-d') ?? 'Not renewed' }}</p>
-            <p>Subscription: {{ $website->hasValidSubscription() ? 'Valid' : 'Inactive' }}</p>
+            <p>{{ __('Owner') }}: {{ $website->owner->business_name }}</p>
+            <p>{{ __('Status') }}: {{ $website->is_active ? __('Enabled') : __('Disabled') }}</p>
+            <p>{{ __('Publication') }}: {{ $website->is_published ? __('Published') : __('Unpublished') }}</p>
+            <p>{{ __('Trial ends') }}: {{ $website->trial_ends_at?->format('Y-m-d') ?? __('Not started') }}</p>
+            <p>{{ __('Paid until') }}: {{ $website->paid_until?->format('Y-m-d') ?? __('Not renewed') }}</p>
+            <p>{{ __('Subscription') }}: {{ $website->hasValidSubscription() ? __('Valid') : __('Inactive') }}</p>
 
             <form method="POST" action="{{ route('admin.owner-sites.toggle', $website->id) }}">
                 @csrf
-                <button type="submit">{{ $website->is_active ? 'Disable' : 'Enable' }}</button>
+                <button type="submit">{{ $website->is_active ? __('Disable') : __('Enable') }}</button>
             </form>
 
             @if($website->trial_started_at)
@@ -51,25 +45,25 @@
                     <select name="months" required>
                         @foreach($plans as $plan)
                             <option value="{{ $plan['months'] }}">
-                                {{ $plan['name'] }} - ${{ $plan['price'] }} {{ $currency }}
+                                {{ __($plan['name']) }} - ${{ $plan['price'] }} {{ $currency }}
                             </option>
                         @endforeach
                     </select>
 
                     <label>
                         <input type="checkbox" name="payment_confirmed" value="1" required>
-                        Payment received and verified
+                        {{ __('Payment received and verified') }}
                     </label>
 
-                    <button type="submit">Renew subscription</button>
+                    <button type="submit">{{ __('Renew subscription') }}</button>
                 </form>
             @endif
         </article>
-        <hr>
+
     @empty
-        <p>No websites found.</p>
+        <p>{{ __('No websites found.') }}</p>
     @endforelse
 
-    {{ $websites->links() }}
-</body>
-</html>
+    @include('public.partials.pagination',['paginator'=>$websites])
+</div>
+@endsection

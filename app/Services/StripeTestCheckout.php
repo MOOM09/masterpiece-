@@ -35,6 +35,9 @@ class StripeTestCheckout
 
     public function create(array $parameters, string $key): array
     {
+        unset($parameters['payment_method_types']);
+        $parameters['allowed_payment_method_types'] = ['card'];
+
         return $this->request('POST', '/v1/checkout/sessions', $parameters, $key);
     }
 
@@ -67,19 +70,32 @@ class StripeTestCheckout
             if ($key) {
                 $client = $client->withHeaders(['Idempotency-Key' => $key]);
             }
-            $response = $method === 'POST' ? $client->post($path, $data) : $client->get($path);
+            $response = $method === 'POST' ? $client->withBody(http_build_query($data, "", "&", PHP_QUERY_RFC3986), "application/x-www-form-urlencoded")->post($path) : $client->get($path);
         } catch (ConnectionException $e) {
             throw new HttpException(503, 'Stripe is temporarily unavailable. Please try again.');
         }
         $result = $response->json();
+        if (! $response->successful()) {
+            // Record diagnostic codes only; never log credentials or passenger data.
+            \Illuminate\Support\Facades\Log::warning('Stripe test request rejected', [
+                'status' => $response->status(),
+                'type' => data_get($result, 'error.type'),
+                'code' => data_get($result, 'error.code'),
+                'param' => data_get($result, 'error.param'),
+                'request_id' => $response->header('Request-Id'),
+            ]);
+        }
         abort_unless($response->successful() && is_array($result) && (($result['livemode'] ?? null) === false || ($path === '/v1/refunds' && ! array_key_exists('livemode', $result) && ($result['object'] ?? '') === 'refund')), 503, 'Stripe test checkout could not be completed.');
 
         return $result;
     }
 
-    public function validWebhook(string $body, string $signature, bool $hotel = false, bool $program = false, bool $guide = false, bool $localFlight = false): bool
+    public function validWebhook(string $body, string $signature, bool $hotel = false, bool $program = false, bool $guide = false, bool $localFlight = false, bool $restaurant = false): bool
     {
         $secret = $localFlight ? (config('services.stripe.local_flight_webhook_secret') ?: config('services.stripe.webhook_secret')) : ($guide ? (config('services.stripe.guide_webhook_secret') ?: config('services.stripe.webhook_secret')) : ($program ? (config('services.stripe.program_webhook_secret') ?: config('services.stripe.webhook_secret')) : ($hotel ? (config('services.stripe.hotel_webhook_secret') ?: config('services.stripe.webhook_secret')) : config('services.stripe.webhook_secret'))));
+        if ($restaurant) {
+            $secret = config('services.stripe.restaurant_webhook_secret') ?: config('services.stripe.webhook_secret');
+        }
         if (! is_string($secret) || ! str_starts_with($secret, 'whsec_')) {
             return false;
         }

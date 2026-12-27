@@ -63,6 +63,11 @@ class User extends Authenticatable
     // Verification Method
     public function isFullyVerified(): bool
     {
+         // TODO: Restore mandatory traveler OTP verification after the demo.
+        if (app()->environment('local') && $this->isUser()) {
+            return true;
+        }
+
         return $this->email_verified_at !== null
             && $this->phone_verified_at !== null;
     }

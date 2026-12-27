@@ -30,6 +30,8 @@ return [
 
     'max_section_images' => 5,
 
+    'templates' => ['luxury' => 'Luxury Hotel', 'modern' => 'Modern Hotel', 'elegant' => 'Elegant Restaurant', 'traditional' => 'Traditional Restaurant'],
+
     'themes' => [
         'forest',
         'sand',

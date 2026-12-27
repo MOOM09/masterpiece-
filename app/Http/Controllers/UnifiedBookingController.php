@@ -59,6 +59,9 @@ class UnifiedBookingController extends Controller
         $this->own($r, $booking);
         $r->validate(['accept' => 'accepted']);
         abort_unless(BookingPolicy::canCancel($booking), 409, __('Full refund requires at least 48 hours before departure.'));
+        if ($booking->booking_type === 'restaurant' && ($booking->booking_details['restaurant_checkout'] ?? false) === true) {
+            return app(RestaurantBookingController::class)->cancel($r, $booking, $stripe);
+        }
         if ($booking->booking_type === 'hotel') {
             return app(HotelBookingController::class)->preview($r, $booking, $hotelbeds, $stripe);
         }

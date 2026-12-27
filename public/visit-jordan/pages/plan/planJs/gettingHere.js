@@ -3,6 +3,8 @@
 (() => {
     const form = document.getElementById('flightSearchForm');
     if (!form) return;
+    const messages = JSON.parse(document.getElementById('flightTranslations').textContent);
+    const tr = (key, values = {}) => (messages[key] || key).replace(/:([a-z]+)/g, (match, name) => Object.hasOwn(values, name) ? String(values[name]) : match);
     const get = id => document.getElementById(id);
     const status = get('flightStatus');
     const results = get('flightResults');
@@ -51,8 +53,8 @@
     swap.addEventListener('click', () => {
         const outbound = form.elements.direction.value === 'inbound';
         form.elements.direction.value = outbound ? 'outbound' : 'inbound';
-        get('flightWorldLabel').textContent = outbound ? 'TO' : 'FROM';
-        get('flightJordanLabel').textContent = outbound ? 'FROM' : 'TO';
+        get('flightWorldLabel').textContent = outbound ? tr('TO') : tr('FROM');
+        get('flightJordanLabel').textContent = outbound ? tr('FROM') : tr('TO');
         get('flightRouteFields').replaceChildren(outbound ? get('flightJordanField') : get('flightWorldField'), swap, outbound ? get('flightWorldField') : get('flightJordanField'));
     });
 
@@ -61,9 +63,9 @@
         const headers = { Accept: 'application/json', 'Content-Type': 'application/json', ...options.headers };
         if (csrfToken) headers['X-CSRF-TOKEN'] = csrfToken;
         const response = await fetch(url, { ...options, credentials: 'same-origin', headers });
-        if (response.status === 419) throw new Error('Your session has expired. Refresh this page and search again.');
+        if (response.status === 419) throw new Error(tr('Your session has expired. Refresh this page and search again.'));
         const body = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(Object.values(body.errors || {}).flat()[0] || body.message || 'Unable to load flights. Try again.');
+        if (!response.ok) throw new Error(Object.values(body.errors || {}).flat()[0] || body.message || tr('Unable to load flights. Try again.'));
         return body.data;
     }
     const duration = value => {
@@ -72,29 +74,29 @@
     };
     const durationText = value => {
         const n = duration(value);
-        return n === null ? 'Duration unavailable' : Math.floor(n / 60) + 'h ' + n % 60 + 'm';
+        return n === null ? tr('Duration unavailable') : tr(':hours h :minutes m', {hours: Math.floor(n / 60), minutes: n % 60});
     };
     const totalDuration = offer => offer.slices.reduce((sum, slice) => sum + (duration(slice.duration) ?? Infinity), 0);
     const dateTime = value => value ? value.replace('T', ' ').slice(0, 16) : '—';
     const stopCount = slice => Math.max(0, slice.segments.length - 1) + slice.segments.reduce((sum, s) => sum + (s.technical_stops || 0), 0);
     const price = offer => offer.total_currency + ' ' + offer.total_amount;
-    const condition = value => value === true ? 'Allowed (fees may apply)' : value === false ? 'Not allowed' : 'Not specified';
+    const condition = value => value === true ? tr('Allowed (fees may apply)') : value === false ? tr('Not allowed') : tr('Not specified');
     function sliceRow(slice, index, detailed = false) {
         const row = node('div', null, 'flightSlice');
         const first = slice.segments[0];
         const last = slice.segments.at(-1);
         const n = stopCount(slice);
-        row.append(node('span', index === 0 ? 'Outbound' : 'Return', 'flightSmallLabel'));
+        row.append(node('span', index === 0 ? tr('Outbound') : tr('Return'), 'flightSmallLabel'));
         row.append(node('strong', slice.origin + ' → ' + slice.destination));
         row.append(node('span', dateTime(first?.departing_at) + ' → ' + dateTime(last?.arriving_at)));
-        row.append(node('span', durationText(slice.duration) + ' · ' + (n ? n + ' stop' + (n > 1 ? 's' : '') : 'Nonstop')));
+        row.append(node('span', durationText(slice.duration) + ' · ' + (n ? tr(':count stop(s)', {count: n}) : tr('Nonstop'))));
         if (slice.fare) row.append(node('span', slice.fare, 'flightSmallLabel'));
         if (detailed) {
             for (const segment of slice.segments) {
                 const detail = node('div', null, 'flightSegment');
                 detail.append(node('strong', (segment.carrier || '') + ' ' + (segment.flight_number || '')));
                 detail.append(node('span', segment.origin + ' → ' + segment.destination + ' · ' + dateTime(segment.departing_at) + ' → ' + dateTime(segment.arriving_at)));
-                if (segment.baggage?.length) detail.append(node('span', 'Baggage (first passenger): ' + segment.baggage.map(b => b.quantity + ' ' + b.type.replaceAll('_', ' ')).join(', ')));
+                if (segment.baggage?.length) detail.append(node('span', tr('Baggage (first passenger):') + ' ' + segment.baggage.map(b => b.quantity + ' ' + b.type.replaceAll('_', ' ')).join(', ')));
                 row.append(detail);
             }
         }
@@ -109,10 +111,10 @@
         }
         name.append(node('strong', offer.airline));
         const cost = node('div', null, 'flightCost');
-        cost.append(node('strong', price(offer)), node('span', 'Total for ' + offer.passenger_count + ' adult(s)'));
+        cost.append(node('strong', price(offer)), node('span', tr('Total for :count adult(s)', {count: offer.passenger_count})));
         header.append(name, cost);
         article.append(header, ...offer.slices.map((s, i) => sliceRow(s, i)));
-        const button = node('button', 'View flight details', 'darkButton');
+        const button = node('button', tr('View flight details'), 'darkButton');
         button.type = 'button';
         button.setAttribute('aria-haspopup', 'dialog');
         button.addEventListener('click', () => openOffer(offer));
@@ -144,8 +146,8 @@
         fields.replaceChildren();
         for (let i = 0; i < count; i++) {
             const fieldset = node('fieldset', null, 'flightPassenger');
-            fieldset.append(node('legend', 'Adult ' + (i + 1)));
-            for (const [key, label] of [['given_name','First name'],['family_name','Last name']]) {
+            fieldset.append(node('legend', tr('Adult :count', {count: i + 1})));
+            for (const [key, label] of [['given_name',tr('First name')],['family_name',tr('Last name')]]) {
                 const wrapper = node('label', label);
                 const input = node('input');
                 input.name = 'passenger_' + i + '_' + key;
@@ -160,7 +162,7 @@
         selected = null;
         if (checkout) checkout.hidden = true;
         if (loginNotice) loginNotice.hidden = true;
-        dialogDetails.replaceChildren(node('p', 'Checking latest offer…'));
+        dialogDetails.replaceChildren(node('p', tr('Checking latest offer…')));
         modalFeedback('');
         if (!dialog.open) dialog.showModal();
         document.body.classList.add('flightModalOpen');
@@ -168,9 +170,9 @@
             const fresh = await request(form.dataset.offerUrl + '/' + encodeURIComponent(offer.id));
             if (version !== revision || !dialog.open) return;
             dialogDetails.replaceChildren(node('h3', fresh.airline + ' · ' + price(fresh)), ...fresh.slices.map((s,i) => sliceRow(s,i,true)),
-                node('p', 'Changes: ' + condition(fresh.conditions.change_allowed) + ' · Refunds: ' + condition(fresh.conditions.refund_allowed)));
-            if (fresh.expires_at) dialogDetails.append(node('p','Offer expires: ' + new Date(fresh.expires_at).toLocaleString(),'flightSmallLabel'));
-            if (fresh.expires_at && Date.parse(fresh.expires_at) <= Date.now()) { modalFeedback('This offer expired. Search again.'); return; }
+                node('p', tr('Changes:') + ' ' + condition(fresh.conditions.change_allowed) + ' · ' + tr('Refunds:') + ' ' + condition(fresh.conditions.refund_allowed)));
+            if (fresh.expires_at) dialogDetails.append(node('p',tr('Offer expires:') + ' ' + new Date(fresh.expires_at).toLocaleString(),'flightSmallLabel'));
+            if (fresh.expires_at && Date.parse(fresh.expires_at) <= Date.now()) { modalFeedback(tr('This offer expired. Search again.')); return; }
             selected = fresh;
             checkoutKey = crypto.randomUUID();
             if (checkout) { passengerFields(fresh.passenger_count); checkout.hidden = false; get('flightPay').disabled = false; }
@@ -190,7 +192,7 @@
             given_name: checkout.elements['passenger_' + i + '_given_name'].value.trim(),
             family_name: checkout.elements['passenger_' + i + '_family_name'].value.trim(),
         }));
-        pay.disabled = true; modalFeedback('Opening secure Stripe test checkout…');
+        pay.disabled = true; modalFeedback(tr('Opening secure Stripe test checkout…'));
         try {
             const data = await request(form.dataset.checkoutUrl, {method:'POST',body:JSON.stringify({
                 offer_id:offer.id, amount:offer.total_amount, currency:offer.total_currency, passengers, checkout_key:checkoutKey
@@ -219,8 +221,8 @@
         minPrice.disabled = maxPrice.disabled = !code;
         get('flightPriceCurrency').textContent = code ? '(' + code + ')' : '';
         get('flightBudgetHint').textContent = code
-            ? 'Total fare for all travelers.'
-            : currencies.length > 1 ? 'Select one currency to filter by price.' : 'No prices available.';
+            ? tr('Total fare for all travelers.')
+            : currencies.length > 1 ? tr('Select one currency to filter by price.') : tr('No prices available.');
     }
     function resetFilters() {
         airline.value = stops.value = maxDuration.value = departureTime.value = refund.value = '';
@@ -272,14 +274,14 @@
         cards.replaceChildren(...filtered.slice(start, end).map(card));
         if (!filtered.length) {
             const empty = node('div', null, 'flightEmpty');
-            empty.append(node('p', invalidBudget ? 'Enter a valid price range: minimum must not exceed maximum.' : 'No matching flight offers. Try adjusting your filters.'));
-            const reset = node('button','Reset filters','flightResetFilters');
-            reset.type = 'button'; reset.addEventListener('click', () => {resetFilters(); render();});
+            empty.append(node('p', invalidBudget ? tr('Enter a valid price range: minimum must not exceed maximum.') : tr('No matching flight offers. Try adjusting your filters.')));
+            const reset = node('button',tr('Reset filters'),'flightResetFilters');
+            reset.type = 'button'; reset.addEventListener('click', () => {resetFilters(); if (!results.hidden) render();});
             if (offers.length) empty.append(reset);
             cards.append(empty);
         }
         pagination.hidden = filtered.length === 0;
-        pageSummary.textContent = filtered.length ? 'Showing ' + (start + 1) + '–' + end + ' of ' + filtered.length + ' offers' : '';
+        pageSummary.textContent = filtered.length ? tr('Showing :start–:end of :total offers', {start: start + 1, end, total: filtered.length}) : '';
         pageButtons.replaceChildren();
         if (totalPages > 1) {
             const addButton = (label, page, disabled = false, active = false) => {
@@ -296,7 +298,7 @@
                 });
                 pageButtons.append(button);
             };
-            addButton('‹ Previous', currentPage - 1, currentPage === 1);
+            addButton(tr('‹ Previous'), currentPage - 1, currentPage === 1);
             for (let p = 1; p <= totalPages; p++) {
                 if (p === 1 || p === totalPages || Math.abs(p-currentPage) <= 2) {
                     addButton(String(p), p, false, p === currentPage);
@@ -306,17 +308,18 @@
                     pageButtons.append(ellipsis);
                 }
             }
-            addButton('Next ›', currentPage + 1, currentPage === totalPages);
+            addButton(tr('Next ›'), currentPage + 1, currentPage === totalPages);
         }
     }
-    function filtersChanged() { currentPage = 1; render(); }
+    function filtersChanged() { currentPage = 1; if (!results.hidden) render(); }
     [airline, stops, sort, maxDuration, departureTime, refund].forEach(el => el.addEventListener('change', filtersChanged));
     [minPrice, maxPrice].forEach(el => el.addEventListener('input', filtersChanged));
     currency.addEventListener('change', () => {
         minPrice.value = maxPrice.value = '';
         updatePriceControls(); filtersChanged();
     });
-    get('flightResetFilters').addEventListener('click', () => {resetFilters(); render();});
+    updatePriceControls();
+    get('flightResetFilters').addEventListener('click', () => {resetFilters(); if (!results.hidden) render();});
     form.addEventListener('submit', async e => {
         e.preventDefault();
         if (submit.disabled) return;
@@ -326,17 +329,25 @@
         data.destination = (outbound ? data.world : data.jordan).toUpperCase();
         delete data.world; delete data.jordan;
         data.adults = Number(data.adults);
-        submit.disabled = true; submit.textContent = 'Searching…'; results.hidden = true; offers = []; cards.replaceChildren();
-        feedback('Searching for flight offers. This may take a moment.');
+        const selectedAirline = airline.value;
+        const selectedCurrency = currency.value;
+        const selectedPriceCurrency = priceCurrency();
+        submit.disabled = true; submit.textContent = tr('Searching…'); results.hidden = true; offers = []; cards.replaceChildren();
+        feedback(tr('Searching for flight offers. This may take a moment.'));
         try {
             offers = await request(form.dataset.searchUrl, { method: 'POST', body: JSON.stringify(data) });
-            airline.replaceChildren(new Option('All airlines', ''), ...[...new Set(offers.map(o => o.airline))].sort().map(name => new Option(name, name)));
+            airline.replaceChildren(new Option(tr('All airlines'), ''), ...[...new Set(offers.map(o => o.airline))].sort().map(name => new Option(name, name)));
             currencies = [...new Set(offers.map(o => o.total_currency))].sort();
-            currency.replaceChildren(new Option('All currencies', ''), ...currencies.map(code => new Option(code,code)));
+            currency.replaceChildren(new Option(tr('All currencies'), ''), ...currencies.map(code => new Option(code,code)));
             get('flightCurrencyField').hidden = currencies.length < 2;
-            resetFilters();
+            if (!Array.from(airline.options).some(option => option.value === selectedAirline)) airline.value = '';
+            else airline.value = selectedAirline;
+            if (currencies.includes(selectedCurrency)) currency.value = selectedCurrency;
+            if (selectedPriceCurrency && selectedPriceCurrency !== priceCurrency()) minPrice.value = maxPrice.value = '';
+            updatePriceControls();
+            currentPage = 1;
             render(); results.hidden = false; feedback('');
         } catch (error) { feedback(error.message); }
-        finally { submit.disabled = false; submit.textContent = 'Search flights'; }
+        finally { submit.disabled = false; submit.textContent = tr('Search flights'); }
     });
 })();

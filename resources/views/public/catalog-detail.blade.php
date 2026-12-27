@@ -1,17 +1,23 @@
 @extends('public.layout')
 @section('title', $card['name'].' | Visit Jordan')
 @section('content')
-<main><section class="vj-catalog-hero"><div><span>DISCOVER JORDAN</span><h1>{{ $card['name'] }}</h1><p>{{ $card['location'] }}</p><a href="{{ route('home') }}" class="vj-back-light">← Visit Jordan</a></div></section>
+<main><section class="vj-catalog-hero vj-photo-cover" data-vj-cover><img class="vj-cover-image" src="{{ $card['image'] }}" alt="" decoding="async" fetchpriority="high"><div><span>{{ __('DISCOVER JORDAN') }}</span><h1>{{ $card['name'] }}</h1><p>{{ $card['location'] }}</p><a href="{{ route('home') }}" class="vj-back-light">{{ __('← Visit Jordan') }}</a></div></section>
 <section class="vj-catalog vj-detail-grid">
-<article><img class="vj-detail-image" src="{{ $card['image'] }}" alt=""><h2>Discover {{ $card['name'] }}</h2><p class="vj-detail-copy">{{ \App\Support\PublicContent::text($item->description) }}</p>
+<article><img class="vj-detail-image" src="{{ $card['image'] }}" alt=""><h2>{{ __('Discover') }} {{ $card['name'] }}</h2><p class="vj-detail-copy">{{ \App\Support\PublicContent::text($item->description) }}</p>
 @if($kind === 'program')
-<h2>Program itinerary</h2>
-@forelse($activities as $activity)<article class="vj-review"><h3>Day {{ $activity->day_number }} · {{ \App\Support\PublicContent::text($activity->name) }}</h3><p class="vj-detail-copy">{{ \App\Support\PublicContent::text($activity->description) }}</p></article>@empty<p>No itinerary published yet.</p>@endforelse
+<h2>{{ __('Program itinerary') }}</h2>
+@forelse($activities as $activity)<article class="vj-review"><h3>{{ __('Day') }} {{ $activity->day_number }} · {{ \App\Support\PublicContent::text($activity->name) }}</h3><p class="vj-detail-copy">{{ \App\Support\PublicContent::text($activity->description) }}</p></article>@empty<p>{{ __('No itinerary published yet.') }}</p>@endforelse
 @endif
 </article>
-<aside class="vj-catalog-card vj-catalog-card-body"><h2>Information</h2><p>{{ $card['detail'] }}</p><p>{{ \App\Support\PublicContent::text($item->address ?? null) }}</p>
-@if($card['url'])<p><a href="{{ $card['url'] }}" target="_blank" rel="noopener noreferrer">More information ↗</a></p>@endif
-@if(in_array($kind,['hotel','restaurant','program']))<p>Online booking is not available yet.</p>@endif
+<aside class="vj-catalog-card vj-catalog-card-body"><h2>{{ __('Information') }}</h2><p>{{ $card['detail'] }}</p><p>{{ \App\Support\PublicContent::text($item->address ?? null) }}</p>
+@if($card['url'])<p><a href="{{ $card['url'] }}" target="_blank" rel="noopener noreferrer">{{ __('More information ↗') }}</a></p>@endif
+@if($kind === 'restaurant' && $item->acceptsReservations())
+    @include('public.partials.restaurant-reservation', ['restaurant' => $item])
+@elseif($kind === 'hotel')
+    <a class="vj-home-booking-cta" href="{{ route('public.catalog.hotels', ['city' => in_array($item->governorate?->slug, ['amman','aqaba','maan'], true) ? $item->governorate->slug : 'amman']) }}">{{ __('Find hotels') }} <span class="vj-direction-arrow" aria-hidden="true">→</span></a>
+@elseif($kind === 'restaurant')
+    <p>{{ __('Online booking is not available yet.') }}</p>
+@endif
 </aside></section>
 @auth
     @if(!auth()->user()->isAdmin() && auth()->user()->is_active && auth()->user()->isFullyVerified() && in_array($kind, ['hotel', 'restaurant', 'place'], true))
@@ -32,9 +38,9 @@
     @endif
 @endauth
 
-@if($reviews)<section class="vj-catalog"><h2>Traveler reviews</h2>@forelse($reviews as $review)<article class="vj-review">
+@if($reviews)<section class="vj-catalog"><h2>{{ __('Traveler reviews') }}</h2>@forelse($reviews as $review)<article class="vj-review">
 @include('public.partials.translated-review',['review'=>$review])
-</article>@empty<p>No published reviews yet.</p>@endforelse
+</article>@empty<p>{{ __('No published reviews yet.') }}</p>@endforelse
 @include('public.partials.pagination',['paginator'=>$reviews])</section>@endif
 </main>
 @endsection
