@@ -1,0 +1,30 @@
+/* 26A2: public typography, using existing local fonts. */
+body.vj-public {
+    --vj-type-body: Arial, Helvetica, sans-serif;
+    --vj-type-heading: "Jordan Serif", Georgia, serif;
+    --vj-type-small: 0.875rem;
+    --vj-type-copy: 1rem;
+    font-family: var(--vj-type-body) !important;
+    font-size: var(--vj-type-copy);
+    line-height: 1.65;
+}
+html[lang="ar"] body.vj-public {
+    --vj-type-body: "Jordan Arabic", Tahoma, Arial, sans-serif;
+    --vj-type-heading: var(--vj-type-body);
+    line-height: 1.85;
+}
+body.vj-public :is(h1,h2,h3,h4,h5,h6) {
+    font-family: var(--vj-type-heading) !important;
+    letter-spacing: normal;
+    line-height: 1.25;
+}
+body.vj-public :is(p,li,label,button,input,select,textarea,.navLinks,.footerColumn) {
+    font-family: var(--vj-type-body) !important;
+}
+body.vj-public :is(p,li) { line-height: 1.65; }
+html[lang="ar"] body.vj-public :is(p,li) { line-height: 1.85; }
+html[lang="ar"] body.vj-public :is(h1,h2,h3,h4,h5,h6) { line-height: 1.45; }
+body.vj-public :is(button,input,select,textarea) { letter-spacing: normal; }
+body.vj-public :is(.citySectionIntro p,.cityCarouselLandmark p,.cityCarouselDescription) {
+    font-size: var(--vj-type-small);
+}
