@@ -1,0 +1,29 @@
+/* 26A4: shared public form controls, excluding custom chips and hidden inputs. */
+body.vj-public {
+    --vj-field-height: 44px;
+    --vj-field-radius: 8px;
+    --vj-field-border: #d8d1c8;
+}
+body.vj-public :is(.vj-hotel-fields,.vj-hotel-guest,.vj-hotel-price-filter,.vj-catalog-search,.vj-filters,.flightField,.flightPassenger,.flightFilterField,.sortBox) :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),select,textarea) {
+    box-sizing: border-box;
+    min-height: var(--vj-field-height);
+    border: 1px solid var(--vj-field-border);
+    border-radius: var(--vj-field-radius);
+    background-color: #fff;
+    color: #27231e;
+    font-size: .9375rem;
+    line-height: 1.4;
+    padding-inline: 12px;
+}
+body.vj-public :is(.vj-hotel-fields,.vj-hotel-guest,.vj-hotel-price-filter,.vj-catalog-search,.vj-filters,.flightField,.flightPassenger,.flightFilterField,.sortBox) :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),select,textarea):focus {
+    border-color: var(--vj-red, #9b1b30);
+    outline: 2px solid var(--vj-red, #9b1b30);
+    outline-offset: 1px;
+}
+body.vj-public :is(.vj-hotel-fields,.vj-hotel-guest,.vj-hotel-price-filter,.vj-catalog-search,.vj-filters,.flightField,.flightPassenger,.flightFilterField,.sortBox) :is(input,select,textarea)[aria-invalid="true"] {
+    border-color: #b42318;
+}
+body.vj-public :is(.vj-hotel-fields,.vj-hotel-guest,.vj-hotel-price-filter,.vj-catalog-search,.vj-filters,.flightField,.flightPassenger,.flightFilterField,.sortBox) :is(input,select,textarea):disabled {
+    background-color: #f3f0eb;
+    cursor: not-allowed;
+}

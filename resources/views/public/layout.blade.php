@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="{{ asset('css/visit-design.css') }}?v=26a1">
 <link rel="stylesheet" href="{{ asset('css/visit-typography.css') }}?v=26a2">
 <link rel="stylesheet" href="{{ asset('css/visit-buttons.css') }}?v=26a3">
+<link rel="stylesheet" href="{{ asset('css/visit-fields.css') }}?v=26a4">
 <script defer src="{{ asset('js/visit-design.js') }}"></script>
 </head>
 <body class="vj-public">
