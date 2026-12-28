@@ -47,12 +47,18 @@ class RestaurantStripeCheckoutTest extends TestCase
         $b = Booking::firstOrFail();
         $this->assertSame('pending', $b->status);
         $this->assertSame((int) $restaurant->owner_id, (int) $b->partner_owner_id);
-        Http::assertSent(fn (Request $r) => (int) data_get($r->data(), 'line_items.0.price_data.unit_amount') === 20000);
+        Http::assertSent(fn (Request $r) => (int) data_get($r->data(), 'line_items.0.price_data.unit_amount') === 2821);
+        Http::assertSent(function (Request $r): bool {
+            parse_str($r->body(), $form);
+
+            return ($form['allowed_payment_method_types'] ?? null) === ['card']
+                && ! array_key_exists('payment_method_types', $form);
+        });
         $this->actingAs(User::factory()->create())->post($path, array_replace($input, ['checkout_key' => (string) Str::uuid()]))->assertStatus(409);
         $this->post(route('restaurants.resume', $b))->assertNotFound();
         $s = [
             'id' => 'cs_test_restaurant', 'livemode' => false, 'mode' => 'payment', 'status' => 'complete', 'payment_status' => 'paid',
-            'client_reference_id' => (string) $b->id, 'amount_total' => 20000, 'currency' => 'jod', 'payment_intent' => 'pi_restaurant',
+            'client_reference_id' => (string) $b->id, 'amount_total' => 2821, 'currency' => 'usd', 'payment_intent' => 'pi_restaurant',
             'metadata' => ['booking_id' => (string) $b->id, 'visit_jordan_restaurant_test' => '1'],
         ];
         Http::fake(['https://api.stripe.com/v1/checkout/sessions/*' => Http::response($s)]);
@@ -70,7 +76,7 @@ class RestaurantStripeCheckoutTest extends TestCase
         $this->assertDatabaseHas('payments', ['booking_id' => $b->id, 'status' => 'paid']);
         $this->actingAs($user)->get(route('bookings.invoice', $b))->assertOk()->assertHeader('Content-Type', 'application/pdf');
         Http::fake(['https://api.stripe.com/v1/refunds' => Http::response([
-            'id' => 're_restaurant', 'livemode' => false, 'status' => 'succeeded', 'amount' => 20000, 'currency' => 'jod', 'payment_intent' => 'pi_restaurant',
+            'id' => 're_restaurant', 'livemode' => false, 'status' => 'succeeded', 'amount' => 2821, 'currency' => 'usd', 'payment_intent' => 'pi_restaurant',
         ])]);
         $this->post(route('bookings.cancel', $b), ['accept' => '1'])->assertRedirect();
         $this->assertSame('cancelled', $b->fresh()->status);

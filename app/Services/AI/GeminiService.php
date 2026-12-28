@@ -19,7 +19,8 @@ class GeminiService
         string $systemInstruction = '',
         bool $json = false,
         array $generationConfig = [],
-        ?Closure $beforeAttempt = null
+        ?Closure $beforeAttempt = null,
+        ?array $image = null
     ): array {
         if (! config('gemini.enabled') || blank(config('gemini.api_key'))) {
             throw new RuntimeException('AI service is unavailable.');
@@ -41,6 +42,10 @@ class GeminiService
                 'maxOutputTokens' => config('gemini.max_output_tokens'),
             ], $generationConfig),
         ];
+
+        if ($image !== null) {
+            $payload['contents'][0]['parts'][] = ['inlineData' => $image];
+        }
 
         if ($systemInstruction !== '') {
             $payload['systemInstruction'] = [

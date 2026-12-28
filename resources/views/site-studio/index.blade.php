@@ -2,10 +2,15 @@
 @section('title', __('Owner Website Studio'))
 @section('page_head')
 <link rel="stylesheet" href="{{ asset('css/site-studio-public.css') }}?v=19m6b">
+<link rel="stylesheet" href="{{ asset('css/studio-ai-design.css') }}?v=22c">
 <link rel="stylesheet" href="{{ asset('css/site-studio.css') }}?v=19m6b">
+<link rel="stylesheet" href="{{ asset('css/studio-premium.css') }}?v=22b1">
 @endsection
 @section('content')
-<div class="studio-heading"><div><h1>{{ __('AI Website Studio') }}</h1><p>{{ $owner->business_name }}</p></div>@if($website)<a class="studio-button secondary" href="{{ route('owner.site-studio.preview') }}" target="_blank" rel="noopener">{{ __('Preview') }} ↗</a>@endif</div>
+<div class="premium-studio" data-premium-studio>
+<div class="studio-heading"><div><h1>{{ __('AI Website Studio') }}</h1><p>{{ ($resources->first()['name'] ?? $owner->business_name) }}</p></div>@if($website)<a class="studio-button secondary" href="{{ route('owner.site-studio.preview') }}" target="_blank" rel="noopener">{{ __('Preview') }} ↗</a>@endif</div>
+<div class="premium-command"><div><span class="premium-kicker">✦ {{ __('Website Studio') }}</span><h2>{{ __('Build your digital experience') }}</h2><p>{{ __('Design, preview and publish your establishment website.') }}</p></div></div>
+<nav class="premium-nav" aria-label="{{ __('Website Studio') }}"><a href="#studio-settings">{{ __('Design & branding') }}</a>@if($website)<a href="#studio-sections">{{ __('Content & images') }}</a><a href="#studio-ai">{{ __('AI assistant') }}</a><a href="#studio-status">{{ __('Publishing') }}</a>@endif<a href="#studio-plans">{{ __('Subscription plans') }}</a></nav>
 <div class="vj-studio-content studio-dashboard">
 
     @if(session('success'))
@@ -22,6 +27,27 @@
 
     <div class="studio-designer" data-studio-designer>
         <div class="studio-tools">
+    @if($website)
+    <section id="studio-ai"><h2>{{ __('Generate website with AI') }}</h2><p>{{ __('Describe your ideal website. AI will generate its visual direction and copy. Review before publishing.') }}</p>
+    <form method="POST" action="{{ route('owner.site-studio.generate') }}">
+        @csrf
+        <input type="hidden" name="website_id" value="{{ $website->id }}">
+        <label>{{ app()->getLocale() === 'ar' ? 'اطلب تعديلاً على موقعك' : 'Ask for a website change' }}
+            <textarea name="prompt" maxlength="2000" rows="5" required placeholder="{{ app()->getLocale() === 'ar' ? 'غيّر الألوان فقط إلى الأسود والذهبي' : 'Change only the colors to charcoal and gold' }}">{{ old('prompt') }}</textarea>
+        </label>
+        <button type="submit" name="mode" value="edit" @disabled($resources->isEmpty())>{{ app()->getLocale() === 'ar' ? 'تعديل بالذكاء الاصطناعي' : 'Edit with AI' }}</button>
+        <button type="submit" name="mode" value="generate" @disabled($resources->isEmpty())>{{ __('Generate website with AI') }}</button>
+    </form>
+    @if(session()->has('studio_ai_undo.'.$website->id))
+        <form method="POST" action="{{ route('owner.site-studio.generate') }}">
+            @csrf
+            <input type="hidden" name="website_id" value="{{ $website->id }}">
+            <button class="secondary" type="submit" name="mode" value="undo">{{ app()->getLocale() === 'ar' ? 'تراجع عن آخر تعديل' : 'Undo last AI change' }}</button>
+        </form>
+    @endif
+    </section>
+    @endif
+
     <section id="studio-settings"><h2>{{ __('Website settings') }}</h2>
 
     <form method="POST"
@@ -35,7 +61,7 @@
         <p>
             <label>{{ __('Website name') }}
                 <input name="name" required maxlength="120"
-                    value="{{ old('name', $website?->name ?? $owner->business_name) }}">
+                    value="{{ old('name', $website?->name ?? ($resources->first()['name'] ?? $owner->business_name)) }}">
             </label>
         </p>
 
@@ -122,7 +148,7 @@
     @endif
         </div>
         <div class="studio-preview-panel">
-            <div class="studio-preview-toolbar"><strong>{{ __('Preview') }}</strong><button type="button" data-device="desktop" aria-pressed="true">{{ __('Desktop') }}</button><button type="button" data-device="mobile" aria-pressed="false">{{ __('Mobile') }}</button></div>
+            <div class="studio-preview-toolbar"><strong>{{ __('Preview') }}</strong><button type="button" data-device="desktop" aria-pressed="true">{{ __('Desktop') }}</button><button type="button" data-premium-tablet aria-pressed="false">{{ __('Tablet') }}</button><button type="button" data-device="mobile" aria-pressed="false">{{ __('Mobile') }}</button></div>
             <div class="studio-preview-viewport">
                 @include('site-studio.canvas', ['editing' => true])
             </div>
@@ -174,10 +200,6 @@
         @endif
     @endif
 
-    @if($website)
-    <section id="studio-ai"><h2>{{ __('Generate content with Gemini') }}</h2><p>{{ __('AI can replace existing website text. Review before publishing.') }}</p>
-    <form method="POST" action="{{ route('owner.site-studio.generate') }}">@csrf<button type="submit" @disabled($resources->isEmpty())>{{ __('Generate content with Gemini') }}</button></form></section>
-    @endif
     <section id="studio-plans">
     <h2>{{ __('Subscription plans') }}</h2>
     <p>{{ __('First 3 months free from your first publication.') }}</p>
@@ -199,4 +221,6 @@
 
     </section>
     </div>
+</div>
+<script defer src="{{ asset('js/studio-premium.js') }}?v=22b1"></script>
 @endsection

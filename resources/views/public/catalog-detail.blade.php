@@ -4,6 +4,18 @@
 <main><section class="vj-catalog-hero vj-photo-cover" data-vj-cover><img class="vj-cover-image" src="{{ $card['image'] }}" alt="" decoding="async" fetchpriority="high"><div><span>{{ __('DISCOVER JORDAN') }}</span><h1>{{ $card['name'] }}</h1><p>{{ $card['location'] }}</p><a href="{{ route('home') }}" class="vj-back-light">{{ __('← Visit Jordan') }}</a></div></section>
 <section class="vj-catalog vj-detail-grid">
 <article><img class="vj-detail-image" src="{{ $card['image'] }}" alt=""><h2>{{ __('Discover') }} {{ $card['name'] }}</h2><p class="vj-detail-copy">{{ \App\Support\PublicContent::text($item->description) }}</p>
+@if($historical)
+<h2>{{ __('Historical Sites') }}</h2>
+<p><a href="{{ route('public.catalog.historical') }}">{{ __('Explore') }} {{ __('Historical Sites') }}</a></p>
+<h2>{{ __('Tour Guides') }}</h2>
+@forelse($relatedGuides as $guide)
+<p><a href="{{ route('public.plan-tour-guides-details', ['id' => $guide->id]) }}">{{ $guide->first_name }} {{ $guide->last_name }}</a></p>
+@empty<p><a href="{{ route('public.plan-tour-guides') }}">{{ __('Tour Guides') }}</a></p>@endforelse
+<h2>{{ __('Tourism Programs') }}</h2>
+@forelse($relatedPrograms as $program)
+<p><a href="{{ route('programs.show', ['id' => $program->id]) }}">{{ \App\Support\PublicContent::text($program->name) }}</a></p>
+@empty<p><a href="{{ route('public.catalog.programs') }}">{{ __('Tourism Programs') }}</a></p>@endforelse
+@endif
 @if($kind === 'program')
 <h2>{{ __('Program itinerary') }}</h2>
 @forelse($activities as $activity)<article class="vj-review"><h3>{{ __('Day') }} {{ $activity->day_number }} · {{ \App\Support\PublicContent::text($activity->name) }}</h3><p class="vj-detail-copy">{{ \App\Support\PublicContent::text($activity->description) }}</p></article>@empty<p>{{ __('No itinerary published yet.') }}</p>@endforelse
@@ -28,7 +40,7 @@
                 ->where('source', 'local')
                 ->exists();
         @endphp
-        <form method="POST" action="{{ route('favorites.toggle', [$kind, $item->id]) }}">
+        <form class="vj-catalog vj-detail-favorite" method="POST" action="{{ route('favorites.toggle', [$kind, $item->id]) }}">
             @csrf
             @if($saved)
                 <input type="hidden" name="remove" value="1">

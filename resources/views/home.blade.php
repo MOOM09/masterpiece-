@@ -7,7 +7,7 @@
 <div class="heroSlider">
 <!-- Slide 1: Aqaba -->
 <article class="heroSlide activeSlide">
-<img fetchpriority="high" decoding="async" alt="Underwater tank in Aqaba" class="heroImage" src="{{ \App\Support\SiteImage::url('images/aqba.webp') }}"/>
+<img fetchpriority="high" decoding="async" alt="Underwater tank in Aqaba" class="heroImage" src="{{ asset('visit-jordan/landingPageImage/aqba.png') }}"/>
 <div class="heroContent">
 <h1>
         {{ __('Discover the Wonders of Aqaba') }}
@@ -104,7 +104,7 @@
 <div class="eventDateBadge"><span>{{ $event->start_date?->format('d') }}</span><small>{{ $event->start_date?->locale(app()->getLocale())->translatedFormat('M') }}</small>
 @if($event->end_date && $event->end_date->ne($event->start_date))<em>{{ __('to') }}</em><span>{{ $event->end_date->format('d') }}</span><small>{{ $event->end_date->locale(app()->getLocale())->translatedFormat('M') }}</small>@endif
 </div></div><div class="eventContent">@if(($event->end_date ?? $event->start_date)?->lt(today()))<span class="vj-home-event-past">{{ __('Past event') }}</span>@endif<p class="eventLocation">⌖ {{ $content::text($event->location) ?: $content::text($event->governorate?->name) }}</p><h3>{{ $content::text($event->name) }}</h3><p class="eventDescription">{{ \Illuminate\Support\Str::limit($content::text($event->description),150) }}</p><div class="eventTags">@foreach($event->categories as $category)<span>{{ $content::text($category->name) }}</span>@endforeach</div></div></a> @endforeach</div>@endif
-<div class="vj-pages vj-event-all"><a class="vj-navigation-link" href="{{ route('public.events') }}">{{ __('View all events →') }}</a></div>
+<div class="vj-pages vj-event-all"><a class="vj-navigation-link" style="color: #fff !important;" href="{{ route('public.events') }}">{{ __('View all events →') }}</a></div>
 </section>
 
 @include('public.partials.home-booking-sections')

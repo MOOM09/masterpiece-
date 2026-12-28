@@ -176,10 +176,33 @@ Artisan::command('restaurants:reconcile', function () {
             foreach ($bookings as $booking) {
                 $payment = $booking->payments->firstWhere('provider', 'stripe');
                 if (! $payment) {
+                    if ($booking->created_at->gt(now()->subMinutes(65))) {
+                        continue;
+                    }
+                    try {
+                        $sessions = $stripe->restaurantSessions($booking->id, $booking->created_at->timestamp, $booking->created_at->copy()->addHour()->timestamp);
+                        if (count($sessions) !== 0) {
+                            $this->warn('Restaurant checkout has remote session; review #'.$booking->id);
+                            continue;
+                        }
+                        DB::transaction(function () use ($booking) {
+                            $locked = Booking::lockForUpdate()->findOrFail($booking->id);
+                            if ($locked->status === 'pending' && ! $locked->payments()->exists()) {
+                                $locked->forceFill(['status' => 'failed'])->save();
+                            }
+                        });
+                    } catch (Throwable $e) {
+                        $this->warn('Restaurant checkout without local session needs review #'.$booking->id);
+                    }
                     continue;
                 }
                 try {
-                    $controller->reconcile($booking->id, $stripe->retrieve($payment->provider_payment_id), $stripe);
+                    $session = $stripe->retrieve($payment->provider_payment_id);
+                    if (($session['status'] ?? '') === 'open' && ($session['payment_status'] ?? '') === 'unpaid'
+                        && $booking->created_at->lte(now()->subHour())) {
+                        $session = $stripe->expire($payment->provider_payment_id);
+                    }
+                    $controller->reconcile($booking->id, $session, $stripe);
                 } catch (Throwable $e) {
                     $this->warn('Restaurant payment needs review #'.$booking->id);
                 }

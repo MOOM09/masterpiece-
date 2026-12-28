@@ -19,6 +19,7 @@ class HotelSearchController extends Controller
         $cities = HotelbedsService::LOCATIONS;
         $input = $request->validate([
             'city' => 'nullable|in:amman,aqaba,maan',
+            'hotel_id' => 'nullable|integer|min:1',
             'check_in' => 'nullable|required_with:check_out|date_format:Y-m-d|after_or_equal:today|before_or_equal:'.today()->addYear()->toDateString(),
             'check_out' => 'nullable|required_with:check_in|date_format:Y-m-d|after:check_in|before_or_equal:'.today()->addYear()->addDays(30)->toDateString(),
             'adults' => 'nullable|integer|min:1|max:4',
@@ -28,6 +29,9 @@ class HotelSearchController extends Controller
             'board' => 'nullable|in:breakfast,room_only', 'sort' => 'nullable|in:price,price_desc,stars,name',
             'page' => 'nullable|integer|min:1',
         ]);
+        if (! empty($input['hotel_id'])) {
+            $input['source'] = 'local';
+        }
         $searched = filled($input['check_in'] ?? null) && filled($input['check_out'] ?? null);
         if (($request->filled('min_price') || $request->filled('max_price')) && ! $request->filled('currency')) {
             return redirect()->route('public.catalog.hotels', $request->except(['min_price', 'max_price', 'page']))->withErrors(['currency' => 'Select a currency before filtering by price.']);
@@ -39,6 +43,7 @@ class HotelSearchController extends Controller
         abort_unless($nights >= 1 && $nights <= 30, 422, 'Please choose a stay of 1 to 30 nights.');
         $warning = null;
         $local = $searched ? Content::approved(Hotel::query())->with(['governorate', 'rooms'])
+            ->when(! empty($input['hotel_id']), fn ($q) => $q->whereKey($input['hotel_id']))
             ->whereHas('governorate', fn ($q) => $q->where('is_active', true)->where('slug', $input['city']))
             ->get()->map(fn (Hotel $h) => $this->localCard($h, $input, $nights, $searched))->filter(fn ($h) => count($h['rates']) > 0)->values()->all() : [];
         $external = [];

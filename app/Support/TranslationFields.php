@@ -100,6 +100,10 @@ class TranslationFields
             $sourceSlot = isset($changed['en']) ? 'en' : ($changed ? array_key_first($changed) : (isset($new['en']) ? 'en' : array_key_first($new)));
             $manual = $prev['manual'] ?? [];
             if (! $scalar) {
+                // A changed source must not be shadowed by its previous manual value.
+                if (isset($changed[$sourceSlot], $manual[$sourceSlot])) {
+                    $manual[$sourceSlot] = $source;
+                }
                 foreach ($new as $loc => $text) {
                     if ($loc !== $sourceSlot && (! $m->exists || $backfill || ! isset($meta[$f]) || isset($changed[$loc]))) {
                         $manual[$loc] = $text;

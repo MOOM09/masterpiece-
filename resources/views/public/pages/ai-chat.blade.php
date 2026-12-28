@@ -1,6 +1,6 @@
 @include('ai.workspace', [
     'scope' => 'tourist',
-    'heading' => __('Petra · Visit Jordan AI'),
+    'heading' => __('Nashmi · Visit Jordan AI'),
     'subtitle' => __('Your Jordan travel companion'),
     'welcome' => __('Where would you like to go?'),
     'backUrl' => route('home'), 'backLabel' => __('Visit Jordan'),

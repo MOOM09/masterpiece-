@@ -23,4 +23,15 @@ class TouristChatTest extends TestCase
         $this->deleteJson(route('ai.chat.clear'))->assertOk();
         $this->assertNull(session('tourist_ai_history'));
     }
+
+    public function test_budget_inference_requires_explicit_jod_budget(): void
+    {
+        $this->assertSame(500.0, TouristChatService::messageBudget('My budget is 500 JOD'));
+        $this->assertSame(250.0, TouristChatService::messageBudget('ميزانيتي ٢٥٠ دينار'));
+        $this->assertSame(120.5, TouristChatService::messageBudget('budget de 120,50 JOD'));
+        $this->assertNull(TouristChatService::messageBudget('Hotel costs 500 JOD'));
+        $this->assertNull(TouristChatService::messageBudget('budget 500 USD'));
+        $this->assertNull(TouristChatService::messageBudget('budget 1000001 JOD'));
+    }
+
 }

@@ -31,17 +31,16 @@ class OwnerSiteStudioController extends Controller
 
     private function mine(Request $request): OwnerWebsite
     {
-        return OwnerWebsite::query()
-            ->where('owner_id', $this->owner($request)->id)
-            ->firstOrFail();
+        return $this->catalog->workspaceSites($this->owner($request))->firstOrFail();
     }
 
     public function index(Request $request)
     {
         $owner = $this->owner($request);
 
-        $website = OwnerWebsite::query()
-            ->where('owner_id', $owner->id)->first();
+        $key = $this->catalog->workspaceKey($owner);
+        $website = $this->catalog->workspaceSites($owner)->first();
+        $resources = $this->catalog->resources($owner)->only($key ? [$key] : []);
 
         return view('site-studio.index', [
             'owner' => $owner,
@@ -49,7 +48,8 @@ class OwnerSiteStudioController extends Controller
             'sections' => $website
                 ? $this->catalog->syncSections($website)
                 : collect(),
-            'resources' => $this->catalog->resources($owner),
+            'resources' => $resources,
+            'establishmentKey' => $key,
         ]);
     }
 
@@ -72,14 +72,15 @@ class OwnerSiteStudioController extends Controller
         $owner = $this->owner($request);
         $data = $this->settings($request);
 
-        abort_if($this->catalog->resources($owner)->isEmpty(), 422);
+        $key = $this->catalog->workspaceKey($owner);
+        abort_if($key === null, 422);
 
-        DB::transaction(function () use ($owner, $data) {
+        DB::transaction(function () use ($owner, $data, $key) {
             Owner::query()->whereKey($owner->id)
                 ->lockForUpdate()->firstOrFail();
 
             abort_if(
-                OwnerWebsite::where('owner_id', $owner->id)->exists(),
+                $this->catalog->workspaceSites($owner)->exists(),
                 409
             );
 
@@ -87,6 +88,7 @@ class OwnerSiteStudioController extends Controller
 
             $website = OwnerWebsite::create($data + [
                 'owner_id' => $owner->id,
+                'establishment_key' => $key,
                 'slug' => ($slug ?: 'site').'-'.Str::lower(Str::random(12)),
             ]);
 
@@ -264,13 +266,47 @@ class OwnerSiteStudioController extends Controller
     {
         $website = $this->mine($request);
 
+        $data = $request->validate([
+            'prompt' => 'nullable|string|max:2000|required_if:mode,edit',
+            'mode' => 'nullable|in:generate,edit,undo',
+            'website_id' => 'nullable|integer',
+        ]);
+        $mode = $data['mode'] ?? 'generate';
+        abort_if(isset($data['website_id']) && (int) $data['website_id'] !== $website->id, 409);
+        $key = 'studio_ai_undo.'.$website->id;
+        $fields = ['tagline', 'intro', 'design', 'ai_generated_at'];
+        $sectionFields = ['title', 'description', 'sort_order'];
+        $snapshot = fn ($site) => [
+            'website' => $site->only($fields),
+            'sections' => $site->sections()->get()->mapWithKeys(fn ($s) => [$s->id => $s->only($sectionFields)])->all(),
+        ];
+
+        if ($mode === 'undo') {
+            $previous = $request->session()->get($key);
+            if (! is_array($previous)) {
+                return back();
+            }
+            DB::transaction(function () use ($website, $previous, $snapshot) {
+                $locked = OwnerWebsite::query()->whereKey($website->id)->lockForUpdate()->firstOrFail();
+                abort_unless($snapshot($locked) == $previous['after'], 409);
+                $locked->forceFill($previous['before']['website'])->save();
+                foreach ($previous['before']['sections'] as $id => $values) {
+                    $locked->sections()->whereKey($id)->update($values);
+                }
+            });
+            $request->session()->forget($key);
+            return back()->with('success', app()->getLocale() === 'ar' ? 'تم التراجع عن آخر تعديل.' : 'Last AI change undone.');
+        }
+
+        $before = $snapshot($website);
         try {
-            $generator->generate($website);
+            $generator->generate($website, $data['prompt'] ?? '', $mode === 'edit');
         } catch (\RuntimeException|\JsonException $exception) {
             return back()->withErrors([
                 'ai' => 'AI is temporarily unavailable. Please try again later.',
             ]);
         }
+        $request->session()->put($key, ['before' => $before, 'after' => $snapshot($website->fresh())]);
 
         return back()->with('success', 'AI content generated.');
     }
@@ -284,7 +320,7 @@ class OwnerSiteStudioController extends Controller
     {
         $website = $this->mine($request);
 
-        abort_if($this->catalog->resources($website->owner)->isEmpty(), 422);
+        abort_if($this->catalog->websiteResources($website)->isEmpty(), 422);
 
         DB::transaction(function () use ($website) {
             $locked = OwnerWebsite::query()
@@ -328,14 +364,14 @@ class OwnerSiteStudioController extends Controller
             404
         );
 
-        abort_if($this->catalog->resources($website->owner)->isEmpty(), 404);
+        abort_if($this->catalog->websiteResources($website)->isEmpty(), 404);
 
         return $this->renderSite($website);
     }
 
     private function renderSite(OwnerWebsite $website)
     {
-        $resources = $this->catalog->resources($website->owner);
+        $resources = $this->catalog->websiteResources($website);
 
         $sections = $website->sections()->get()->filter(
             fn ($section) => $resources->has(
@@ -352,7 +388,7 @@ class OwnerSiteStudioController extends Controller
             'X-Content-Type-Options' => 'nosniff',
             'Content-Security-Policy' => "default-src 'none'; style-src 'self' 'unsafe-inline'; "
                 ."img-src 'self' https: data:; font-src 'self'; "
-                ."base-uri 'none'; form-action 'none'; frame-ancestors 'self'",
+                ."base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
         ]);
     }
 }

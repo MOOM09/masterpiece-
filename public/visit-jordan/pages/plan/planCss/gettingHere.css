@@ -226,3 +226,54 @@ body.vj-public #flightSearchForm .flightFilterGrid{grid-template-columns:repeat(
 body.vj-public #flightSearchForm .flightBudgetField{grid-column:span 2;max-width:none}
 @media(max-width:600px){body.vj-public #flightSearchForm .flightBudgetField{grid-column:1/-1}}
 #flightSearchForm .flightFilterField[hidden]{display:none}
+
+/* Flight dropdown design */
+@supports (appearance: base-select) {
+    #flightSearchForm select,
+    #flightSort {
+        appearance: base-select;
+        border: 1px solid #dedbd5;
+        border-radius: 12px;
+        background: #fff;
+        color: #292929;
+        padding: 16px;
+        cursor: pointer;
+    }
+
+    #flightSearchForm select::picker(select),
+    #flightSort::picker(select) {
+        appearance: base-select;
+        background: #fff;
+        border: 1px solid #dedbd5;
+        border-radius: 12px;
+        padding: 6px;
+        margin-top: 6px;
+        box-shadow: 0 12px 32px #00000020;
+    }
+
+    #flightSearchForm select option,
+    #flightSort option {
+        padding: 14px 16px;
+        border-radius: 8px;
+        color: #292929;
+        background: #fff;
+    }
+
+    #flightSearchForm select option:hover,
+    #flightSearchForm select option:checked,
+    #flightSort option:hover,
+    #flightSort option:checked {
+        background: #f8e9ed;
+        color: #981b32;
+    }
+
+    #flightSearchForm select::picker-icon,
+    #flightSort::picker-icon {
+        color: #981b32;
+    }
+}
+
+#flightSearchForm select::picker-icon,
+#flightSort::picker-icon {
+    display: none !important;
+}

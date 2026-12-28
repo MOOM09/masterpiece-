@@ -232,3 +232,69 @@ body.vj-public .jeFilterScroll:focus-visible{outline:2px solid #9b1b30;outline-o
 .vj-avatar-form{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
 .vj-avatar-form button{background:#9b1b30;color:white;border:0;border-radius:6px;padding:10px 20px;cursor:pointer;font:inherit}
 .vj-avatar-form input{max-width:100%}
+
+/* Keep the public catalog action labels readable against burgundy. */
+body.vj-public .vj-detail-favorite .vj-hotel-btn,
+body.vj-public .vj-catalog-search button,
+body.vj-public .vj-catalog-card a {
+    background: #9b1b30;
+    color: #fff !important;
+    border: 1px solid #9b1b30;
+    border-radius: 6px;
+    padding: 12px 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+body.vj-public .vj-detail-favorite .vj-hotel-btn:hover,
+body.vj-public .vj-catalog-search button:hover,
+body.vj-public .vj-catalog-card a:hover { background: #761324; color: #fff !important; }
+
+/* Hero slider side navigation */
+body.vj-public .heroSection .heroControls {
+    position: absolute !important;
+    top: 50% !important;
+    bottom: auto !important;
+    left: 24px !important;
+    right: 24px !important;
+    width: auto !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    pointer-events: none;
+    z-index: 10;
+}
+
+body.vj-public .heroControls button {
+    pointer-events: auto;
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255,255,255,.6) !important;
+    background: rgba(255,255,255,.85) !important;
+    color: #a6192e !important;
+    font-size: 28px !important;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    transition: background .25s, color .25s, transform .25s;
+    cursor: pointer;
+}
+
+body.vj-public .heroControls button:hover {
+    background: #a6192e !important;
+    color: #fff !important;
+    transform: scale(1.08);
+}
+
+@media (max-width: 767px) {
+    body.vj-public .heroSection .heroControls {
+        left: 10px !important;
+        right: 10px !important;
+    }
+
+    body.vj-public .heroControls button {
+        width: 42px !important;
+        height: 42px !important;
+        font-size: 20px !important;
+    }
+}

@@ -52,7 +52,7 @@ class PublicContentController extends Controller
         $bookableRestaurants = Content::approved(Restaurant::query())
             ->whereNotNull('owner_id')->whereNull('external_provider')->whereNull('external_id')
             ->where('reservation_price', '>', 0)->where('reservation_capacity', '>', 0)
-            ->whereJsonLength('reservation_slots', '>', 0)
+            ->where(fn ($q) => $q->whereJsonLength('reservation_slots', '>', 0)->orWhereNotNull('reservation_opens_at'))
             ->whereHas('governorate', fn (Builder $q) => $q->where('is_active', true))
             ->orderBy('id')->limit(3)->get();
         $bookableGuides = GuideCatalog::published()->withoutEagerLoads()->orderBy('id')->limit(3)->get();

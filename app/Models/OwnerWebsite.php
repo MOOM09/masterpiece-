@@ -10,6 +10,7 @@ class OwnerWebsite extends Model
 {
     protected $fillable = [
         'owner_id',
+        'establishment_key',
         'name',
         'slug',
         'tagline',
@@ -24,6 +25,7 @@ class OwnerWebsite extends Model
     protected function casts(): array
     {
         return [
+            'design' => 'array',
             'is_published' => 'boolean',
             'is_active' => 'boolean',
             'trial_started_at' => 'datetime',

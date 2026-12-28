@@ -2,7 +2,7 @@
 @section('title', __('Getting Here').' | '.__('Visit Jordan'))
 @section('page_head')
 <link href="{{ asset('visit-jordan/pages/plan/planCss/gettingHere.css') }}?v=7" rel="stylesheet"/>
-<script defer src="{{ asset('visit-jordan/pages/plan/planJs/gettingHere.js') }}?v=8"></script>
+<script defer src="{{ asset('visit-jordan/pages/plan/planJs/gettingHere.js') }}?v=11"></script>
 <style>
 #flightSearchForm:not(:has(~ #flightResults:not([hidden]))) .flightFilterPanel { display:none !important; }
 #flightDialog .flightDialogHead { position:sticky; top:0; z-index:2; background:white; display:flex; align-items:flex-start; justify-content:space-between; padding:20px 24px; }
@@ -18,11 +18,41 @@
 #flightDialogDetails [dir="ltr"] {unicode-bidi:isolate;}
 #flightCheckoutForm {margin-top:18px;padding-top:16px;}
 #flightCheckoutForm h3 {margin:0 0 8px;}
+#flightDialog .fdHeader {display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border:1px solid #e5dfd8;border-radius:12px;margin-bottom:16px;flex-wrap:wrap;}
+#flightDialog .fdHeader .flightCarrier img {width:42px;height:42px;object-fit:contain;}
+#flightDialog .fdHeader .flightCost {display:grid;gap:4px;color:#981b32;}
+#flightDialog .fdSection {border:1px solid #e5dfd8;border-radius:12px;padding:16px;margin-bottom:16px;}
+#flightDialog h4 {margin:0 0 12px;color:#71172a;font-size:17px;}
+#flightDialog .fdRoute {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px;align-items:center;text-align:center;}
+#flightDialog .fdAirport {display:grid;gap:3px;}
+#flightDialog .fdAirport strong {font-size:clamp(19px,3vw,29px);line-height:1.2;}
+#flightDialog .fdAirport small,#flightDialog .fdMiddle {color:#615b56;font-size:12px;}
+#flightDialog .fdMiddle {text-align:center;}
+#flightDialog .fdLine {color:#981b32;display:flex;align-items:center;gap:5px;direction:ltr;}
+#flightDialog .fdLine:before,#flightDialog .fdLine:after {content:'';height:1px;background:#bda8a9;flex:1;}
+#flightDialog .fdLeg {background:#f8f5ef;border-radius:8px;padding:12px;border-inline-start:3px solid #981b32;}
+#flightDialog .fdLeg .fdRoute {margin:12px 0;}
+#flightDialog .fdWait {padding:10px 12px;background:#fff;border:1px dashed #c9b7b7;border-radius:8px;color:#71172a;font-size:13px;}
+#flightDialog .fdBags {display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;border-top:1px solid #e5dfd8;padding-top:8px;}
+#flightDialog #flightLoginNotice:not([hidden]) {position:sticky;bottom:0;background:#fff;padding:12px 0;border-top:1px solid #e5dfd8;}
+#flightDialog #flightLoginNotice a {display:block;text-align:center;background:#981b32;color:white!important;border-radius:8px;padding:12px;}
+@media(max-width:480px){#flightDialog .flightDialogBody{padding:12px;}#flightDialog .fdSection{padding:10px;}#flightDialog .fdLeg{padding:8px;}}
+
+#flightWorldField {position:relative;min-width:0;}
+#flightAirportOptions {position:absolute;inset-inline:0;top:100%;margin-top:6px;z-index:30;background:#fff;border:1px solid #e5dfd8;border-radius:12px;box-shadow:0 12px 30px #32121b22;max-height:280px;overflow:auto;padding:6px;}
+#flightAirportOptions[hidden] {display:none!important;}
+#flightAirportOptions button {display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:7px;background:white;color:#272321;text-align:start;font:inherit;cursor:pointer;}
+#flightAirportOptions button:hover,#flightAirportOptions button:focus-visible {background:#f8f1ed;outline:2px solid #981b32;outline-offset:-2px;}
+#flightAirportOptions b {color:#981b32;background:#f8f1ed;border-radius:6px;padding:6px 9px;min-width:54px;text-align:center;}
+#flightSearchForm {overflow:visible;}
+#flightSearchForm .flightField input,#flightSearchForm .flightField select {border-radius:9px;}
+#flightSearchForm .flightField input:focus,#flightSearchForm .flightField select:focus {outline:2px solid #981b32;outline-offset:2px;}
+#flightSearchForm #flightSubmit {border-radius:9px;}
 </style>
 @endsection
 @section('content')
 @php
-    $flightTranslations = collect([':count stop(s)', ':hours h :minutes m', 'Adult :count', 'All airlines', 'All currencies', 'Allowed (fees may apply)', 'Baggage (first passenger):', 'Changes:', 'Checking latest offer…', 'Duration unavailable', 'Enter a valid price range: minimum must not exceed maximum.', 'FROM', 'First name', 'Last name', 'Next ›', 'No matching flight offers. Try adjusting your filters.', 'No prices available.', 'Nonstop', 'Not allowed', 'Not specified', 'Offer expires:', 'Opening secure Stripe test checkout…', 'Outbound', 'Refunds:', 'Reset filters', 'Return', 'Search flights', 'Searching for flight offers. This may take a moment.', 'Searching…', 'Select one currency to filter by price.', 'Showing :start–:end of :total offers', 'TO', 'This offer expired. Search again.', 'Total fare for all travelers.', 'Total for :count adult(s)', 'Unable to load flights. Try again.', 'View flight details', 'Your session has expired. Refresh this page and search again.', '‹ Previous'])->mapWithKeys(fn ($key) => [$key => __($key)]);
+    $flightTranslations = collect(['Departure', 'Arrival', 'Flight itinerary', 'Connection at :airport', 'Checked baggage', 'Carry-on baggage', 'Other baggage', 'Ticket conditions', 'Some flight providers are temporarily unavailable.', ':count stop(s)', ':hours h :minutes m', 'Adult :count', 'All airlines', 'All currencies', 'Allowed (fees may apply)', 'Baggage (first passenger):', 'Changes:', 'Checking latest offer…', 'Duration unavailable', 'Enter a valid price range: minimum must not exceed maximum.', 'FROM', 'First name', 'Last name', 'Next ›', 'No matching flight offers. Try adjusting your filters.', 'No prices available.', 'Nonstop', 'Not allowed', 'Not specified', 'Offer expires:', 'Opening secure Stripe test checkout…', 'Outbound', 'Refunds:', 'Reset filters', 'Return', 'Search flights', 'Searching for flight offers. This may take a moment.', 'Searching…', 'Select one currency to filter by price.', 'Showing :start–:end of :total offers', 'TO', 'This offer expired. Search again.', 'Total fare for all travelers.', 'Total for :count adult(s)', 'Unable to load flights. Try again.', 'View flight details', 'Your session has expired. Refresh this page and search again.', '‹ Previous'])->mapWithKeys(fn ($key) => [$key => __($key)]);
 @endphp
 <script type="application/json" id="flightTranslations">@json($flightTranslations)</script>
 <div class="flightHero"><div aria-label="{{ __('Queen Alia International Airport') }}" class="flightHeroBackdrop" role="img"></div><div class="flightHeroShade"></div></div>
@@ -43,7 +73,7 @@
 </section>
 <section aria-labelledby="searchTitle" class="bookingSection" id="flightSearch">
     <div class="pageContainer">
-        <div class="flightHeading"><div><h2 id="searchTitle">{{ __('Find your flight') }}</h2><p>{{ __('Compare flight offers, airlines and fares.') }}</p></div><span class="flightTestLabel">{{ __('TEST MODE') }}</span></div>
+        <div class="flightHeading"><div><h2 id="searchTitle">{{ __('Find your flight') }}</h2><p>{{ __('Compare flight offers, airlines and fares.') }}</p></div></div>
         <form class="flightSearchForm" id="flightSearchForm" data-search-url="/api/flights/search" data-offer-url="/api/flights/offers" data-checkout-url="/flights/checkout">
             <div class="flightTabs">
                 <label class="flightTab"><input type="radio" name="trip_type" value="one_way" checked><span>{{ __('One way') }}</span></label>
@@ -52,7 +82,7 @@
             <div class="flightFields">
                 <input type="hidden" name="direction" value="inbound">
                 <div class="flightRouteFields" id="flightRouteFields">
-                    <div class="flightField" id="flightWorldField"><label for="flightWorld" id="flightWorldLabel">{{ __('FROM') }}</label><input id="flightWorld" name="world" list="flightOrigins" placeholder="{{ __('Airport code (e.g. LHR)') }}" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" required><datalist id="flightOrigins"><option value="LHR">{{ __('London Heathrow') }}</option><option value="DXB">{{ __('Dubai') }}</option><option value="DOH">{{ __('Doha') }}</option><option value="CAI">{{ __('Cairo') }}</option><option value="IST">{{ __('Istanbul') }}</option><option value="JED">{{ __('Jeddah') }}</option><option value="FRA">{{ __('Frankfurt') }}</option><option value="CDG">{{ __('Paris') }}</option><option value="JFK">{{ __('New York') }}</option></datalist></div>
+                    <div class="flightField" id="flightWorldField"><label for="flightWorld" id="flightWorldLabel">{{ __('FROM') }}</label><input id="flightWorld" name="world" aria-controls="flightAirportOptions" aria-expanded="false" placeholder="{{ __('Airport code (e.g. LHR)') }}" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" required><datalist id="flightOrigins"><option value="LHR">{{ __('London Heathrow') }}</option><option value="DXB">{{ __('Dubai') }}</option><option value="DOH">{{ __('Doha') }}</option><option value="CAI">{{ __('Cairo') }}</option><option value="IST">{{ __('Istanbul') }}</option><option value="JED">{{ __('Jeddah') }}</option><option value="FRA">{{ __('Frankfurt') }}</option><option value="CDG">{{ __('Paris') }}</option><option value="JFK">{{ __('New York') }}</option></datalist><div id="flightAirportOptions" class="flightAirportOptions" hidden></div></div>
                     <button type="button" id="flightSwap" class="flightSwap" aria-label="{{ __('Swap origin and destination') }}" title="{{ __('Swap origin and destination') }}">⇄</button>
                     <div class="flightField" id="flightJordanField"><label for="flightJordan" id="flightJordanLabel">{{ __('TO') }}</label><select id="flightJordan" name="jordan"><option value="AMM">{{ __('Amman — Queen Alia (AMM)') }}</option><option value="ADJ">{{ __('Amman — Marka (ADJ)') }}</option><option value="AQJ">{{ __('Aqaba — King Hussein (AQJ)') }}</option></select></div>
                 </div>
@@ -80,7 +110,7 @@
                     </div>
                 </div>
             </div>
-            <div class="cleanBookingBottom"><p>{{ __('Test bookings and payments only. Marka flights depend on provider availability.') }}</p><button class="darkButton" id="flightSubmit" type="submit">{{ __('Search flights') }}</button></div>
+            <div class="cleanBookingBottom"><span aria-hidden="true"></span><button class="darkButton" id="flightSubmit" type="submit">{{ __('Search flights') }}</button></div>
         </form>
         <p class="formFeedback" id="flightStatus" role="status" aria-live="polite" hidden></p>
         <section id="flightResults" aria-label="{{ __('Flight results') }}" hidden>

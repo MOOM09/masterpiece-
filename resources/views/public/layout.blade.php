@@ -22,7 +22,7 @@
 @yield('content')
 @include('public.partials.travel-info')
 @include('public.partials.footer')
-@unless(request()->routeIs('ai.chat', 'owner.*', 'admin.*'))
+@unless(request()->routeIs('ai.chat', 'public.landmark', 'public.landmark.recognize', 'owner.*', 'admin.*'))
 @include('public.partials.petra-assistant')
 @endunless
 @stack('scripts')

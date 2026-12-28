@@ -51,10 +51,18 @@ class Restaurant extends Model
 
     public const RESERVATION_SLOTS = ['12:00', '14:00', '16:00', '18:00', '20:00'];
 
+    public function openingWindows(): array
+    {
+        if ($this->reservation_opens_at && $this->reservation_closes_at) {
+            return [[substr($this->reservation_opens_at, 0, 5), substr($this->reservation_closes_at, 0, 5)]];
+        }
+        return array_map(fn ($slot) => [$slot, \Illuminate\Support\Carbon::createFromFormat('H:i', $slot)->addHours(2)->format('H:i')], $this->reservation_slots ?? []);
+    }
+
     public function acceptsReservations(): bool
     {
         return $this->owner_id && ! $this->external_provider && ! $this->external_id && $this->reservation_price > 0
-            && $this->reservation_capacity > 0 && ! empty($this->reservation_slots);
+            && $this->reservation_capacity > 0 && ! empty($this->openingWindows());
     }
 
     public function owner()

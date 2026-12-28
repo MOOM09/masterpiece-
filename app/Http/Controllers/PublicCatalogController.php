@@ -26,7 +26,7 @@ class PublicCatalogController extends Controller
             'beaches' => [__('Beaches'), __('Discover coastal experiences and places by the water.')],
             'family' => [__('Family'), __('Find places to enjoy with the whole family.')],
             'restaurants' => [__('Restaurants'), __('Discover Jordanian hospitality and local dining.')],
-            'historical' => ['Historical Sites', 'Step into the stories and heritage of Jordan.'],
+            'historical' => [__('Historical Sites'), __('Step into the stories and heritage of Jordan.')],
             'shopping' => [__('Shopping'), __('Discover markets, shops and local crafts.')],
             'sports' => [__('Sports'), __('Explore active adventures and outdoor experiences.')],
         ];
@@ -80,8 +80,11 @@ class PublicCatalogController extends Controller
             'hotel' => 'hotels', 'restaurant' => 'restaurants','company' => 'companies','program' => 'programs',default => 'place',
         };
         $card = $this->card($item, $catalog);
+        $historical = $kind === 'place' && $item->categories()->where('place_categories.slug', 'historical')->where('place_categories.is_active', true)->exists();
+        $relatedGuides = $historical ? \App\Support\GuideCatalog::published()->whereHas('places', fn ($q) => $q->where('places.id', $item->id))->limit(6)->get() : collect();
+        $relatedPrograms = $historical ? \App\Support\ProgramCatalog::published()->whereHas('activities', fn ($q) => $q->where('place_id', $item->id))->limit(6)->get() : collect();
 
-        return view('public.catalog-detail', compact('item', 'card', 'kind', 'activities', 'reviews'));
+        return view('public.catalog-detail', compact('item', 'card', 'kind', 'activities', 'reviews', 'historical', 'relatedGuides', 'relatedPrograms'));
     }
 
     private function places(string $catalog): Builder

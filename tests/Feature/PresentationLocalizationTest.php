@@ -1,32 +1,24 @@
-$p = "tests/Feature/PresentationLocalizationTest.php"
-$path = (Resolve-Path $p).Path
-$s = [System.IO.File]::ReadAllText($path)
+<?php
 
-$s = $s.Replace(
-    '->assertSee(''class="partner-sidebar"'', false)',
-    '->assertSee(''class="siteHeader"'', false)'
-)
+namespace Tests\Feature;
 
-$s = $s.Replace(
-    '->assertDontSee(''class="siteHeader"'', false)',
-    '->assertDontSee(''class="partner-sidebar"'', false)'
-)
+use App\Models\Owner;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
-$s = $s.Replace(
-    '$this->get(''/owner/ai-chat'')->assertOk()' + "`n",
-    '$this->get(''/owner/ai-chat'')->assertOk()' + "`n"
-)
+class PresentationLocalizationTest extends TestCase
+{
+    use RefreshDatabase;
 
-$s = [regex]::Replace(
-    $s,
-    '(\$this->get\(''/owner/ai-chat''\)->assertOk\(\)\s*)->assertSee\(''class="siteHeader"'', false\)',
-    '$1->assertSee(''class="partner-sidebar"'', false)' + "`n            " + '->assertDontSee(''class="siteHeader"'', false)'
-)
+    public function test_owner_ai_uses_partner_layout(): void
+    {
+        $user = User::factory()->owner()->create();
+        $owner = new Owner(['user_id' => $user->id, 'business_name' => 'Test partner']);
+        $owner->forceFill(['approval_status' => 'approved'])->save();
 
-[System.IO.File]::WriteAllText(
-    $path, $s, [System.Text.UTF8Encoding]::new($false)
-)
-
-php artisan config:clear
-php artisan test --filter=PresentationLocalizationTest
-git diff --check
+        $this->actingAs($user)->get('/owner/ai-chat')->assertOk()
+            ->assertSee('class="partner-sidebar"', false)
+            ->assertDontSee('class="siteHeader"', false);
+    }
+}

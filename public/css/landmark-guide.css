@@ -1,0 +1,38 @@
+/* Match the public tour-guide service pages; keep camera controls scoped. */
+.landmark-guide {line-height:1.6}
+.landmark-guide [hidden] {display:none!important}
+.landmark-guide .guide-workspace {padding-block:28px 40px}
+.landmark-guide .guide-navigation,.landmark-guide .guide-languages {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.landmark-guide .guide-navigation {justify-content:space-between;margin-bottom:24px}
+.landmark-guide .guide-languages a {color:#68182e;padding:6px 10px;text-decoration:none;border-bottom:2px solid transparent}
+.landmark-guide .guide-languages a[aria-current=true] {border-color:#9b1b30;font-weight:700}
+.landmark-guide .guide-columns {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.landmark-guide #live-guide,.landmark-guide .guide-sidebar {min-width:0;background:#fff;border:1px solid #e3dcd3;border-radius:10px;padding:clamp(16px,3vw,28px)}
+.landmark-guide h2,.landmark-guide h3 {color:#68182e;margin:0 0 14px}
+.landmark-guide label {display:block;margin-block:10px;font-weight:600}
+.landmark-guide button {background:#9b1b30;color:#fff;border:1px solid #9b1b30;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;font:inherit;font-weight:600}
+.landmark-guide button:hover {background:#68182e;color:#fff}
+.landmark-guide button:disabled {opacity:.55;cursor:wait}
+.landmark-guide button:focus-visible,.landmark-guide a:focus-visible {outline:3px solid #b88c4b;outline-offset:3px}
+.landmark-guide video,.landmark-guide img:not(.vj-cover-image) {max-width:100%;max-height:380px;border-radius:8px;margin-block:12px}
+.landmark-guide #live-video {width:100%;aspect-ratio:16/9;object-fit:contain;background:#171717}
+.landmark-guide .live-actions,.landmark-guide .live-composer {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.landmark-guide #live-start {width:100%;padding:16px}
+.landmark-guide #live-flip,.landmark-guide #live-mute,.landmark-guide #live-listen {background:white;color:#68182e}
+.landmark-guide #live-guide button[aria-pressed=true] {background:#68182e;color:white}
+.landmark-guide #live-status {min-height:1.6em;color:#756d68;font-size:.9rem}
+.landmark-guide #live-question {border-top:1px solid #e3dcd3;padding-top:16px;margin-top:20px}
+.landmark-guide input:not([type=hidden]) {max-width:100%;box-sizing:border-box;font:inherit}
+.landmark-guide #live-input,.landmark-guide input[name=question] {flex:1 1 180px;min-width:0;width:100%;padding:12px;border:1px solid #dfd8d1;border-radius:6px;min-height:46px}
+.landmark-guide #live-result:not([hidden]),.landmark-guide #live-answer:not(:empty) {background:#faf7f1;border:1px solid #e3dcd3;border-radius:8px;padding:16px;margin-block:16px;overflow-wrap:anywhere}
+.landmark-guide #live-answer {white-space:pre-wrap}
+.landmark-guide #live-listen {margin-bottom:12px}
+.landmark-guide .guide-sidebar form button {margin-block:8px}
+.landmark-guide .guide-privacy {font-size:.85rem;color:#756d68;border-top:1px solid #e3dcd3;margin-top:20px;padding-top:12px}
+@media(max-width:800px){.landmark-guide .guide-columns {grid-template-columns:1fr}.landmark-guide .live-actions button {flex:1 1 40%}.landmark-guide #live-input {flex-basis:100%}}
+
+.landmark-guide .guide-columns {grid-template-columns:minmax(0,1fr);max-width:900px;margin-inline:auto}
+.landmark-guide .guide-upload {display:inline-flex;align-items:center;cursor:pointer;border:1px solid #9b1b30;border-radius:6px;color:#68182e;padding:10px 14px;margin:0}
+.landmark-guide .guide-file {position:absolute;width:1px;height:1px;opacity:0}
+.landmark-guide .live-composer:focus-within .guide-upload {outline-offset:3px}
+.landmark-guide #live-preview {display:block;margin-inline:auto;object-fit:contain}

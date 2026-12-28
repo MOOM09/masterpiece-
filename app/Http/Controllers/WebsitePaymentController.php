@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\OwnerWebsite;
+use App\Services\AI\OwnerSiteCatalog;
 use App\Services\StripeTestCheckout;
 use App\Support\PartnerAccess;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class WebsitePaymentController extends Controller
         $currency = strtoupper(config('site_studio.currency'));
         $stripe->minorUnits($amount, $currency);
         $payment = DB::transaction(function () use ($owner, $d, $amount, $currency) {
-            $site = OwnerWebsite::where('owner_id', $owner->id)->lockForUpdate()->firstOrFail();
+            $site = app(OwnerSiteCatalog::class)->workspaceSites($owner)->lockForUpdate()->firstOrFail();
             abort_unless($site->is_active && $site->trial_started_at, 409);
             $old = DB::table('website_checkout_payments')->where('checkout_key', $d['checkout_key'])->first();
             if ($old) {

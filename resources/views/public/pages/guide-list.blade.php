@@ -11,6 +11,12 @@
 </x-public.service-hero><div class="vj-hotel-wrap">
 <x-public.service-notice type="error" :error-bag="$errors" />
 <x-public.service-notice type="status" />
+<section class="vj-hotel-panel" aria-labelledby="ai-guide-title">
+    <div class="vj-hotel-source">VISIT JORDAN · AI</div>
+    <h2 id="ai-guide-title">{{ ['ar'=>'المرشد السياحي الذكي','fr'=>'Guide touristique IA'][app()->getLocale()] ?? 'AI Tour Guide' }}</h2>
+    <p>{{ ['ar'=>'اكتشف معالم الأردن بالكاميرا وتحدث مع مرشدك الذكي.','fr'=>'Découvrez les sites de Jordanie avec votre caméra et votre guide IA.'][app()->getLocale()] ?? 'Discover Jordan’s landmarks with your camera and talk to your AI guide.' }}</p>
+    <div class="vj-service-actions"><a class="vj-hotel-btn" href="{{ route('public.landmark') }}">{{ ['ar'=>'ابدأ الجولة الذكية','fr'=>'Commencer la visite'][app()->getLocale()] ?? 'Start AI tour' }}</a></div>
+</section>
 
 <form class="vj-hotel-panel" method="GET"><h2>{{ __('Find a guide') }}</h2><div class="vj-hotel-fields">
 <label>{{ __('Name') }}<input name="q" maxlength="100" value="{{ $d['q']??'' }}"></label>

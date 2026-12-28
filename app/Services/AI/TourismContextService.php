@@ -27,7 +27,7 @@ class TourismContextService
             'places' => $this->regional(Place::query(), $governorateId)
                 ->limit(30)
                 ->get([
-                    'id', 'name', 'governorate_id',
+                    'id', 'name', 'slug', 'description', 'governorate_id',
                     'entrance_fee', 'latitude', 'longitude',
                 ])
                 ->toArray(),

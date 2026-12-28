@@ -46,3 +46,9 @@ Route::get('/discover/{kind}/{id}', [PublicCatalogController::class, 'show'])->w
 Route::view('/things-to-do', 'public.pages.things-to-do')->name('public.things-to-do');
 Route::get('/currency-rates/{resource}', CurrencyRateController::class)
     ->whereIn('resource', ['rates', 'codes'])->middleware('throttle:30,1')->name('public.currency-rates');
+
+Route::get('/ai/landmark', [\App\Http\Controllers\LandmarkRecognitionController::class, 'index'])->name('public.landmark');
+Route::post('/ai/landmark', [\App\Http\Controllers\LandmarkRecognitionController::class, 'recognize'])->middleware('throttle:5,1')->name('public.landmark.recognize');
+Route::post('/ai/landmark/ask', [\App\Http\Controllers\LandmarkRecognitionController::class, 'ask'])->middleware('throttle:5,1')->name('public.landmark.ask');
+Route::post('/ai/landmark/transcribe', [\App\Http\Controllers\GuideVoiceController::class, 'transcribe'])->middleware('throttle:6,1')->name('public.landmark.transcribe');
+Route::post('/ai/landmark/speak', [\App\Http\Controllers\GuideVoiceController::class, 'speak'])->middleware('throttle:6,1')->name('public.landmark.speak');

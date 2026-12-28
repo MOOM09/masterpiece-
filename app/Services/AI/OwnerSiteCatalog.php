@@ -69,9 +69,45 @@ class OwnerSiteCatalog
         return $resources;
     }
 
-    public function syncSections(OwnerWebsite $website): Collection
+    public function websiteResources(OwnerWebsite $website): Collection
     {
         $resources = $this->resources($website->owner);
+
+        return $website->establishment_key === null
+            ? $resources
+            : $resources->only([$website->establishment_key]);
+    }
+
+    public function workspaceKey(Owner $owner): ?string
+    {
+        $resources = $this->resources($owner);
+        $selected = \App\Support\OwnerWorkspace::current($owner);
+        if ($selected) {
+            $key = $selected['type'].':'.$selected['id'];
+            abort_unless($resources->has($key), 403);
+            return $key;
+        }
+        abort_if($resources->count() > 1, 409, 'Select an establishment in your dashboard first.');
+        return $resources->keys()->first();
+    }
+
+    public function workspaceSites(Owner $owner)
+    {
+        $key = $this->workspaceKey($owner);
+        $query = OwnerWebsite::where('owner_id', $owner->id);
+        if ($key === null) {
+            return $query->whereRaw('1 = 0');
+        }
+        if ($this->resources($owner)->count() === 1) {
+            return $query->where(fn ($q) => $q->where('establishment_key', $key)->orWhereNull('establishment_key'))
+                ->orderByRaw('CASE WHEN establishment_key IS NULL THEN 1 ELSE 0 END');
+        }
+        return $query->where('establishment_key', $key);
+    }
+
+    public function syncSections(OwnerWebsite $website): Collection
+    {
+        $resources = $this->websiteResources($website);
 
         foreach ($resources as $resource) {
             $website->sections()->firstOrCreate([

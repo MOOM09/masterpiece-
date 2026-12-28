@@ -287,7 +287,7 @@
     "Visit Jordan": "Visitez la Jordanie",
     "visit": "visitez",
     "JORDAN": "JORDANIE",
-    "Petra · Visit Jordan AI": "Pétra · Assistant IA de Visit Jordan",
+    "Nashmi · Visit Jordan AI": "Nashmi · Assistant IA de Visit Jordan",
     "Open Visit Jordan AI": "Ouvrir l’assistant de Visit Jordan",
     "Hide prompts": "Masquer les suggestions",
     "Your Jordan travel companion": "Votre compagnon de voyage en Jordanie",
@@ -2224,5 +2224,14 @@
     "checked": "Bagage en soute",
     "carry on": "Bagage cabine",
     "Open dashboard": "Ouvrir le tableau de bord",
-    "Other activities": "Autres activités"
+    "Other activities": "Autres activités",
+    "Some flight providers are temporarily unavailable.": "Certains fournisseurs de vols sont temporairement indisponibles.",
+    "No real airline ticket is issued. Marka flights depend on provider availability.": "Aucun billet réel n’est émis. Les vols de Marka dépendent des disponibilités du fournisseur.",
+    "Arrival": "Arrivée",
+    "Flight itinerary": "Itinéraire du vol",
+    "Connection at :airport": "Correspondance à :airport",
+    "Checked baggage": "Bagages en soute",
+    "Carry-on baggage": "Bagages cabine",
+    "Other baggage": "Autres bagages",
+    "Ticket conditions": "Conditions du billet"
 }

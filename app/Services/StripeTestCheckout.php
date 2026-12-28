@@ -62,6 +62,32 @@ class StripeTestCheckout
         return $this->request('GET', '/v1/checkout/sessions/'.$session);
     }
 
+    // Search the entire creation window, not just the first page. Never infer
+    // absence from an API failure or an incomplete response.
+    public function restaurantSessions(int $bookingId, int $created, int $expires): array
+    {
+        $query = ['limit' => 100, 'created' => ['gte' => $created - 120, 'lte' => $expires + 120]];
+        $matches = [];
+        do {
+            $page = $this->request('GET', '/v1/checkout/sessions', $query);
+            abort_unless(($page['object'] ?? null) === 'list' && is_array($page['data'] ?? null)
+                && is_bool($page['has_more'] ?? null), 503);
+            foreach ($page['data'] as $session) {
+                if ((string) ($session['client_reference_id'] ?? '') === (string) $bookingId
+                    && data_get($session, 'metadata.visit_jordan_restaurant_test') === '1') {
+                    $matches[] = $session;
+                }
+            }
+            if ($page['has_more']) {
+                $last = end($page['data']);
+                abort_unless(is_string($last['id'] ?? null) && $last['id'] !== ($query['starting_after'] ?? null), 503);
+                $query['starting_after'] = $last['id'];
+            }
+        } while ($page['has_more']);
+
+        return $matches;
+    }
+
     private function request(string $method, string $path, array $data = [], ?string $key = null): array
     {
         $secret = $this->ensureConfigured();
@@ -70,7 +96,7 @@ class StripeTestCheckout
             if ($key) {
                 $client = $client->withHeaders(['Idempotency-Key' => $key]);
             }
-            $response = $method === 'POST' ? $client->withBody(http_build_query($data, "", "&", PHP_QUERY_RFC3986), "application/x-www-form-urlencoded")->post($path) : $client->get($path);
+            $response = $method === 'POST' ? $client->withBody(http_build_query($data, "", "&", PHP_QUERY_RFC3986), "application/x-www-form-urlencoded")->post($path) : $client->get($path, $data);
         } catch (ConnectionException $e) {
             throw new HttpException(503, 'Stripe is temporarily unavailable. Please try again.');
         }
@@ -85,7 +111,12 @@ class StripeTestCheckout
                 'request_id' => $response->header('Request-Id'),
             ]);
         }
-        abort_unless($response->successful() && is_array($result) && (($result['livemode'] ?? null) === false || ($path === '/v1/refunds' && ! array_key_exists('livemode', $result) && ($result['object'] ?? '') === 'refund')), 503, 'Stripe test checkout could not be completed.');
+        if ($path === '/v1/checkout/sessions' && $response->status() === 400
+            && data_get($result, 'error.type') === 'invalid_request_error'
+            && in_array(data_get($result, 'error.param'), ['payment_method_types', 'allowed_payment_method_types', 'line_items[0][price_data][currency]'], true)) {
+            throw new StripeCheckoutRejected(503, 'Stripe rejected the checkout parameters.');
+        }
+        abort_unless($response->successful() && is_array($result) && (($result['livemode'] ?? null) === false || ($method === 'GET' && $path === '/v1/checkout/sessions' && ($result['object'] ?? '') === 'list') || ($path === '/v1/refunds' && ! array_key_exists('livemode', $result) && ($result['object'] ?? '') === 'refund')), 503, 'Stripe test checkout could not be completed.');
 
         return $result;
     }

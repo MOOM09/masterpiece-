@@ -232,3 +232,63 @@
  .jeDetailIntro{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.jeHeroSlide,.jeEventCard,.jeCardPicture img,.jeHeroLink,.jeHeroArrows button{transition:none!important}}
+
+/* Visit Jordan pagination design */
+.jePagination {
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.jePagination button {
+    box-sizing: border-box;
+    height: 56px;
+    min-width: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid #e5dfd8;
+    background: transparent;
+    color: #981b32;
+    font-size: 16px;
+    font-weight: 400;
+    box-shadow: none;
+}
+
+.jePagination button:hover:not(:disabled),
+.jePagination button.isCurrent {
+    background: #981b32;
+    border-color: #981b32;
+    color: #fff;
+}
+
+.jePagination button:disabled {
+    opacity: .35;
+}
+
+/* Unified pagination */
+.jePagination {
+    direction: ltr !important;
+    flex-direction: row !important;
+    justify-content: center;
+    align-items: center;
+    gap: 6px !important;
+}
+
+.jePagination button {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 56px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    background: transparent;
+    color: #981b32;
+    border: 1px solid #e5dfd8;
+}
+
+.jePagination button.isCurrent,
+.jePagination button:hover:not(:disabled) {
+    background: #981b32;
+    color: #fff;
+    border-color: #981b32;
+}

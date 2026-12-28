@@ -79,6 +79,9 @@ class OwnerDashboardController extends Controller
             $options = \App\Support\OwnerWorkspace::options($owner);
             $other = $capabilities['companies'] || $capabilities['guide'];
             $selected = \App\Support\OwnerWorkspace::current($owner);
+            if ($r->query('section') === 'workspace' && $options) {
+                return view('public.partner.workspace', compact('options', 'other'));
+            }
             if (!$selected && $options && !($other && $r->session()->get('owner_workspace.'.$owner->id) === 'other')) {
                 if (count($options) === 1 && !$other) {
                     $r->session()->put('owner_workspace.'.$owner->id, array_key_first($options));

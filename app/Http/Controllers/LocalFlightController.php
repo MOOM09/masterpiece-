@@ -17,7 +17,7 @@ class LocalFlightController extends Controller
 {
     public function index(Request $r)
     {
-        $d = $r->validate(['origin' => 'nullable|regex:/^[A-Z]{3}$/', 'destination' => 'nullable|regex:/^[A-Z]{3}$/', 'date' => 'nullable|date_format:Y-m-d', 'adults' => 'nullable|integer|min:1|max:9']);
+        $d = $r->validate(['origin' => 'nullable|regex:/^[A-Z]{3}$/', 'destination' => 'nullable|regex:/^[A-Z]{3}$/', 'date' => 'nullable|date_format:Y-m-d', 'adults' => 'nullable|integer|min:1|max:9', 'flight' => 'nullable|integer|min:1']);
         $q = LocalFlight::published()->where('starts_at', '>', now()->addHours(2))->with('company');
         foreach (['origin', 'destination'] as $k) {
             if (! empty($d[$k])) {
@@ -30,6 +30,9 @@ class LocalFlightController extends Controller
         }
         if (! empty($d['adults'])) {
             $q->whereRaw('capacity - COALESCE((SELECT SUM(party_size) FROM bookings WHERE bookings.local_flight_id = local_flights.id AND bookings.status IN (?, ?, ?)), 0) >= ?', ['pending', 'confirmed', 'completed', $d['adults']]);
+        }
+        if (! empty($d['flight'])) {
+            $q->whereKey($d['flight']);
         }
         $flights = $q->orderBy('starts_at')->paginate(10)->withQueryString();
 

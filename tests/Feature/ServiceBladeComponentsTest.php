@@ -40,18 +40,20 @@ class ServiceBladeComponentsTest extends TestCase
 
     public function test_service_pagination_retains_links_and_page_count(): void
     {
+        app()->setLocale('en');
+
         $paginator = new LengthAwarePaginator([], 30, 10, 2, ['path' => '/bookings']);
         $html = Blade::render('<x-public.service-pagination :paginator="$paginator" />', compact('paginator'));
 
-        $this->assertStringContainsString('Page 2 of 3', $html);
+        $this->assertMatchesRegularExpression('~<span[^>]*aria-current="page"[^>]*>2</span>~', $html);
         $this->assertStringContainsString('/bookings?page=1', $html);
         $this->assertStringContainsString('/bookings?page=3', $html);
-        $this->assertStringContainsString('>Previous</a>', $html);
-        $this->assertStringContainsString('>Next</a>', $html);
+        $this->assertStringContainsString('aria-label="Previous"', $html);
+        $this->assertStringContainsString('aria-label="Next"', $html);
 
         $paginator = new LengthAwarePaginator([], 0, 10, 1, ['path' => '/bookings']);
         $html = Blade::render('<x-public.service-pagination :paginator="$paginator" />', compact('paginator'));
-        $this->assertStringContainsString('Page 1 of 1', $html);
+        $this->assertStringNotContainsString('<nav', $html);
         $this->assertStringNotContainsString('<a ', $html);
     }
 

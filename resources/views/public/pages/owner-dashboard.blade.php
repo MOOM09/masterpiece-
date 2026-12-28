@@ -7,6 +7,10 @@
 @php
 $sections = ['overview'=>'Overview','facilities'=>'My establishments','add'=>'Add establishment','finances'=>'Financial reports','bookings'=>'Bookings','restaurants'=>'Restaurants','companies'=>'Companies','flights'=>'Flights','account'=>'Account'];
 $caps = $approved ? $owner->portalCapabilities() : [];
+$selectedWorkspace = $approved ? \App\Support\OwnerWorkspace::current($owner) : null;
+if ($selectedWorkspace) {
+    $caps = array_replace($caps, ['hotels' => $selectedWorkspace['type'] === 'hotel', 'restaurants' => $selectedWorkspace['type'] === 'restaurant', 'companies' => false, 'guide' => false]);
+}
 $guideOnly = $approved && $caps['guide'] && !$caps['hotels'] && !$caps['restaurants'] && !$caps['companies'];
 $airlineOnly = $approved && $owner->isAirlineOnly();
 $tourismOnly = $approved && $owner->isTourismOnly();
