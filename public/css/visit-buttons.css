@@ -1,0 +1,42 @@
+/* 26A3: shared public action buttons; leave icon and carousel controls alone. */
+body.vj-public {
+    --vj-action-radius: 8px;
+    --vj-action-hover: #761324;
+    --vj-action-height: 44px;
+}
+body.vj-public :is(.heroBtn,.vj-hotel-btn,.darkButton,.vj-home-booking-cta,.vj-catalog-search button,.vj-catalog-card a,.vj-signup) {
+    box-sizing: border-box;
+    min-height: var(--vj-action-height);
+    border-radius: var(--vj-action-radius);
+    font-size: .9375rem;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+body.vj-public :is(.heroBtn,.darkButton,.vj-home-booking-cta,.vj-signup) {
+    background-color: var(--vj-red, #9b1b30);
+    border-color: var(--vj-red, #9b1b30);
+    color: #fff;
+}
+body.vj-public :is(.heroBtn,.vj-hotel-btn,.darkButton,.vj-home-booking-cta,.vj-catalog-search button,.vj-catalog-card a,.vj-signup):hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--vj-action-hover);
+    border-color: var(--vj-action-hover);
+    color: #fff;
+    transform: none;
+    text-decoration: none;
+}
+body.vj-public :is(.vj-signin,.vj-catalog-search a) {
+    box-sizing: border-box;
+    min-height: var(--vj-action-height);
+    border-radius: var(--vj-action-radius);
+    font-weight: 700;
+    line-height: 1.4;
+}
+body.vj-public :is(.heroBtn,.vj-hotel-btn,.darkButton,.vj-home-booking-cta,.vj-catalog-search button,.vj-catalog-card a,.vj-signup,.vj-signin):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px var(--vj-red, #9b1b30);
+}
+@media (prefers-reduced-motion: reduce) {
+    body.vj-public :is(.heroBtn,.vj-hotel-btn,.darkButton,.vj-home-booking-cta,.vj-catalog-search button,.vj-catalog-card a,.vj-signup) { transition: none; }
+}
