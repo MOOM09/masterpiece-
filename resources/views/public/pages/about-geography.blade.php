@@ -7,7 +7,7 @@
 <main class="geoPage">
 <!-- 01: Hero — the caption stays visible; no hover is needed. -->
 <section aria-label="Stay in the Wadi Rum desert" class="geoHero">
-<img alt="Desert camp beneath the mountains of Wadi Rum" class="geoHeroImage" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo1.png') }}"/>
+<img alt="Desert camp beneath the mountains of Wadi Rum" class="geoHeroImage" src="{{ asset('visit-jordan/pages/about/aboutImage/geographyImage/geo1.png') }}"/>
 <div class="geoHeroContent">
 <span class="geoHeroLabel">
       {{ __('WADI RUM · SOUTHERN JORDAN') }}
@@ -136,7 +136,7 @@
 <div class="geoHighlightGrid">
 <article class="geoHighlightCard">
 <figure class="geoPlace geoHighlightPhoto" tabindex="0">
-<img decoding="async" alt="{{ __('Barqash Forests') }}" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo5.png') }}"/>
+<img decoding="async" alt="{{ __('Barqash Forests') }}" loading="lazy" src="{{ asset('visit-jordan/pages/about/aboutImage/geographyImage/geo5.png') }}"/>
 <figcaption class="geoOverlay">
 <span class="geoPlaceLocation">
          {{ __('Barqash, Northern Jordan') }}
@@ -164,7 +164,7 @@
 </article>
 <article class="geoHighlightCard">
 <figure class="geoPlace geoHighlightPhoto" tabindex="0">
-<img decoding="async" alt="{{ __('Iraq Al-Amir') }}" loading="lazy" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/geographyImage/geo13.png') }}"/>
+<img decoding="async" alt="{{ __('Iraq Al-Amir') }}" loading="lazy" src="{{ asset('visit-jordan/pages/about/aboutImage/geographyImage/geo13.png') }}"/>
 <figcaption class="geoOverlay">
 <span class="geoPlaceLocation">
          {{ __('West of Amman, Jordan') }}

@@ -6,15 +6,15 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="theme-color" content="#171717">
 <title>@yield('title', __('Visit Jordan'))</title>
-<link rel="stylesheet" href="{{ asset('css/landing.css') }}">
+<link rel="stylesheet" href="{{ asset('css/landing.css') }}?v=26a1">
 <link rel="stylesheet" href="{{ asset('css/landing-patch.css') }}">
 @yield('page_head')
 <link rel="stylesheet" href="{{ asset('css/public-site.css') }}">
 <script defer src="{{ asset('js/public-site.js') }}?v=19n3"></script>
 <link rel="stylesheet" href="{{ asset('css/localization.css') }}">
 @include('public.partials.site-image-assets')
-<link rel="stylesheet" href="{{ asset('css/visit-identity.css') }}">
-<link rel="stylesheet" href="{{ asset('css/visit-design.css') }}?v=19n15">
+<link rel="stylesheet" href="{{ asset('css/visit-identity.css') }}?v=26a1">
+<link rel="stylesheet" href="{{ asset('css/visit-design.css') }}?v=26a1">
 <script defer src="{{ asset('js/visit-design.js') }}"></script>
 </head>
 <body class="vj-public">

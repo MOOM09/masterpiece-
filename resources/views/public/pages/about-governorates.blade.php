@@ -15,7 +15,7 @@ $content = \App\Support\PublicContent::class;
 <main class="cityPage" id="cityTop">
    <!-- Hero behind the shared navbar -->
    <section aria-labelledby="cityHeroTitle" class="cityHero">
-    <img alt="Historic Jordanian architecture" class="cityHeroImage" decoding="async" src="{{ \App\Support\SiteImage::url('visit-jordan/pages/about/aboutImage/governoratesImage/romani.png') }}"/>
+    <img alt="Historic Jordanian architecture" class="cityHeroImage" decoding="async" src="{{ asset('visit-jordan/pages/about/aboutImage/governoratesImage/romani.png') }}"/>
     <div class="cityHeroContent cityContainer">
      <span class="cityEyebrow cityEyebrow--light">
       {{ __('VISIT JORDAN · DISCOVER THE COUNTRY') }}
@@ -77,7 +77,21 @@ $content = \App\Support\PublicContent::class;
     $summary = $content::text($g->carousel_summary);
     $landmark = $content::text($g->carousel_landmark);
     $landmarkDescription = $content::text($g->carousel_landmark_description);
-    $cardImage = $g->carousel_image ? $content::image([$g->carousel_image]) : $content::image($g->images);
+    $originalCardImages = [
+        'irbid' => 'irbidMuseum.png',
+        'aqaba' => 'aylaRuins.png',
+        'maan' => 'shobakCastle.png',
+        'tafilah' => 'afraHotSprings.png',
+        'karak' => 'lotCave.png',
+        'madaba' => 'mukawir.png',
+        'ajloun' => 'marElias.png',
+        'jerash' => 'kingTalalDam.png',
+        'mafraq' => 'burquCastle.png',
+        'zarqa' => 'shaumariReserve.png',
+    ];
+    $cardImage = isset($originalCardImages[$g->slug])
+        ? asset('visit-jordan/pages/about/aboutImage/governoratesImage/'.$originalCardImages[$g->slug])
+        : ($g->carousel_image ? $content::image([$g->carousel_image]) : $content::image($g->images));
 @endphp
 <a class="cityCarouselCard" href="#city-{{ $g->slug }}" aria-label="Explore {{ $content::text($g->name) }}">
     <img src="{{ $cardImage }}" alt="{{ $landmark ?: $content::text($g->name) }}" loading="lazy" decoding="async">
@@ -123,7 +137,7 @@ $content = \App\Support\PublicContent::class;
 @endphp
 <section aria-labelledby="city-title-{{ $g->slug }}" class="cityProvince {{ $banner ? 'cityProvince--banner' : 'cityProvince--editorial' }}" id="city-{{ $g->slug }}">
 @if($banner)
-<div class="cityProvinceHero"><img src="{{ $content::image($g->images) }}" alt="{{ $content::text($g->name) }}" loading="lazy"><div class="cityProvinceHeroContent cityContainer"><span class="cityEyebrow cityEyebrow--light">{{ __('GOVERNORATE') }} {{ $loop->iteration }} / {{ $governorates->count() }}</span><h2 id="city-title-{{ $g->slug }}">{{ $content::text($g->name) }}</h2><p>{{ $paragraphs[0] ?? '' }}</p><a class="cityProvinceHeroLink" href="#city-gallery-{{ $g->slug }}">{{ __('Discover the places ↓') }}</a></div></div>
+<div class="cityProvinceHero"><img src="{{ $g->slug === 'ajloun' ? asset('visit-jordan/pages/about/aboutImage/governoratesImage/two.png') : $content::image($g->images) }}" alt="{{ $content::text($g->name) }}" loading="lazy"><div class="cityProvinceHeroContent cityContainer"><span class="cityEyebrow cityEyebrow--light">{{ __('GOVERNORATE') }} {{ $loop->iteration }} / {{ $governorates->count() }}</span><h2 id="city-title-{{ $g->slug }}">{{ $content::text($g->name) }}</h2><p>{{ $paragraphs[0] ?? '' }}</p><a class="cityProvinceHeroLink" href="#city-gallery-{{ $g->slug }}">{{ __('Discover the places ↓') }}</a></div></div>
 <div class="cityContainer cityProvinceBody"><div class="cityProvinceStory"><span class="cityEyebrow">{{ __('GET TO KNOW') }} {{ $content::text($g->name) }}</span>@foreach(array_slice($paragraphs,1) as $paragraph)<p>{{ $paragraph }}</p>@endforeach</div>
 <div class="cityProvinceGalleryHeading" id="city-gallery-{{ $g->slug }}"><h3>{{ __('Places to discover in') }} {{ $content::text($g->name) }}</h3><span>{{ __('Hover over a photo to discover its story') }}</span></div>
 <div class="cityPlaceGallery cityPlaceGallery--four">@php

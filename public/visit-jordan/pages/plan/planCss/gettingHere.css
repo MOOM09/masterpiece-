@@ -6,7 +6,7 @@ body{background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif}
 [hidden]{display:none!important}
 /* Navbar comes from the actual landingPage.css: same structure, dimensions, fonts and profile. */
 .flightHero{height:clamp(350px,34vw,510px);position:relative;z-index:10;background:#20272c;overflow:visible;isolation:isolate}
-.flightHeroBackdrop{position:absolute;inset:0;z-index:-2;background-image:var(--vj-image-6afa2dc6c90c1ae0, url('../planImage/gettingHere/aliaAirPort.png'));background-position:center 54%;background-size:cover}
+.flightHeroBackdrop{position:absolute;inset:0;z-index:-2;background-image:url('../planImage/gettingHere/aliaAirPort.png');background-position:center 54%;background-size:cover}
 .flightHeroShade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.3) 35%,rgba(0,0,0,.04) 100%)}
 .flightHero .siteHeader{position:absolute;top:0;left:0;width:100%;z-index:200}
 .flightHero .topBar{min-height:38px;padding:8px 5%;background:rgba(16,16,16,.48);border-bottom:1px solid rgba(255,255,255,.14)}

@@ -2,13 +2,13 @@
 @font-face{font-family:Jordan Serif;src:url(../fonts/NotoSerif-Bold.woff) format("woff");font-style:normal;font-weight:600 900;font-display:swap}
 @font-face{font-family:Jordan Arabic;src:url(../fonts/NotoSansArabic-Regular.woff) format("woff");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Jordan Arabic;src:url(../fonts/NotoSansArabic-Bold.woff) format("woff");font-style:normal;font-weight:600 900;font-display:swap}
-:root{--vj-ink:#27231e;--vj-red:#a82031;--vj-green:#245b49;--vj-stone:#f6f2ec;--vj-line:#e1dbd2;--vj-font:"Jordan Serif",Georgia,serif;--vj-gutter:clamp(20px,5vw,88px)}
+:root{--vj-ink:#27231e;--vj-red:#9b1b30;--vj-red-hover:#761324;--vj-green:#245b49;--vj-stone:#f6f2ec;--vj-line:#e1dbd2;--vj-font:"Jordan Serif",Georgia,serif;--vj-gutter:clamp(20px,5vw,88px)}
 html[lang=ar]{--vj-font:"Jordan Arabic",Tahoma,Arial,sans-serif}
 body{font-family:var(--vj-font)!important;color:var(--vj-ink)}
 button,input,select,textarea{font-family:inherit}
 body :is(h1,h2,h3,h4,.navLinks,.siteName,.footerColumn,.heroContent,.aboutMegaLinks){font-family:var(--vj-font)!important;letter-spacing:normal}
 html[lang=ar] :is(h1,h2,h3,h4,p,a,button,input,select,textarea){letter-spacing:normal}
-:focus-visible{outline:2px solid #a82031;outline-offset:4px}
+:focus-visible{outline:2px solid var(--vj-red);outline-offset:4px}
 .vj-language-apply[hidden]{display:none!important}
 
 /* Language choice: code in a circle and language name, no native select arrow. */
@@ -32,7 +32,7 @@ a.return {
     border: 1px solid #efdee3;
     border-radius: 8px;
     background: #f8edf0;
-    color: #9b1b30 !important;
+    color: var(--vj-red) !important;
     font-size: 14px;
     font-weight: 600;
     line-height: 1.5;
@@ -43,12 +43,12 @@ a.return {
 a.vj-navigation-link:hover,
 a.return:hover {
     background: #eed8df;
-    border-color: #9b1b30;
+    border-color: var(--vj-red);
     text-decoration: none !important;
 }
 
 a.vj-navigation-link:focus-visible,
 a.return:focus-visible {
-    outline: 2px solid #9b1b30;
+    outline: 2px solid var(--vj-red);
     outline-offset: 3px;
 }

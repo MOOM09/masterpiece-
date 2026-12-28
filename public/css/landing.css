@@ -6,13 +6,13 @@
 
    ========================================================= */
 :root {
-    --jordanRed: #CE1126;
+    --jordanRed: var(--vj-red);
     --jordanRedHover: #A50E1E;
     --white: #FFFFFF;
     --charcoal: #171717;
     --warmCream: #FFFFFF;
     --textMuted: #E5E5E5;
-    --petraGold: #CE1126;
+    --petraGold: var(--vj-red);
     --navScrolledBg: rgba(23, 23, 23, 0.96);
     --softShadow: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
@@ -599,7 +599,7 @@ a {
 
 .glassArrow:hover {
     transform: translateY(-2px);
-    background: #CE1126;
+    background: var(--vj-red);
     color: #FFFFFF;
 }
 
@@ -732,7 +732,7 @@ a {
     width: fit-content;
     min-width: 65px;
     height: fit-content;
-    background-color: #CE1126;
+    background-color: var(--vj-red);
     color: #FFFFFF;
     display: flex;
     flex-direction: column;
@@ -843,7 +843,7 @@ a {
     width: 100px;
     height: 100px;
     margin-bottom: 22px;
-    color: #CE1126;
+    color: var(--vj-red);
 }
 
 .travelInfoIcon svg {
@@ -867,7 +867,7 @@ a {
 }
 
 .travelInfoLink {
-    color: #CE1126;
+    color: var(--vj-red);
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
@@ -1527,7 +1527,7 @@ a:focus-visible, button:focus-visible {
     background: #171717;
     color: #FFFFFF;
     padding: 56px 6% 24px;
-    border-top: 3px solid #CE1126;
+    border-top: 3px solid var(--vj-red);
 }
 
 .footerContainer {
@@ -1570,7 +1570,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .footerLogo strong {
-    color: #CE1126;
+    color: var(--vj-red);
     font-size: 31px;
     letter-spacing: 2px;
     font-weight: 800;
@@ -1598,7 +1598,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .footerSocial a:hover {
-    color: #CE1126;
+    color: var(--vj-red);
     transform: translateY(-2px);
 }
 
@@ -1775,7 +1775,7 @@ a:focus-visible, button:focus-visible {
 
 /* Only the open menu receives the red underline. */
 .aboutDetails[open] > .aboutDropdownBtn {
-    box-shadow: inset 0 -2px 0 #CE1126;
+    box-shadow: inset 0 -2px 0 var(--vj-red);
 }
 
 .aboutDetails:not([open]) > .aboutDropdownBtn {
@@ -1834,13 +1834,13 @@ a:focus-visible, button:focus-visible {
 }
 
 .navLinks .aboutMegaLinks a:hover, .navLinks .aboutMegaLinks a[aria-current="page"] {
-    color: #CE1126;
+    color: var(--vj-red);
     transform: translateX(3px);
 }
 
 .aboutMegaFeature h2 {
     margin: 0 0 10px;
-    color: #CE1126;
+    color: var(--vj-red);
     font-size: 25px;
 }
 
