@@ -24,7 +24,7 @@ body.vj-public .siteHeader .vj-language-form{color:inherit;gap:8px}
 body.vj-public .siteHeader .vj-language-form select{appearance:none;color:inherit;background:transparent;border:0;padding:6px 2px;font-size:14px}
 body.vj-public .siteHeader .vj-language-form option{background:white;color:var(--vj-ink)}
 .vj-language-code{display:inline-grid;place-items:center;border:1px solid currentColor;border-radius:50%;height:27px;width:27px;font:11px Arial,sans-serif;flex:none}
-body.vj-public .heroContent{inset-inline-start:var(--vj-gutter);inset-inline-end:auto;bottom:22%;max-width:min(720px,86vw)}
+body.vj-public .heroContent{inset-inline-start:max(var(--vj-gutter),100px);inset-inline-end:auto;bottom:22%;width:calc(100% - 2 * max(var(--vj-gutter),100px));max-width:720px;text-align:start}
 body.vj-public .heroContent :is(h1,h2){font-size:clamp(37px,5.5vw,82px);font-weight:400;line-height:1.2;text-shadow:none}
 body.vj-public .heroContent p{font-size:clamp(16px,1.3vw,20px);color:#fff}
 body.vj-public .heroBtn{background:var(--vj-red);border-radius:5px}
@@ -143,7 +143,6 @@ body.vj-public .vj-petra-link:focus-visible{outline:2px solid var(--vj-red);outl
 .vj-petra-bubble{border-radius:16px 16px 4px 16px;border-color:#e8ded2;box-shadow:0 3px 12px #71533c12;padding:12px 16px}
 .vj-petra-dismiss{align-self:center;display:grid;place-items:center;line-height:1}
 @media(max-width:720px){.vj-petra-mascot{width:84px;height:84px;scale:.83;transform-origin:right bottom}.vj-petra-link{gap:2px}}
-@media(prefers-reduced-motion:reduce){.vj-petra-mascot{animation:none}}
 
 /* Visible, consistent action links with a single red accent. */
 body.vj-public .vj-place-link{display:inline-flex;align-items:center;gap:10px;width:fit-content;padding:7px 12px;border-radius:6px;border:1px solid #ffffff90;color:#fff;text-decoration:none;font-weight:600;font-size:.85rem}
@@ -160,8 +159,8 @@ body.vj-public .historyInlineLink{align-items:center;border:1px solid #ded0c7;bo
 body.vj-public .historyInlineLink:is(:hover,:focus-visible){border-color:var(--vj-red);color:var(--vj-red)!important;text-decoration:none}
 
 /* Homepage booking services and logical directional controls. */
-body.vj-public .heroControls{left:auto;right:auto;inset-inline-end:var(--vj-gutter,6%);bottom:calc(5% + 66px);gap:12px;direction:inherit}
-body.vj-public .heroControls button{display:grid;place-items:center;width:48px;height:48px;flex:none;line-height:1;font-size:24px}
+body.vj-public .heroControls{gap:12px;direction:inherit}
+body.vj-public .heroControls button{display:grid;place-items:center;flex:none;line-height:1}
 .vj-direction-arrow{display:inline-block;direction:ltr;unicode-bidi:isolate}
 html[dir=rtl] .vj-direction-arrow{transform:scaleX(-1)}
 .vj-home-bookings{background:#f6f3ed;padding:clamp(42px,6vw,92px) var(--vj-gutter,6%)}
@@ -176,10 +175,10 @@ html[dir=rtl] .vj-direction-arrow{transform:scaleX(-1)}
 .vj-home-booking-copy h2{font-size:clamp(30px,3.5vw,58px);line-height:1.15;margin:13px 0 20px;color:#21211f}
 .vj-home-booking-copy p{font-size:clamp(16px,1.25vw,21px);line-height:1.7;color:#595653;margin-bottom:26px}
 .vj-home-booking-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
-body.vj-public a.vj-home-booking-cta{display:inline-flex;gap:15px;align-items:center;background:var(--vj-red);border-radius:6px;color:#fff;padding:15px 24px;font-weight:700;text-decoration:none}
+body.vj-public a.vj-home-booking-cta{display:inline-flex;gap:15px;align-items:center;background:var(--vj-red);border-radius:var(--vj-action-radius,8px);color:#fff;padding:15px 24px;font-weight:700;text-decoration:none}
 body.vj-public a.vj-home-booking-cta:hover{background:#7c1727;color:white;text-decoration:underline;text-decoration-color:currentColor}
 body.vj-public a.vj-home-booking-secondary{display:inline-flex;gap:12px;align-items:center;font-weight:700;color:var(--vj-red)}
-@media(max-width:760px){.vj-home-booking-inner{grid-template-columns:1fr;gap:24px}.vj-home-bookings-hotels .vj-home-booking-image,.vj-home-bookings-hotels .vj-home-booking-copy{grid-column:auto;grid-row:auto}body.vj-public .heroControls{bottom:calc(5% + 52px)}body.vj-public .heroControls button{width:42px;height:42px}}
+@media(max-width:760px){.vj-home-booking-inner{grid-template-columns:1fr;gap:24px}.vj-home-bookings-hotels .vj-home-booking-image,.vj-home-bookings-hotels .vj-home-booking-copy{grid-column:auto;grid-row:auto}}
 .vj-home-event-past{display:inline-block;align-self:flex-start;color:#6b6259;background:#f3efe9;border-radius:4px;font-size:12px;font-weight:700;padding:5px 9px;margin-bottom:8px}
 .vj-restaurant-reservation{border-top:1px solid #e6ddd6;margin-top:24px;padding-top:24px}
 .vj-restaurant-reservation form{display:grid;gap:14px}
@@ -240,7 +239,7 @@ body.vj-public .vj-catalog-card a {
     background: var(--vj-red);
     color: #fff !important;
     border: 1px solid var(--vj-red);
-    border-radius: 6px;
+    border-radius: var(--vj-action-radius,8px);
     padding: 12px 22px;
     font-weight: 700;
     cursor: pointer;
@@ -267,8 +266,8 @@ body.vj-public .heroSection .heroControls {
 
 body.vj-public .heroControls button {
     pointer-events: auto;
-    width: 64px !important;
-    height: 64px !important;
+    width: 52px !important;
+    height: 52px !important;
     border-radius: 50% !important;
     border: 1px solid rgba(255,255,255,.6) !important;
     background: rgba(255,255,255,.85) !important;
@@ -287,14 +286,21 @@ body.vj-public .heroControls button:hover {
 }
 
 @media (max-width: 767px) {
+    body.vj-public .heroContent {
+        inset-inline-start:64px;
+        width:calc(100% - 128px);
+    }
+    body.vj-public .heroContent :is(h1,h2) {
+        font-size:clamp(26px,5.5vw,37px);
+    }
     body.vj-public .heroSection .heroControls {
         left: 10px !important;
         right: 10px !important;
     }
 
     body.vj-public .heroControls button {
-        width: 42px !important;
-        height: 42px !important;
+        width: 44px !important;
+        height: 44px !important;
         font-size: 20px !important;
     }
 }

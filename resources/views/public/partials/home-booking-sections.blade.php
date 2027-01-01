@@ -15,8 +15,7 @@
             </ul>
             @endif
             <div class="vj-home-booking-actions">
-                <a class="vj-home-booking-cta" href="{{ route('public.plan-getting-here') }}">{{ __('Search flights') }} <span class="vj-direction-arrow" aria-hidden="true">→</span></a>
-                <a class="vj-home-booking-secondary" href="{{ route('local-flights.index') }}">{{ __('Local partner flights') }} <span class="vj-direction-arrow" aria-hidden="true">→</span></a>
+                <a class="vj-home-booking-cta" href="{{ route('public.plan-getting-here') }}">{{ __('Search flights') }} <span class="vj-direction-arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0;pointer-events:none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a>
             </div>
         </div>
     </div>
@@ -38,7 +37,7 @@
             </ul>
             @endif
             <div class="vj-home-booking-actions">
-                <a class="vj-home-booking-cta" href="{{ route('public.catalog.hotels') }}">{{ __('Find hotels') }} <span class="vj-direction-arrow" aria-hidden="true">→</span></a>
+                <a class="vj-home-booking-cta" href="{{ route('public.catalog.hotels') }}">{{ __('Find hotels') }} <span class="vj-direction-arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0;pointer-events:none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a>
             </div>
         </div>
     </div>
@@ -61,7 +60,7 @@
             </ul>
             @endif
             <div class="vj-home-booking-actions">
-                <a class="vj-home-booking-cta" href="{{ route('public.catalog.restaurants') }}">{{ __('Find restaurants') }} <span class="vj-direction-arrow" aria-hidden="true">→</span></a>
+                <a class="vj-home-booking-cta" href="{{ route('public.catalog.restaurants') }}">{{ __('Find restaurants') }} <span class="vj-direction-arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0;pointer-events:none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a>
             </div>
         </div>
     </div>
@@ -83,7 +82,7 @@
             </ul>
             @endif
             <div class="vj-home-booking-actions">
-                <a class="vj-home-booking-cta" href="{{ route('public.plan-tour-guides') }}">{{ __('Find tour guides') }} <span class="vj-direction-arrow" aria-hidden="true">→</span></a>
+                <a class="vj-home-booking-cta" href="{{ route('public.plan-tour-guides') }}">{{ __('Find tour guides') }} <span class="vj-direction-arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0;pointer-events:none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a>
             </div>
         </div>
     </div>

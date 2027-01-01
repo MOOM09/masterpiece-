@@ -26,7 +26,7 @@
 @if($kind === 'restaurant' && $item->acceptsReservations())
     @include('public.partials.restaurant-reservation', ['restaurant' => $item])
 @elseif($kind === 'hotel')
-    <a class="vj-home-booking-cta" href="{{ route('public.catalog.hotels', ['city' => in_array($item->governorate?->slug, ['amman','aqaba','maan'], true) ? $item->governorate->slug : 'amman']) }}">{{ __('Find hotels') }} <span class="vj-direction-arrow" aria-hidden="true">→</span></a>
+    <a class="vj-home-booking-cta" href="{{ route('public.catalog.hotels', ['city' => in_array($item->governorate?->slug, ['amman','aqaba','maan'], true) ? $item->governorate->slug : 'amman']) }}">{{ __('Find hotels') }} <span class="vj-direction-arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0;pointer-events:none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a>
 @elseif($kind === 'restaurant')
     <p>{{ __('Online booking is not available yet.') }}</p>
 @endif

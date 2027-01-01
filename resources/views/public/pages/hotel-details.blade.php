@@ -1,7 +1,7 @@
 @extends('public.layout')
 @section('title',$offer['hotel']['name'].' | Visit Jordan')
 @section('page_head')
-<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=19n5">
+<link rel="stylesheet" href="{{ asset('css/hotel-booking.css') }}?v=26a6e">
 @endsection
 @section('content')
 @php
@@ -12,6 +12,14 @@ $external=$h['source']==='external';
 $description=$external ? $present::localized($h['description'] ?? null) : ($h['description'] ?? null);
 $address=$external ? $present::localized($h['address'] ?? null) : ($h['address'] ?? null);
 $facilityGroups=$present::facilityGroups($h['facilities'] ?? []);
+foreach ($facilityGroups as &$facilityItems) {
+    foreach ($facilityItems as &$facilityItem) {
+        $key = collect(['Cloakroom', 'Local and international calls', 'Entertainment Area', 'City centre', 'Connecting rooms', 'Minimum check-in age', 'Identification card at arrival', 'Only Adults', 'Photocopier', 'Towels and bed linen'])->first(fn($label) => mb_strtolower($label) === mb_strtolower($facilityItem['original']));
+        if ($key !== null) $facilityItem['label'] = __($key);
+    }
+    unset($facilityItem);
+}
+unset($facilityItems);
 $rateCurrencies=collect($h['rates'])->pluck('currency')->unique()->values();
 $category=$present::localized($h['category'] ?? null) ?: ($external ? null : ($h['category'] ?? null));
 $location=$external ? ($present::localized($h['location'] ?? null) ?: __($h['city']==='maan' ? "Ma'an / Petra" : ucfirst($h['city']))) : $h['location'];
@@ -28,29 +36,32 @@ $location=$external ? ($present::localized($h['location'] ?? null) ?: __($h['cit
     @if($description)<p class="vj-hotel-description" dir="auto">{{ $description }}</p>
     @elseif(!empty($h['description']))<p class="vj-hotel-meta">{{ __('Supplier translation is being prepared.') }}</p><details class="vj-hotel-original"><summary>{{ __('Original supplier text') }}</summary><p dir="auto">{{ $h['description'] }}</p></details>
     @else<p>{{ __('Hotel description is not available.') }}</p>@endif
+    <div class="vj-hotel-location-row"><div>
     @if($address)<p class="vj-hotel-address" dir="auto">{{ $address }}</p>
     @elseif(!empty($h['address']))<details class="vj-hotel-original"><summary>{{ __('Original address') }}</summary><p dir="auto">{{ $h['address'] }}</p></details>@endif
+    </div>
     @if($h['latitude']!==null && $h['longitude']!==null)<p><a class="vj-hotel-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query={{ urlencode($h['latitude'].','.$h['longitude']) }}">{{ __('View location on map ↗') }}</a></p>@endif
+    </div>
     @if($facilityGroups)
     <div class="vj-hotel-facilities">
         <div class="vj-hotel-facilities-heading">
             <h3>{{ __('Facilities') }}</h3>
             @if($external)<span>{{ __('Reported by Hotelbeds') }}</span>@endif
         </div>
-        <div class="vj-hotel-facility-groups">
+        <div class="vj-hotel-facility-groups" style="--facility-count: {{ max(1, collect($facilityGroups)->filter(fn($items) => collect($items)->whereNotNull('label')->isNotEmpty())->count()) }}">
             @foreach($facilityGroups as $heading=>$items)
                 @php
                     $translated=collect($items)->whereNotNull('label');
                 @endphp
                 @if($translated->isNotEmpty())
-                    <section class="vj-hotel-facility-group">
-                        <h4>{{ __($heading) }}</h4>
+                    <details class="vj-hotel-facility-group" name="hotel-facilities">
+                        <summary><span>{{ __($heading) }}</span></summary>
                         <ul>
                             @foreach($translated as $facility)
                                 <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 10 3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ $facility['label'] }}</span></li>
                             @endforeach
                         </ul>
-                    </section>
+                    </details>
                 @endif
             @endforeach
         </div>
@@ -135,7 +146,7 @@ $promotions=collect($rate['offers'])->map(fn($promotion)=>['original'=>$promotio
 <label style="display:block;margin:15px 0"><input type="checkbox" name="accept" value="1" required> {{ __("I accept the full test refund policy: cancel at least 48 hours before check-in.") }}</label>
 <button type="submit" class="vj-hotel-btn">{{ __('Confirm & pay with Stripe (test)') }}</button>
 @else<p>{{ __("A verified traveler account is required.") }}</p>@endif
-@else<p><a class="vj-hotel-btn" href="{{ route('login') }}">{{ __('Sign in to book') }}</a> <span class="vj-hotel-meta">{{ __("Search again after signing in.") }}</span></p>@endauth
+@else<p class="vj-hotel-signin-actions"><a class="vj-hotel-btn" href="{{ route('login') }}">{{ __('Sign in to book') }}</a> <span class="vj-hotel-meta">{{ __("Search again after signing in.") }}</span></p>@endauth
 </form>
 @endif
 </section></div></main>

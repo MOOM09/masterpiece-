@@ -14,10 +14,12 @@
 <link rel="stylesheet" href="{{ asset('css/localization.css') }}">
 @include('public.partials.site-image-assets')
 <link rel="stylesheet" href="{{ asset('css/visit-identity.css') }}?v=26a1">
-<link rel="stylesheet" href="{{ asset('css/visit-design.css') }}?v=26a1">
+<link rel="stylesheet" href="{{ asset('css/visit-design.css') }}?v=26a8">
 <link rel="stylesheet" href="{{ asset('css/visit-typography.css') }}?v=26a2">
 <link rel="stylesheet" href="{{ asset('css/visit-buttons.css') }}?v=26a3">
 <link rel="stylesheet" href="{{ asset('css/visit-fields.css') }}?v=26a4">
+<link rel="stylesheet" href="{{ asset('css/visit-pagination.css') }}?v=26a5">
+<link rel="stylesheet" href="{{ asset('css/visit-surfaces.css') }}?v=26a6">
 <script defer src="{{ asset('js/visit-design.js') }}"></script>
 </head>
 <body class="vj-public">

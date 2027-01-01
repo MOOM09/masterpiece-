@@ -1,0 +1,48 @@
+/* 26A6: shared spacing and restrained public content surfaces. */
+body.vj-public {
+    --vj-space-1: 4px;
+    --vj-space-2: 8px;
+    --vj-space-3: 12px;
+    --vj-space-4: 16px;
+    --vj-space-5: 24px;
+    --vj-space-6: 32px;
+    --vj-space-7: 48px;
+    --vj-panel-padding: var(--vj-space-5);
+    --vj-surface-radius: 12px;
+    --vj-surface-shadow: none;
+}
+
+/* Only existing content surfaces; no controls, overlays or image geometry. */
+body.vj-public :is(.vj-catalog-card, .vj-hotel-panel, .vj-profile-card, .flightFilterPanel) {
+    border-color: var(--vj-line);
+    border-radius: var(--vj-surface-radius);
+    box-shadow: var(--vj-surface-shadow);
+}
+body.vj-public :is(.vj-hotel-about, .vj-hotel-room-panel, .vj-hotel-stay-summary) {
+    border-radius: var(--vj-surface-radius);
+}
+body.vj-public .vj-hotel-stay-summary {
+    border-color: var(--vj-line);
+    background-color: var(--vj-line);
+}
+body.vj-public :is(.vj-hotel-panel, .vj-profile-card, .flightFilterPanel, .vj-catalog-card-body) {
+    padding: var(--vj-panel-padding);
+}
+body.vj-public :is(.vj-hotel-panel, .flightFilterPanel) {
+    margin-block: var(--vj-space-5);
+}
+body.vj-public .flightFilterGrid {
+    gap: var(--vj-space-4);
+}
+body.vj-public .vj-hotel-stay-summary > div {
+    padding: var(--vj-space-3);
+    gap: var(--vj-space-1);
+}
+body.vj-public .vj-profile-card a {
+    border-top-color: var(--vj-line);
+}
+@media (max-width: 720px) {
+    body.vj-public {
+        --vj-panel-padding: var(--vj-space-4);
+    }
+}

@@ -17,26 +17,7 @@ class LocalFlightController extends Controller
 {
     public function index(Request $r)
     {
-        $d = $r->validate(['origin' => 'nullable|regex:/^[A-Z]{3}$/', 'destination' => 'nullable|regex:/^[A-Z]{3}$/', 'date' => 'nullable|date_format:Y-m-d', 'adults' => 'nullable|integer|min:1|max:9', 'flight' => 'nullable|integer|min:1']);
-        $q = LocalFlight::published()->where('starts_at', '>', now()->addHours(2))->with('company');
-        foreach (['origin', 'destination'] as $k) {
-            if (! empty($d[$k])) {
-                $q->where($k, $d[$k]);
-            }
-        }
-        if (! empty($d['date'])) {
-            $day = Carbon::parse($d['date'], 'Asia/Amman')->startOfDay();
-            $q->where('starts_at', '>=', $day->copy()->setTimezone(config('app.timezone')))->where('starts_at', '<', $day->copy()->addDay()->setTimezone(config('app.timezone')));
-        }
-        if (! empty($d['adults'])) {
-            $q->whereRaw('capacity - COALESCE((SELECT SUM(party_size) FROM bookings WHERE bookings.local_flight_id = local_flights.id AND bookings.status IN (?, ?, ?)), 0) >= ?', ['pending', 'confirmed', 'completed', $d['adults']]);
-        }
-        if (! empty($d['flight'])) {
-            $q->whereKey($d['flight']);
-        }
-        $flights = $q->orderBy('starts_at')->paginate(10)->withQueryString();
-
-        return view('public.pages.local-flights', compact('flights', 'd'));
+        return redirect()->to(route('public.plan-getting-here').'#flightSearch');
     }
 
     public function checkout(Request $r, LocalFlight $flight, StripeTestCheckout $stripe)

@@ -76,6 +76,9 @@
 .vj-hotel-price-filter select{width:auto;max-width:150px}
 .vj-hotel-price-filter-currency{font-size:.76rem;font-weight:700;color:#68182e;background:#f7eef0;border-radius:5px;padding:6px 8px}
 .vj-hotel-price-filter button{border:0;background:none;color:#9b1b30;text-decoration:underline;text-underline-offset:3px;padding:7px;font:inherit;font-size:.8rem;cursor:pointer}
+body.vj-public #hotelRateReset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #E1DBD2;border-radius:8px;background:#fff;color:#9B1B30;text-decoration:none;font-weight:600;white-space:nowrap;box-shadow:none;cursor:pointer}
+body.vj-public #hotelRateReset:hover{background:#F6F2EC;border-color:#9B1B30;color:#761324}
+body.vj-public #hotelRateReset:focus-visible{outline:2px solid #245B49;outline-offset:2px}
 .vj-hotel-price-filter output{font-size:.8rem;color:#766f68;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .vj-hotel-price-empty{padding:14px;background:#faf7f4;border:1px dashed #ddd3cc;border-radius:8px;color:#685951;text-align:center}
 .vj-hotel-room-panel [hidden]{display:none!important}
@@ -95,3 +98,74 @@
 @media(max-width:520px){.vj-hotel-price-filter-fields{gap:6px}.vj-hotel-price-filter input{width:100px}.vj-hotel-price-filter{gap:8px}}
 
 .vj-hotel-other-facilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;list-style:none;padding:12px 0;margin:0}.vj-hotel-other-facilities li{padding:10px 14px;background:#f6f5f2;border-radius:8px;text-align:start}
+
+/* 26A6b: compact hotel facilities and separated booking action. */
+body.vj-public .vj-hotel-facility-groups {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+}
+body.vj-public .vj-hotel-facility-group {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    border-radius: 8px;
+}
+body.vj-public .vj-hotel-facility-group > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: .85rem;
+    font-weight: 700;
+    color: #761324;
+    overflow-wrap: anywhere;
+}
+.vj-hotel-facility-group > summary::-webkit-details-marker { display: none; }
+.vj-hotel-facility-group > summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+.vj-hotel-facility-group[open] > summary::after { transform: rotate(225deg); }
+.vj-hotel-facility-group > summary:focus-visible { outline: 2px solid #245B49; outline-offset: -3px; }
+body.vj-public .vj-hotel-facility-group > ul { padding: 12px; border-top: 1px solid #E1DBD2; }
+body.vj-public #hotelCheckout > .vj-hotel-signin-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block: 24px 0;
+}
+@media (max-width: 1000px) {
+    body.vj-public .vj-hotel-facility-group { flex: 1 1 180px; }
+}
+@media (max-width: 480px) {
+    body.vj-public .vj-hotel-facility-group { flex-basis: 100%; }
+}
+
+/* 26A6d: compact hotel information and full-width facility disclosure. */
+body.vj-public .vj-hotel-location-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-block:16px}
+body.vj-public .vj-hotel-location-row p{margin:0}
+body.vj-public .vj-hotel-about .vj-hotel-original p[dir="auto"]{text-align:start;unicode-bidi:plaintext}
+body.vj-public .vj-hotel-facility-groups{display:grid;grid-template-columns:repeat(var(--facility-count),minmax(0,1fr));gap:8px;align-items:stretch;position:relative}
+body.vj-public .vj-hotel-facility-group{display:contents}
+body.vj-public .vj-hotel-facility-group > summary{grid-row:1;min-height:88px;box-sizing:border-box;flex-direction:column;justify-content:center;text-align:center;background:#F6F2EC;border:1px solid #E1DBD2;border-radius:8px;padding:8px;gap:5px}
+.vj-hotel-facility-group > summary svg{width:20px;height:20px;flex:none}
+body.vj-public .vj-hotel-facility-group[open] > summary{border-color:#9B1B30;background:#f7eef0}
+body.vj-public .vj-hotel-facility-group:not([open]) > ul{display:none}
+body.vj-public .vj-hotel-facility-group[open] > ul{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));background:#F6F2EC;border:1px solid #E1DBD2;border-radius:8px;padding:16px;gap:12px}
+@media(max-width:900px){body.vj-public .vj-hotel-facility-groups{display:flex;flex-wrap:wrap}body.vj-public .vj-hotel-facility-group{display:block;flex:1 1 140px}body.vj-public .vj-hotel-facility-group > summary{height:auto;min-height:88px}body.vj-public .vj-hotel-facility-group[open] > ul{grid-template-columns:1fr}}
+
+/* 26A6e: compact facility headings and native closed disclosures. */
+body.vj-public .vj-hotel-facility-group > summary{min-height:64px;flex-direction:row;justify-content:space-between;text-align:start}
+body.vj-public .vj-hotel-original:not([open]) > :not(summary){display:none!important}

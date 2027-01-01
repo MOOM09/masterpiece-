@@ -211,10 +211,9 @@
         button.type = 'button';
         button.setAttribute('aria-haspopup', 'dialog');
         button.addEventListener('click', () => {
-            if (offer.source === 'local') window.location.assign(offer.booking_url);
+            if (offer.source === 'local') openLocalOffer(offer);
             else openOffer(offer);
         });
-        if (offer.source === 'local') button.removeAttribute('aria-haspopup');
         article.append(button);
         return article;
     }
@@ -222,6 +221,7 @@
     const dialogDetails = get('flightDialogDetails');
     const dialogStatus = get('flightDialogStatus');
     const checkout = get('flightCheckoutForm');
+    const localCheckout = get('flightLocalCheckoutForm');
     const loginNotice = get('flightLoginNotice');
     let selected = null;
     let revision = 0;
@@ -234,6 +234,7 @@
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {
         revision++; selected = null;
+        if (localCheckout) localCheckout.hidden = true;
         if (checkout) { checkout.hidden = true; get('flightPay').disabled = false; }
         if (loginNotice) loginNotice.hidden = true;
         document.body.classList.remove('flightModalOpen');
@@ -254,7 +255,28 @@
             fields.append(fieldset);
         }
     }
+    function openLocalOffer(offer) {
+        ++revision;
+        selected = null;
+        if (checkout) checkout.hidden = true;
+        if (localCheckout) localCheckout.hidden = true;
+        if (loginNotice) loginNotice.hidden = true;
+        modalFeedback('');
+        dialogDetails.replaceChildren(detailHeader(offer), ...offer.slices.map(detailSlice));
+        if (localCheckout) {
+            localCheckout.reset();
+            localCheckout.action = offer.booking_url;
+            localCheckout.elements.checkout_key.value = crypto.randomUUID();
+            localCheckout.elements.price.value = offer.price_per_person;
+            localCheckout.elements.party_size.value = offer.passenger_count;
+            localCheckout.hidden = false;
+        }
+        if (loginNotice) loginNotice.hidden = false;
+        if (!dialog.open) dialog.showModal();
+        document.body.classList.add('flightModalOpen');
+    }
     async function openOffer(offer) {
+        if (localCheckout) localCheckout.hidden = true;
         const version = ++revision;
         selected = null;
         if (checkout) checkout.hidden = true;

@@ -113,9 +113,17 @@ class HotelPresentation
         if ($locale === 'ar' && preg_match('/\p{Arabic}/u', $source) && ! preg_match('/[a-z]{3,}/i', $source)) {
             return $source;
         }
+        $direct = __($source);
+        if ($direct !== $source) {
+            return $direct;
+        }
         foreach (array_merge(self::LABELS, ...array_values(self::FACILITY_GROUPS)) as $label) {
             if (mb_strtolower($label) === mb_strtolower($source)) {
-                return __($label);
+                $translated = __($label);
+                if ($translated !== $label) {
+                    return $translated;
+                }
+                break;
             }
         }
         if (in_array(strtolower($source), ['amman', 'aqaba', 'petra', "ma'an", "ma'an / petra"], true)) {
@@ -159,7 +167,19 @@ class HotelPresentation
             ->orderBy('created_at')->orderBy('source_hash')->limit(max(1, min(30, $limit)))->get();
         foreach ($rows as $row) {
             try {
-                app(DynamicTranslation::class)->translate($row->source);
+                $translations = [];
+                foreach (TranslationFields::LOCALES as $locale) {
+                    $label = __($row->source, [], $locale);
+                    if ($locale === 'en' || $label !== $row->source) {
+                        $translations[$locale] = $label;
+                    }
+                }
+                if (count($translations) !== 3) {
+                    $translations = app(DynamicTranslation::class)->translate($row->source);
+                }
+                if (count(TranslationFields::clean($translations)) !== 3) {
+                    throw new \RuntimeException('Incomplete hotel translation.');
+                }
                 DB::table('hotel_translation_requests')->where('source_hash', $row->source_hash)->delete();
             } catch (\Throwable $e) {
                 DB::table('hotel_translation_requests')->where('source_hash', $row->source_hash)->update([

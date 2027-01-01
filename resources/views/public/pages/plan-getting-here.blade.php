@@ -2,7 +2,7 @@
 @section('title', __('Getting Here').' | '.__('Visit Jordan'))
 @section('page_head')
 <link href="{{ asset('visit-jordan/pages/plan/planCss/gettingHere.css') }}?v=7" rel="stylesheet"/>
-<script defer src="{{ asset('visit-jordan/pages/plan/planJs/gettingHere.js') }}?v=11"></script>
+<script defer src="{{ asset('visit-jordan/pages/plan/planJs/gettingHere.js') }}?v=26a8b"></script>
 <style>
 #flightSearchForm:not(:has(~ #flightResults:not([hidden]))) .flightFilterPanel { display:none !important; }
 #flightDialog .flightDialogHead { position:sticky; top:0; z-index:2; background:white; display:flex; align-items:flex-start; justify-content:space-between; padding:20px 24px; }
@@ -112,6 +112,7 @@
             </div>
             <div class="cleanBookingBottom"><span aria-hidden="true"></span><button class="darkButton" id="flightSubmit" type="submit">{{ __('Search flights') }}</button></div>
         </form>
+        <p><a class="vj-navigation-link" href="{{ route('local-flights.mine') }}">{{ __('My local flight bookings') }}</a></p>
         <p class="formFeedback" id="flightStatus" role="status" aria-live="polite" hidden></p>
         <section id="flightResults" aria-label="{{ __('Flight results') }}" hidden>
             <div class="resultsToolbar"><p><strong id="flightCount">0</strong> {{ __('of') }} <strong id="flightTotalCount">0</strong> {{ __('offers') }}</p><div class="sortBox"><label for="flightSort">{{ __('Sort by') }}</label><select id="flightSort"><option value="price">{{ __('Lowest price') }}</option><option value="price_desc">{{ __('Highest price') }}</option><option value="duration">{{ __('Shortest duration') }}</option><option value="departure">{{ __('Earliest departure') }}</option><option value="departure_desc">{{ __('Latest departure') }}</option></select></div></div>
@@ -145,11 +146,19 @@
 </section></main>
 
 <dialog id="flightDialog" class="flightDialog" aria-labelledby="flightDialogTitle">
-    <div class="flightDialogHead"><div><span class="flightSmallLabel">{{ __('TEST BOOKING') }}</span><h2 id="flightDialogTitle">{{ __('Flight details') }}</h2></div><button type="button" id="flightClose" class="flightClose" aria-label="{{ __('Close flight details') }}">×</button></div>
+    <div class="flightDialogHead"><div><span class="flightSmallLabel">{{ __('TEST BOOKING') }}</span><h2 id="flightDialogTitle">{{ __('Flight details') }}</h2></div><button type="button" id="flightClose" class="flightClose" aria-label="{{ __('Close flight details') }}"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0;pointer-events:none"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="flightDialogBody">
         <div id="flightDialogDetails"></div>
         <p id="flightDialogStatus" class="formFeedback" role="status" hidden></p>
         @if(auth()->user()?->is_active && !auth()->user()->isAdmin() && auth()->user()->isFullyVerified())
+        <form id="flightLocalCheckoutForm" method="POST" hidden>
+            @csrf
+            <input type="hidden" name="checkout_key">
+            <input type="hidden" name="price">
+            <input type="hidden" name="party_size">
+            <p><label><input type="checkbox" name="accept" value="1" required> {{ __('Test booking only; no ticket issued.') }}</label></p>
+            <button type="submit" class="darkButton">{{ __('Book & pay (test)') }}</button>
+        </form>
         <form id="flightCheckoutForm" hidden>
             <h3>{{ __('Passenger information') }}</h3>
             <p>{{ __('Use fictional passenger names for this demonstration. No passport or card information is collected here.') }}</p>
