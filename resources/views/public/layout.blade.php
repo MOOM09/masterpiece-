@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="{{ asset('css/localization.css') }}">
 @include('public.partials.site-image-assets')
 <link rel="stylesheet" href="{{ asset('css/visit-identity.css') }}?v=26a1">
-<link rel="stylesheet" href="{{ asset('css/visit-design.css') }}?v=26a8">
+<link rel="stylesheet" href="{{ asset('css/visit-design.css') }}?v=26c-space">
 <link rel="stylesheet" href="{{ asset('css/visit-typography.css') }}?v=26a2">
 <link rel="stylesheet" href="{{ asset('css/visit-buttons.css') }}?v=26a3">
 <link rel="stylesheet" href="{{ asset('css/visit-fields.css') }}?v=26a4">

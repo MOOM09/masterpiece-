@@ -304,3 +304,21 @@ body.vj-public .heroControls button:hover {
         font-size: 20px !important;
     }
 }
+
+/* 26C: landing page spacing only; preserve carousel geometry and controls. */
+body.vj-public #trendingNow,
+body.vj-public #jordanEvents,
+body.vj-public .vj-home-bookings {
+    padding-block: clamp(48px, 5vw, 80px);
+}
+body.vj-public #trendingNow .trendingHeader { margin-bottom: 8px; }
+body.vj-public #jordanEvents .eventsHeading { margin-bottom: 32px; }
+body.vj-public .vj-home-booking-inner { gap: clamp(24px, 4vw, 64px); }
+body.vj-public .vj-home-booking-copy p { margin-bottom: 24px; }
+@media (max-width: 760px) {
+    body.vj-public #trendingNow,
+    body.vj-public #jordanEvents,
+    body.vj-public .vj-home-bookings { padding-block: 48px; }
+    body.vj-public #jordanEvents .eventsHeading { margin-bottom: 24px; }
+    body.vj-public .vj-home-booking-inner { gap: 24px; }
+}
